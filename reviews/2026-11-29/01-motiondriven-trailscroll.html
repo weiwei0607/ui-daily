@@ -1,0 +1,157 @@
+<!-- style #15 Motion-Driven -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山徑計畫 TrailScroll｜戶外裝備新品發表</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#1b2a22; --moss:#3f5c48; --fern:#6b8f6e; --mist:#eef2ea; --clay:#c97b4a; }
+  *{ font-family:'Figtree','Noto Sans TC',sans-serif; }
+  body{ background:var(--mist); color:var(--ink); overflow-x:hidden; }
+  .reveal{ opacity:0; transform:translateY(40px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-l{ opacity:0; transform:translateX(-50px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal-l.in{ opacity:1; transform:translateX(0); }
+  .reveal-r{ opacity:0; transform:translateX(50px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal-r.in{ opacity:1; transform:translateX(0); }
+  .progress-track{ position:fixed; top:0; left:0; height:4px; background:var(--clay); z-index:50; width:0%; transition:width .1s linear; }
+  .num{ font-variant-numeric:tabular-nums; }
+  .float-anim{ animation:floaty 5s ease-in-out infinite; }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-14px) rotate(2deg);} }
+  .trail-line{ stroke-dasharray:6 10; animation:dash 3s linear infinite; }
+  @keyframes dash{ to{ stroke-dashoffset:-160; } }
+  .hero-grad{ background:linear-gradient(180deg,#0e1a13 0%,#1b2a22 60%,#2a3c2d 100%); }
+</style>
+</head>
+<body>
+<div class="progress-track" id="progressTrack"></div>
+
+<nav class="fixed top-0 inset-x-0 z-40 flex items-center justify-between px-6 md:px-12 py-4 bg-[var(--mist)]/80 backdrop-blur-sm border-b border-black/5">
+  <span class="font-extrabold text-lg tracking-tight">山徑計畫 <span class="text-[var(--clay)]">TrailScroll</span></span>
+  <a href="#order" class="px-4 py-2 rounded-full bg-[var(--ink)] text-white text-sm font-semibold hover:bg-[var(--moss)] transition">立即預購</a>
+</nav>
+
+<header class="hero-grad text-white min-h-screen flex flex-col items-center justify-center text-center px-6 relative pt-20">
+  <svg class="absolute inset-0 w-full h-full opacity-30" preserveAspectRatio="none">
+    <path class="trail-line" d="M0,400 Q400,250 800,420 T1600,380" stroke="#c97b4a" stroke-width="2" fill="none"/>
+  </svg>
+  <p class="relative z-10 uppercase tracking-[0.3em] text-xs text-[var(--fern)] mb-6">2026 秋季新品・輕量化系列</p>
+  <h1 class="relative z-10 text-5xl md:text-7xl font-extrabold leading-tight max-w-4xl">
+    每一步都值得<br class="md:hidden"> <span class="text-[var(--clay)]">被記住</span>的山徑
+  </h1>
+  <p class="relative z-10 mt-6 text-white/70 max-w-xl text-lg">向下捲動，看裝備如何陪你走過每一段海拔與氣候的轉折。</p>
+  <div class="relative z-10 mt-10 flex flex-col items-center gap-2 text-white/50 text-sm">
+    <span>向下探索</span>
+    <svg class="w-5 h-5 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+  </div>
+</header>
+
+<section class="py-28 px-6 md:px-12 max-w-6xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal-l">
+      <span class="text-[var(--clay)] font-bold text-sm">01 — 重量</span>
+      <h2 class="text-4xl font-extrabold mt-3 mb-5">背包主體僅 <span class="num">620</span>g</h2>
+      <p class="text-[var(--moss)] text-lg leading-relaxed">採用高韌性 Dyneema 複合布料，實測比前代輕 <span class="font-bold">34%</span>，長程縱走第三天肩膀依然輕鬆。</p>
+    </div>
+    <div class="reveal-r float-anim">
+      <div class="aspect-square rounded-[2rem] bg-gradient-to-br from-[var(--fern)] to-[var(--moss)] flex items-center justify-center shadow-2xl">
+        <span class="text-white/90 text-7xl font-extrabold num" id="weightNum">0</span><span class="text-white/70 text-3xl ml-2 self-end mb-4">g</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-28 px-6 md:px-12 max-w-6xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal-l order-2 md:order-1">
+      <div class="aspect-square rounded-[2rem] bg-[var(--ink)] flex flex-col items-center justify-center shadow-2xl gap-4">
+        <svg class="w-24 h-24 text-[var(--clay)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16l4-8 4 5 3-4 7 7"/></svg>
+        <span class="text-white font-bold text-xl">IPX7 全天候防水</span>
+      </div>
+    </div>
+    <div class="reveal-r order-1 md:order-2">
+      <span class="text-[var(--clay)] font-bold text-sm">02 — 防護</span>
+      <h2 class="text-4xl font-extrabold mt-3 mb-5">暴雨中也不浸水</h2>
+      <p class="text-[var(--moss)] text-lg leading-relaxed">雷射無車縫接合技術，搭配三層壓膠拉鍊，模擬實測在豪雨環境中連續 <span class="font-bold">6 小時</span>內部保持完全乾燥。</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 bg-[var(--ink)] text-white px-6 md:px-12">
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+    <div class="reveal"><p class="text-5xl font-extrabold text-[var(--clay)] num" data-count="620">0</p><p class="text-white/60 mt-2 text-sm">公克主體重量</p></div>
+    <div class="reveal"><p class="text-5xl font-extrabold text-[var(--clay)] num" data-count="38">0</p><p class="text-white/60 mt-2 text-sm">公升容量</p></div>
+    <div class="reveal"><p class="text-5xl font-extrabold text-[var(--clay)] num" data-count="12">0</p><p class="text-white/60 mt-2 text-sm">年品牌山徑經驗</p></div>
+    <div class="reveal"><p class="text-5xl font-extrabold text-[var(--clay)] num" data-count="96">0</p><p class="text-white/60 mt-2 text-sm">%試用者回購率</p></div>
+  </div>
+</section>
+
+<section id="order" class="py-28 px-6 md:px-12 max-w-3xl mx-auto text-center">
+  <h2 class="reveal text-4xl font-extrabold mb-4">預購現正開放</h2>
+  <p class="reveal text-[var(--moss)] mb-10 text-lg">11/29 起下訂，首批 12 月中出貨，數量有限。</p>
+  <div class="reveal flex flex-col sm:flex-row gap-4 justify-center">
+    <button onclick="handleOrder()" id="orderBtn" class="px-8 py-4 rounded-full bg-[var(--clay)] text-white font-bold text-lg hover:bg-[var(--moss)] transition shadow-lg">預購山徑背包・NT$ 4,280</button>
+  </div>
+  <p id="orderMsg" class="reveal mt-5 text-[var(--fern)] font-semibold h-6"></p>
+</section>
+
+<footer class="py-10 text-center text-[var(--moss)]/60 text-sm border-t border-black/5">
+  © 2026 山徑計畫 TrailScroll・為每一段山路而設計
+</footer>
+
+<script>
+  const track = document.getElementById('progressTrack');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    track.style.width = (window.scrollY / h * 100) + '%';
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => io.observe(el));
+
+  let weightDone = false;
+  const weightIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting && !weightDone){
+        weightDone = true;
+        let n = 0;
+        const target = 620;
+        const step = () => { n += 14; if(n>=target){ n = target; } document.getElementById('weightNum').textContent = n; if(n<target) requestAnimationFrame(step); };
+        step();
+      }
+    });
+  }, { threshold: 0.4 });
+  weightIo.observe(document.getElementById('weightNum'));
+
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting && !e.target.dataset.done){
+        e.target.dataset.done = '1';
+        const target = parseInt(e.target.dataset.count, 10);
+        let n = 0;
+        const step = () => { n += Math.ceil(target/30); if(n>=target) n = target; e.target.textContent = n; if(n<target) requestAnimationFrame(step); };
+        step();
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-count]').forEach(el => countIo.observe(el));
+
+  function handleOrder(){
+    const btn = document.getElementById('orderBtn');
+    const msg = document.getElementById('orderMsg');
+    btn.disabled = true;
+    btn.textContent = '處理中…';
+    setTimeout(() => {
+      btn.textContent = '已加入預購清單 ✓';
+      msg.textContent = '已收到您的預購，出貨前將以簡訊通知。';
+    }, 900);
+  }
+</script>
+</body>
+</html>

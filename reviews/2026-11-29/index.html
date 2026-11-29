@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韡寧的 UI 待審 · 2026-11-29</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{ font-family:'Noto Sans TC',sans-serif; }
+  body{ background:#f3f2ee; color:#1c1c1c; }
+  .card{ background:#fff; border-radius:1.25rem; border:1px solid #e7e5de; overflow:hidden; transition:box-shadow .2s, transform .2s; }
+  .card:hover{ box-shadow:0 12px 30px rgba(0,0,0,.08); transform:translateY(-2px); }
+  .frame-wrap{ position:relative; width:100%; padding-top:62.5%; background:#eceae3; overflow:hidden; }
+  .frame-wrap iframe{ position:absolute; top:0; left:0; width:200%; height:200%; transform:scale(.5); transform-origin:top left; border:0; }
+  .heart-btn{ transition:transform .15s; }
+  .heart-btn:active{ transform:scale(1.3); }
+  .heart-btn.liked{ color:#e0245e; }
+</style>
+</head>
+<body class="min-h-screen px-5 md:px-10 py-10">
+
+<header class="max-w-6xl mx-auto mb-8">
+  <h1 class="text-2xl md:text-3xl font-extrabold">韡寧的 UI 待審 · 2026-11-29</h1>
+  <p class="text-black/50 mt-2 text-sm">今天 6 個方向，喜歡的按 ❤️，我會學起來。</p>
+</header>
+
+<main class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6" id="gallery"></main>
+
+<footer class="max-w-6xl mx-auto mt-12 text-center text-black/40 text-sm">
+  <a href="../index.html" class="underline hover:text-black/70">← 回所有日期</a>
+</footer>
+
+<script>
+  const DATE = '2026-11-29';
+  const items = [
+    { nn:'01', file:'01-motiondriven-trailscroll.html', name:'Motion-Driven #15・山徑計畫 TrailScroll' },
+    { nn:'02', file:'02-liquidglass-soundfall.html', name:'Liquid Glass #14・聲瀧 SoundFall' },
+    { nn:'03', file:'03-interactivedemo-quickquote.html', name:'Interactive Demo #25・好估價 QuickQuote' },
+    { nn:'04', file:'04-comparative-channelcompare.html', name:'Comparative Dashboard #33・通路比對台 ChannelCompare' },
+    { nn:'05', file:'05-kinetictypography-resonance.html', name:'Kinetic Typography #48・共鳴巡演 RESONANCE TOUR' },
+    { nn:'06', file:'06-bentogrids-learngrid.html', name:'Bento Grids #53・學習方格 LearnGrid' },
+  ];
+
+  let liked = {};
+
+  function render(){
+    document.getElementById('gallery').innerHTML = items.map(it => `
+      <div class="card">
+        <div class="frame-wrap"><iframe src="${it.file}" loading="lazy"></iframe></div>
+        <div class="p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-sm">#${it.nn}</p>
+            <p class="text-black/70 text-sm">${it.name}</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="${it.file}" target="_blank" class="text-sm font-semibold text-black/60 hover:text-black whitespace-nowrap">開啟 ↗</a>
+            <button class="heart-btn text-2xl ${liked[it.nn] ? 'liked' : 'text-black/30'}" onclick="toggleLike('${it.nn}')">❤</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function toggleLike(nn){
+    liked[nn] = true;
+    render();
+    fetch(`https://b-battle-580b5-default-rtdb.firebaseio.com/uigallery/${DATE}_${nn}.json`, {
+      method:'PUT',
+      body:'true'
+    }).catch(()=>{});
+  }
+
+  async function loadLikes(){
+    try{
+      const res = await fetch('https://b-battle-580b5-default-rtdb.firebaseio.com/uigallery.json');
+      const data = await res.json();
+      if(data){
+        items.forEach(it => {
+          const key = `${DATE}_${it.nn}`;
+          if(data[key] === true) liked[it.nn] = true;
+        });
+      }
+    }catch(e){}
+    render();
+  }
+
+  render();
+  loadLikes();
+</script>
+</body>
+</html>

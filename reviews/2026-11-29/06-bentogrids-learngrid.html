@@ -1,0 +1,132 @@
+<!-- style #53 Bento Grids -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>學習方格 LearnGrid｜個人學習追蹤</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{ font-family:'Hanken Grotesk','Noto Sans TC',sans-serif; }
+  body{ background:#f4f3ef; color:#20231f; }
+  .cell{ background:#fff; border-radius:1.5rem; border:1px solid #eae8e1; transition:box-shadow .2s, transform .2s; }
+  .cell:hover{ box-shadow:0 10px 30px rgba(0,0,0,0.06); transform:translateY(-2px); }
+  .ring-bg{ stroke:#eae8e1; } .ring-fg{ stroke:#4f6f52; stroke-linecap:round; transition:stroke-dashoffset 1s ease; }
+</style>
+</head>
+<body class="min-h-screen p-5 md:p-10">
+
+<header class="flex items-center justify-between mb-7">
+  <h1 class="text-2xl font-extrabold">學習方格 <span class="text-[#4f6f52]">LearnGrid</span></h1>
+  <div class="flex items-center gap-3">
+    <span class="text-sm text-black/50">哈囉，子晴</span>
+    <div class="w-9 h-9 rounded-full bg-[#4f6f52] text-white flex items-center justify-center font-bold text-sm">子</div>
+  </div>
+</header>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-5 auto-rows-[140px]">
+
+  <div class="cell col-span-2 row-span-2 p-6 flex flex-col justify-between">
+    <div>
+      <p class="text-black/50 text-sm mb-1">本週學習時數</p>
+      <p class="text-5xl font-extrabold" id="hoursNum">0</p>
+      <p class="text-black/50 text-sm mt-1">小時 / 目標 10 小時</p>
+    </div>
+    <div class="w-full h-2 bg-[#eae8e1] rounded-full overflow-hidden">
+      <div class="h-full bg-[#4f6f52] rounded-full transition-all duration-700" id="hoursBar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="cell p-5 flex flex-col items-center justify-center">
+    <svg width="76" height="76" viewBox="0 0 76 76">
+      <circle class="ring-bg" cx="38" cy="38" r="32" fill="none" stroke-width="8"/>
+      <circle class="ring-fg" id="streakRing" cx="38" cy="38" r="32" fill="none" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 38 38)"/>
+    </svg>
+    <p class="font-bold mt-1">連續 12 天</p>
+  </div>
+
+  <div class="cell p-5 flex flex-col justify-center items-center text-center">
+    <p class="text-3xl font-extrabold text-[#c9772f]">3</p>
+    <p class="text-black/50 text-xs mt-1">今天待完成課程</p>
+  </div>
+
+  <div class="cell col-span-2 p-5">
+    <p class="font-semibold mb-3">正在進行</p>
+    <div class="space-y-3" id="courseList"></div>
+  </div>
+
+  <div class="cell col-span-2 row-span-2 p-6">
+    <p class="font-semibold mb-4">本週各科分配</p>
+    <div class="space-y-3" id="subjectBars"></div>
+  </div>
+
+  <div class="cell col-span-2 p-5">
+    <p class="font-semibold mb-3">筆記標籤</p>
+    <div class="flex flex-wrap gap-2" id="tagList"></div>
+  </div>
+
+  <div class="cell col-span-2 md:col-span-4 p-6 flex flex-wrap items-center justify-between gap-4 bg-[#4f6f52] text-white">
+    <div>
+      <p class="font-bold text-lg">今天想學點新東西嗎？</p>
+      <p class="text-white/70 text-sm mt-1">選一個主題，立刻開始 10 分鐘快速複習。</p>
+    </div>
+    <div class="flex gap-2 flex-wrap">
+      <button onclick="startReview('英文單字')" class="bg-white text-[#4f6f52] font-bold px-4 py-2.5 rounded-xl text-sm hover:bg-white/90">英文單字</button>
+      <button onclick="startReview('資料結構')" class="bg-white/15 border border-white/40 font-bold px-4 py-2.5 rounded-xl text-sm hover:bg-white/25">資料結構</button>
+      <button onclick="startReview('財報閱讀')" class="bg-white/15 border border-white/40 font-bold px-4 py-2.5 rounded-xl text-sm hover:bg-white/25">財報閱讀</button>
+    </div>
+  </div>
+
+</div>
+<p id="reviewMsg" class="text-[#4f6f52] font-semibold mt-4 h-6"></p>
+
+<script>
+  const courses = [
+    { name:'UI 設計基礎', progress:72 },
+    { name:'資料結構與演算法', progress:41 },
+    { name:'財報閱讀入門', progress:88 },
+  ];
+  const subjects = [
+    { name:'設計', hours:3.2, color:'#4f6f52' },
+    { name:'程式', hours:2.6, color:'#c9772f' },
+    { name:'財務', hours:1.4, color:'#7a8c76' },
+  ];
+  const tags = ['#閱讀筆記','#考前複習','#待釐清','#重點整理','#已掌握'];
+
+  document.getElementById('courseList').innerHTML = courses.map(c => `
+    <div>
+      <div class="flex justify-between text-sm mb-1"><span class="font-medium">${c.name}</span><span class="text-black/50">${c.progress}%</span></div>
+      <div class="w-full h-1.5 bg-[#eae8e1] rounded-full overflow-hidden"><div class="h-full bg-[#4f6f52] rounded-full" style="width:${c.progress}%"></div></div>
+    </div>`).join('');
+
+  const maxH = Math.max(...subjects.map(s=>s.hours));
+  document.getElementById('subjectBars').innerHTML = subjects.map(s => `
+    <div>
+      <div class="flex justify-between text-sm mb-1"><span>${s.name}</span><span class="text-black/50">${s.hours} 小時</span></div>
+      <div class="w-full h-2.5 bg-[#eae8e1] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${(s.hours/maxH*100).toFixed(0)}%; background:${s.color}"></div></div>
+    </div>`).join('');
+
+  document.getElementById('tagList').innerHTML = tags.map(t => `<span class="px-3 py-1.5 bg-[#f4f3ef] border border-[#eae8e1] rounded-full text-sm cursor-pointer hover:bg-[#eae8e1]" onclick="this.classList.toggle('bg-[#4f6f52]')">${t}</span>`).join('');
+
+  function startReview(topic){
+    document.getElementById('reviewMsg').textContent = `已開始「${topic}」10 分鐘快速複習，加油！`;
+  }
+
+  let h = 0;
+  const target = 6.5;
+  const step = () => {
+    h += 0.15;
+    if(h >= target) h = target;
+    document.getElementById('hoursNum').textContent = h.toFixed(1);
+    document.getElementById('hoursBar').style.width = (h/10*100) + '%';
+    if(h < target) requestAnimationFrame(step);
+  };
+  step();
+
+  const ring = document.getElementById('streakRing');
+  setTimeout(() => { ring.style.strokeDashoffset = 201 - (201 * 0.8); }, 300);
+</script>
+</body>
+</html>

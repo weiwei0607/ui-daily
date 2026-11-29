@@ -1,0 +1,135 @@
+<!-- style #33 Comparative Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通路比對台 ChannelCompare｜電商通路成本比較</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{ font-family:'IBM Plex Sans','Noto Sans TC',sans-serif; }
+  .num{ font-family:'JetBrains Mono','Noto Sans TC',monospace; }
+  body{ background:#0f1511; color:#e7ede8; }
+  .panel{ background:#161f19; border:1px solid #27352c; border-radius:0.9rem; }
+  th{ font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:#8ba396; }
+  .best-col{ background:rgba(74,222,128,0.08); }
+  .sort-btn.active{ color:#4ade80; }
+  tr:hover td{ background:rgba(255,255,255,0.02); }
+</style>
+</head>
+<body class="min-h-screen px-5 md:px-10 py-8">
+
+<header class="flex flex-wrap items-center justify-between gap-4 mb-7">
+  <div>
+    <h1 class="text-2xl font-bold">通路比對台 <span class="text-emerald-400">ChannelCompare</span></h1>
+    <p class="text-[#8ba396] text-sm mt-1">即時比較 5 個電商通路的費用與效益結構</p>
+  </div>
+  <div class="panel px-4 py-2 flex items-center gap-3 text-sm">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span class="num text-[#8ba396]">資料更新：2026-11-29 09:00</span>
+  </div>
+</header>
+
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-7">
+  <div class="panel p-5"><p class="text-[#8ba396] text-xs mb-1">本月總訂單</p><p class="num text-3xl font-bold">4,812</p></div>
+  <div class="panel p-5"><p class="text-[#8ba396] text-xs mb-1">平均抽成</p><p class="num text-3xl font-bold text-amber-400">6.8%</p></div>
+  <div class="panel p-5"><p class="text-[#8ba396] text-xs mb-1">最佳淨利通路</p><p class="text-2xl font-bold text-emerald-400">自營官網</p></div>
+  <div class="panel p-5"><p class="text-[#8ba396] text-xs mb-1">平均到貨天數</p><p class="num text-3xl font-bold">2.4<span class="text-sm text-[#8ba396]"> 天</span></p></div>
+</section>
+
+<section class="panel p-5 mb-7">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <p class="font-semibold">通路比較表</p>
+    <div class="flex gap-2 text-sm">
+      <span class="text-[#8ba396]">依排序：</span>
+      <button class="sort-btn active" onclick="sortBy('fee','asc',this)">抽成最低</button>
+      <button class="sort-btn" onclick="sortBy('margin','desc',this)">淨利最高</button>
+      <button class="sort-btn" onclick="sortBy('orders','desc',this)">訂單最多</button>
+    </div>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm" id="compareTable">
+      <thead>
+        <tr class="text-left border-b border-[#27352c]">
+          <th class="py-2 pr-3 cursor-pointer" onclick="setBasis(this,'channel')">通路</th>
+          <th class="py-2 pr-3 cursor-pointer" onclick="setBasis(this,'orders')">本月訂單</th>
+          <th class="py-2 pr-3 cursor-pointer" onclick="setBasis(this,'fee')">平台抽成</th>
+          <th class="py-2 pr-3 cursor-pointer" onclick="setBasis(this,'shipping')">平均出貨天數</th>
+          <th class="py-2 pr-3 cursor-pointer" onclick="setBasis(this,'margin')">淨利率</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="text-xs text-[#8ba396] mt-3">點擊任一欄名可將該欄設為比較基準，表現最佳的欄位會以綠色標示。</p>
+</section>
+
+<section class="panel p-5">
+  <p class="font-semibold mb-4">抽成 vs 淨利率 對照</p>
+  <div class="space-y-3" id="barChart"></div>
+</section>
+
+<script>
+  const data = [
+    { channel:'自營官網', orders:1120, fee:1.5, shipping:1.8, margin:31.2 },
+    { channel:'蝦皮商城', orders:1860, fee:7.5, shipping:2.1, margin:18.4 },
+    { channel:'momo購物', orders:980, fee:9.2, shipping:2.6, margin:15.1 },
+    { channel:'PChome', orders:540, fee:8.0, shipping:3.0, margin:16.8 },
+    { channel:'Instagram 直播', orders:312, fee:3.0, shipping:3.2, margin:24.6 },
+  ];
+
+  let basis = 'fee';
+  let sortKey = 'fee', sortDir = 'asc';
+
+  function bestColumnValue(key){
+    if(key==='channel') return null;
+    const vals = data.map(d=>d[key]);
+    if(key==='fee' || key==='shipping') return Math.min(...vals);
+    return Math.max(...vals);
+  }
+
+  function render(){
+    const sorted = [...data].sort((a,b)=>{
+      const diff = a[sortKey] - b[sortKey];
+      return sortDir==='asc' ? diff : -diff;
+    });
+    const bestVal = bestColumnValue(basis);
+    const tbody = document.getElementById('tbody');
+    tbody.innerHTML = sorted.map(d => `
+      <tr class="border-b border-[#1d2a22]">
+        <td class="py-3 pr-3 font-semibold ${basis==='channel'?'best-col':''}">${d.channel}</td>
+        <td class="py-3 pr-3 num ${basis==='orders' && d.orders===bestVal ? 'best-col text-emerald-400 font-bold':''}">${d.orders.toLocaleString('en-US')}</td>
+        <td class="py-3 pr-3 num ${basis==='fee' && d.fee===bestVal ? 'best-col text-emerald-400 font-bold':''}">${d.fee.toFixed(1)}%</td>
+        <td class="py-3 pr-3 num ${basis==='shipping' && d.shipping===bestVal ? 'best-col text-emerald-400 font-bold':''}">${d.shipping.toFixed(1)} 天</td>
+        <td class="py-3 pr-3 num ${basis==='margin' && d.margin===bestVal ? 'best-col text-emerald-400 font-bold':''}">${d.margin.toFixed(1)}%</td>
+      </tr>`).join('');
+
+    const chart = document.getElementById('barChart');
+    const maxMargin = Math.max(...data.map(d=>d.margin));
+    chart.innerHTML = data.map(d => `
+      <div>
+        <div class="flex justify-between text-xs mb-1"><span>${d.channel}</span><span class="num text-[#8ba396]">抽成 ${d.fee}% ・ 淨利 ${d.margin}%</span></div>
+        <div class="w-full h-2 bg-[#27352c] rounded-full overflow-hidden">
+          <div class="h-full bg-emerald-400 rounded-full" style="width:${(d.margin/maxMargin*100).toFixed(0)}%"></div>
+        </div>
+      </div>`).join('');
+  }
+
+  function setBasis(th, key){
+    basis = key;
+    render();
+  }
+
+  function sortBy(key, dir, btn){
+    sortKey = key; sortDir = dir;
+    document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>

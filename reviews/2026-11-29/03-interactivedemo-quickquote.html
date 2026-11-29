@@ -1,0 +1,152 @@
+<!-- style #25 Interactive Demo -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好估價 QuickQuote｜裝修費用試算</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{ font-family:'Albert Sans','Noto Sans TC',sans-serif; }
+  body{ background:#f7f6f3; color:#1f2a1f; }
+  input[type=range]{ -webkit-appearance:none; height:8px; border-radius:6px; background:#e3e0d8; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:24px; height:24px; border-radius:50%; background:#2f7a52; cursor:pointer; border:4px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  input[type=range]::-moz-range-thumb{ width:24px; height:24px; border-radius:50%; background:#2f7a52; cursor:pointer; border:4px solid #fff; }
+  .seg-btn.active{ background:#2f7a52; color:#fff; }
+  .price-flip{ transition: all .25s ease; }
+  .card{ background:#fff; border-radius:1.25rem; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+</style>
+</head>
+<body class="min-h-screen">
+
+<nav class="px-6 md:px-10 py-5 flex items-center justify-between border-b border-black/5 bg-white">
+  <h1 class="text-xl font-extrabold">好估價 <span class="text-[#2f7a52]">QuickQuote</span></h1>
+  <span class="text-sm text-black/50">試算不綁約・結果僅供參考</span>
+</nav>
+
+<main class="max-w-6xl mx-auto px-6 md:px-10 py-10 grid lg:grid-cols-[1.1fr_0.9fr] gap-8">
+
+  <section class="card p-7 space-y-8">
+    <div>
+      <h2 class="text-2xl font-extrabold mb-1">拉拉看，立刻看到你的裝修價格</h2>
+      <p class="text-black/50 text-sm">所有欄位都可以直接試，數字會跟著你的選擇即時重算。</p>
+    </div>
+
+    <div>
+      <label class="font-semibold flex justify-between mb-2">
+        <span>空間坪數</span><span class="text-[#2f7a52] font-bold" id="pingLabel">28 坪</span>
+      </label>
+      <input type="range" min="10" max="80" value="28" class="w-full" id="pingSlider" oninput="recalc()">
+      <div class="flex justify-between text-xs text-black/40 mt-1"><span>10 坪</span><span>80 坪</span></div>
+    </div>
+
+    <div>
+      <p class="font-semibold mb-2">裝修類型</p>
+      <div class="grid grid-cols-3 gap-2" id="typeGroup">
+        <button class="seg-btn active py-3 rounded-xl border border-black/10 text-sm font-semibold" data-val="1.0" data-label="輕裝修" onclick="selectType(this)">輕裝修</button>
+        <button class="seg-btn py-3 rounded-xl border border-black/10 text-sm font-semibold" data-val="1.6" data-label="標準裝修" onclick="selectType(this)">標準裝修</button>
+        <button class="seg-btn py-3 rounded-xl border border-black/10 text-sm font-semibold" data-val="2.4" data-label="全屋精裝" onclick="selectType(this)">全屋精裝</button>
+      </div>
+    </div>
+
+    <div>
+      <p class="font-semibold mb-2">加選項目（可多選）</p>
+      <div class="space-y-2" id="addonGroup">
+        <label class="card flex items-center justify-between px-4 py-3 cursor-pointer border border-black/5">
+          <span class="flex items-center gap-3"><input type="checkbox" class="w-4 h-4" data-cost="45000" onchange="recalc()"> 系統廚具更新</span>
+          <span class="text-black/50 text-sm">+NT$ 45,000</span>
+        </label>
+        <label class="card flex items-center justify-between px-4 py-3 cursor-pointer border border-black/5">
+          <span class="flex items-center gap-3"><input type="checkbox" class="w-4 h-4" data-cost="32000" onchange="recalc()"> 全室智慧照明</span>
+          <span class="text-black/50 text-sm">+NT$ 32,000</span>
+        </label>
+        <label class="card flex items-center justify-between px-4 py-3 cursor-pointer border border-black/5">
+          <span class="flex items-center gap-3"><input type="checkbox" class="w-4 h-4" data-cost="28000" onchange="recalc()"> 衛浴防水翻新</span>
+          <span class="text-black/50 text-sm">+NT$ 28,000</span>
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <p class="font-semibold mb-2">期望完工時程</p>
+      <select id="timeSelect" onchange="recalc()" class="w-full border border-black/10 rounded-xl px-4 py-3 text-sm">
+        <option value="1">標準排程（12 週）</option>
+        <option value="1.15">趕工排程（8 週，+15%）</option>
+        <option value="0.95">彈性排程（16 週，-5%）</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="space-y-6">
+    <div class="card p-7 bg-[#1f2a1f] text-white">
+      <p class="text-white/60 text-sm mb-1">預估總費用</p>
+      <p class="price-flip text-5xl font-extrabold num" id="totalPrice">NT$ 0</p>
+      <p class="text-white/50 text-xs mt-2">試算結果依選項即時更新，實際報價依現場丈量調整</p>
+      <div class="border-t border-white/15 mt-5 pt-5 space-y-2 text-sm" id="breakdown"></div>
+    </div>
+
+    <div class="card p-6">
+      <p class="font-semibold mb-3">想要更精準的報價？</p>
+      <form id="leadForm" class="space-y-3" onsubmit="submitLead(event)">
+        <input required type="text" placeholder="您的稱呼" class="w-full border border-black/10 rounded-lg px-4 py-2.5 text-sm">
+        <input required type="tel" placeholder="聯絡電話" class="w-full border border-black/10 rounded-lg px-4 py-2.5 text-sm">
+        <button type="submit" class="w-full bg-[#2f7a52] text-white font-bold py-3 rounded-lg hover:bg-[#245f40] transition">預約到府丈量</button>
+      </form>
+      <p id="leadMsg" class="text-[#2f7a52] text-sm font-semibold mt-2 h-5"></p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const BASE_PER_PING = 18000;
+
+  function selectType(btn){
+    document.querySelectorAll('#typeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    recalc();
+  }
+
+  function recalc(){
+    const ping = parseInt(document.getElementById('pingSlider').value, 10);
+    document.getElementById('pingLabel').textContent = ping + ' 坪';
+
+    const typeBtn = document.querySelector('#typeGroup .seg-btn.active');
+    const typeMult = parseFloat(typeBtn.dataset.val);
+    const typeLabel = typeBtn.dataset.label;
+
+    const timeMult = parseFloat(document.getElementById('timeSelect').value);
+
+    let addonTotal = 0;
+    let addonLines = [];
+    document.querySelectorAll('#addonGroup input[type=checkbox]').forEach(cb => {
+      if(cb.checked){
+        addonTotal += parseInt(cb.dataset.cost, 10);
+        addonLines.push(cb.closest('label').querySelector('span').textContent.trim());
+      }
+    });
+
+    const base = ping * BASE_PER_PING * typeMult * timeMult;
+    const total = Math.round((base + addonTotal) / 100) * 100;
+
+    document.getElementById('totalPrice').textContent = 'NT$ ' + total.toLocaleString('en-US');
+
+    let html = `<div class="flex justify-between text-white/70"><span>基礎工程（${typeLabel}・${ping} 坪）</span><span>NT$ ${Math.round(base).toLocaleString('en-US')}</span></div>`;
+    if(addonLines.length){
+      html += addonLines.map(l => `<div class="flex justify-between text-white/70"><span>${l}</span><span>已加選</span></div>`).join('');
+    }
+    document.getElementById('breakdown').innerHTML = html;
+  }
+
+  function submitLead(e){
+    e.preventDefault();
+    document.getElementById('leadMsg').textContent = '已收到您的預約，專員將於 1 個工作日內與您聯繫。';
+    e.target.reset();
+  }
+
+  recalc();
+</script>
+</body>
+</html>
