@@ -1,0 +1,196 @@
+<!-- style #37 Sales Intelligence -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成交雷達 DealRadar · 業務戰情儀表板</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'IBM Plex Sans', sans-serif; background:#f4f6fa; color:#1e293b; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .card{ background:#fff; border:1px solid #e2e8f0; border-radius:14px; }
+  .up{ color:#059669; } .down{ color:#dc2626; }
+  .bar{ background: linear-gradient(90deg,#2563eb,#60a5fa); border-radius:6px; }
+  .rank-row:nth-child(1) .avatar{ background:#fde68a; }
+  .rank-row:nth-child(2) .avatar{ background:#e2e8f0; }
+  .rank-row:nth-child(3) .avatar{ background:#fecaca; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex">
+  <!-- sidebar -->
+  <aside class="w-56 min-h-screen bg-slate-900 text-slate-300 px-5 py-6 hidden md:block">
+    <p class="text-white font-semibold text-lg mb-8">📡 成交雷達</p>
+    <nav class="space-y-1 text-sm">
+      <a class="block px-3 py-2 rounded-lg bg-slate-800 text-white font-medium">總覽儀表板</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800">銷售管線</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800">客戶名單</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800">業務排行榜</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800">目標設定</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800">報表匯出</a>
+    </nav>
+    <div class="mt-10 p-4 rounded-xl bg-slate-800 text-xs">
+      <p class="text-slate-400">本季目標達成</p>
+      <p class="mono text-white text-xl mt-1">78.4%</p>
+    </div>
+  </aside>
+
+  <!-- main -->
+  <main class="flex-1 px-6 md:px-10 py-8">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-2xl font-bold">業務戰情總覽</h1>
+        <p class="text-slate-500 text-sm mt-1">2026 年 11 月 30 日 · 第四季最後一週</p>
+      </div>
+      <div class="flex gap-3">
+        <select class="border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white">
+          <option>全公司</option>
+          <option>北區業務部</option>
+          <option>企業大客戶組</option>
+        </select>
+        <button class="bg-blue-600 text-white rounded-lg px-4 py-2 text-sm font-medium">匯出報表</button>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="grid md:grid-cols-4 gap-5 mb-8">
+      <div class="card p-5">
+        <p class="text-slate-500 text-xs">本月成交金額</p>
+        <p class="mono text-2xl font-bold mt-2">NT$ 8,420,000</p>
+        <p class="up text-xs mt-1 font-medium">▲ 12.3% 較上月</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-slate-500 text-xs">進行中商機</p>
+        <p class="mono text-2xl font-bold mt-2">146 筆</p>
+        <p class="up text-xs mt-1 font-medium">▲ 8 筆 新增商機</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-slate-500 text-xs">平均成交週期</p>
+        <p class="mono text-2xl font-bold mt-2">23.6 天</p>
+        <p class="down text-xs mt-1 font-medium">▼ 2.1 天 較上季</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-slate-500 text-xs">贏單率</p>
+        <p class="mono text-2xl font-bold mt-2">31.2%</p>
+        <p class="up text-xs mt-1 font-medium">▲ 1.8pt 較上季</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- pipeline -->
+      <div class="card p-6 md:col-span-2">
+        <div class="flex justify-between items-center mb-5">
+          <h3 class="font-semibold">銷售管線階段分布</h3>
+          <span class="text-xs text-slate-400">共 146 筆商機</span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>初步接洽</span><span class="mono">42 筆 · NT$ 3.1M</span></div>
+            <div class="h-2.5 bg-slate-100 rounded-full"><div class="bar h-2.5" style="width:85%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>需求確認</span><span class="mono">38 筆 · NT$ 4.4M</span></div>
+            <div class="h-2.5 bg-slate-100 rounded-full"><div class="bar h-2.5" style="width:68%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>提案報價</span><span class="mono">31 筆 · NT$ 5.9M</span></div>
+            <div class="h-2.5 bg-slate-100 rounded-full"><div class="bar h-2.5" style="width:52%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>合約議約</span><span class="mono">22 筆 · NT$ 6.8M</span></div>
+            <div class="h-2.5 bg-slate-100 rounded-full"><div class="bar h-2.5" style="width:38%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span>準備簽約</span><span class="mono">13 筆 · NT$ 4.2M</span></div>
+            <div class="h-2.5 bg-slate-100 rounded-full"><div class="bar h-2.5" style="width:21%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- leaderboard -->
+      <div class="card p-6">
+        <h3 class="font-semibold mb-5">本月業務排行榜</h3>
+        <div class="space-y-3">
+          <div class="rank-row flex items-center gap-3">
+            <div class="avatar w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">1</div>
+            <div class="flex-1">
+              <p class="text-sm font-medium">陳怡君</p>
+              <p class="text-xs text-slate-400">企業大客戶組</p>
+            </div>
+            <p class="mono text-sm font-semibold">NT$ 1.8M</p>
+          </div>
+          <div class="rank-row flex items-center gap-3">
+            <div class="avatar w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">2</div>
+            <div class="flex-1">
+              <p class="text-sm font-medium">林家瑋</p>
+              <p class="text-xs text-slate-400">北區業務部</p>
+            </div>
+            <p class="mono text-sm font-semibold">NT$ 1.5M</p>
+          </div>
+          <div class="rank-row flex items-center gap-3">
+            <div class="avatar w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">3</div>
+            <div class="flex-1">
+              <p class="text-sm font-medium">吳承恩</p>
+              <p class="text-xs text-slate-400">中區業務部</p>
+            </div>
+            <p class="mono text-sm font-semibold">NT$ 1.1M</p>
+          </div>
+          <div class="rank-row flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold">4</div>
+            <div class="flex-1">
+              <p class="text-sm font-medium">黃雅婷</p>
+              <p class="text-xs text-slate-400">北區業務部</p>
+            </div>
+            <p class="mono text-sm font-semibold">NT$ 980K</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- recent deals table -->
+    <div class="card p-6 mt-6">
+      <h3 class="font-semibold mb-4">本週重點商機追蹤</h3>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-slate-400 border-b border-slate-100">
+            <th class="py-2 font-medium">客戶名稱</th>
+            <th class="py-2 font-medium">負責人</th>
+            <th class="py-2 font-medium">階段</th>
+            <th class="py-2 font-medium text-right">預估金額</th>
+            <th class="py-2 font-medium text-right">贏單機率</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="py-3">光耀科技股份有限公司</td>
+            <td class="py-3 text-slate-500">陳怡君</td>
+            <td class="py-3"><span class="bg-amber-100 text-amber-700 text-xs px-2 py-1 rounded-full">合約議約</span></td>
+            <td class="py-3 text-right mono">NT$ 2,400,000</td>
+            <td class="py-3 text-right mono up">78%</td>
+          </tr>
+          <tr>
+            <td class="py-3">新亞物流集團</td>
+            <td class="py-3 text-slate-500">林家瑋</td>
+            <td class="py-3"><span class="bg-emerald-100 text-emerald-700 text-xs px-2 py-1 rounded-full">準備簽約</span></td>
+            <td class="py-3 text-right mono">NT$ 1,850,000</td>
+            <td class="py-3 text-right mono up">91%</td>
+          </tr>
+          <tr>
+            <td class="py-3">勝群連鎖餐飲</td>
+            <td class="py-3 text-slate-500">吳承恩</td>
+            <td class="py-3"><span class="bg-sky-100 text-sky-700 text-xs px-2 py-1 rounded-full">提案報價</span></td>
+            <td class="py-3 text-right mono">NT$ 960,000</td>
+            <td class="py-3 text-right mono down">46%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

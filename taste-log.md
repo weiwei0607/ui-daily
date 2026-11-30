@@ -21,6 +21,10 @@
 
 ## 紀錄（每輪追加，最新在上）
 
+### 2026-11-30（6 個，#01–06）
+- 本輪開工前用 `curl -m 10` 測試三個 host：Firebase（`b-battle-580b5-default-rtdb.firebaseio.com`）回 `connect_rejected` HTTP 403（agent-proxy 明確標示為政策拒絕，非暫時性逾時）；GitHub（`api.github.com/repos/weiwei0607/ui-daily`）回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致，無法讀取上一批（11-29）按讚結果，沿用「已確認偏好」規則生成本輪；Telegram 改走系統 PushNotification 管道補發通知。畫廊頁內的 ❤️ fetch 邏輯仍完整保留，僅本容器對外連線被擋，不影響韡寧瀏覽器端實際點讚。
+- 本輪統計歷史 `reviews/` 風格使用次數（全數集中在 10–13 次，分布均勻），並避開最近三天（11-27/28/29）用過的 18 種風格（#19/23/35/47/40/06/16/57/08/30/43/20/15/14/25/33/48/53），挑了跨 A/B/C/D 四組、字體嚴格依「已確認偏好」分流的 6 個方向：**Glassmorphism #03**（A 組圓潤風，依規則改用 Baloo 2 + Quicksand 取代配方表預設 Inter，做成寵物照護 App「毛孩好朋友」）、**Feature-Rich Showcase #22**（B 組結構，Sora + IBM Plex Sans 避開 Inter 當主美術字，做成團隊協作 SaaS「任務雲 TaskCloud」）、**Sales Intelligence #37**（C 組儀表板，IBM Plex Sans + JetBrains Mono 等寬數字慣例，做成業務戰情儀表板「成交雷達 DealRadar」）、**Neubrutalism v2 #54**（D 組，粗展示字 Archivo Black + Space Grotesk，做成潮流選品 App「狠潮選物」）、**Minimalism/Swiss #01**（A 組編輯/權威風，依規則改用 Playfair Display + Noto Serif TC 報紙體取代配方表預設 Helvetica Neue，做成深度報導雜誌「長鏡頭 LongLens」）、**Retro-Futurism #11**（D 組，Orbitron + Share Tech Mono 霓虹科幻展示字，做成復古電子音樂電台「霓虹電馭 NEONDRIVE」）。六個皆未使用 Inter/Helvetica 當主美術字體，全數繁體中文文案，逐檔以簡體字清單掃描確認零命中（僅「系」誤判，該字繁簡同形非污染）。
+
 ### 2026-11-29（6 個，#01–06）
 - 本輪開工前用 `curl -m 10` 測試三個 host：Firebase（`b-battle-580b5-default-rtdb.firebaseio.com`）與 Telegram（`api.telegram.org`）皆被代理回 `connect_rejected` HTTP 403（agent-proxy 明確標示為政策拒絕，非暫時性逾時）；GitHub（`api.github.com/repos/weiwei0607/ui-daily`）回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致，無法讀取上一批（11-28）按讚結果，沿用「已確認偏好」規則生成本輪；Telegram 改走系統 PushNotification 管道補發通知。
 - 開工前先 `git fetch` 確認本地落後 `origin/master`（HEAD 為 detached 但與 `origin/master` 同一 commit），用 `git checkout -B master origin/master` 對齊後再開始。

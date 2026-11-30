@@ -1,0 +1,156 @@
+<!-- style #22 Feature-Rich Showcase -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任務雲 TaskCloud · 團隊協作平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'IBM Plex Sans', sans-serif; background:#0b0f1a; color:#e6e9f2; }
+  .font-display{ font-family:'Sora', sans-serif; }
+  .grad-text{
+    background: linear-gradient(90deg,#7dd3fc,#a78bfa,#f472b6);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .card{
+    background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .card:hover{ transform: translateY(-4px); border-color: rgba(167,139,250,0.4); }
+  .glow{ box-shadow: 0 0 80px rgba(124,58,237,0.25); }
+  .dot-grid{
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+</style>
+</head>
+<body class="dot-grid">
+
+<nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+  <div class="flex items-center gap-2 font-display font-700 text-lg">
+    <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-purple-500 inline-flex items-center justify-center text-sm">☁️</span>
+    任務雲 TaskCloud
+  </div>
+  <div class="hidden md:flex gap-8 text-sm text-slate-300 font-medium">
+    <a href="#features" class="hover:text-white">功能</a>
+    <a href="#workflow" class="hover:text-white">工作流程</a>
+    <a href="#pricing" class="hover:text-white">方案價格</a>
+    <a href="#" class="hover:text-white">客戶案例</a>
+  </div>
+  <div class="flex gap-3">
+    <button class="text-sm text-slate-300 hover:text-white px-3">登入</button>
+    <button class="text-sm bg-white text-slate-900 font-semibold px-5 py-2 rounded-lg hover:bg-slate-200">免費試用</button>
+  </div>
+</nav>
+
+<header class="max-w-5xl mx-auto px-6 pt-16 pb-20 text-center relative">
+  <div class="absolute inset-x-0 top-0 h-72 glow -z-10"></div>
+  <span class="inline-block text-xs font-semibold tracking-wide text-purple-300 bg-purple-500/10 border border-purple-500/30 rounded-full px-3 py-1 mb-6">新版本 · 跨團隊自動化上線</span>
+  <h1 class="font-display text-4xl md:text-6xl font-800 leading-tight">
+    讓團隊的工作<br><span class="grad-text">不再散落在十個地方</span>
+  </h1>
+  <p class="mt-6 text-slate-400 text-lg max-w-2xl mx-auto">
+    任務、文件、進度與自動化流程，整合在一個工作空間。超過 6,200 個團隊用它取代凌亂的訊息群組與試算表。
+  </p>
+  <div class="mt-9 flex justify-center gap-4">
+    <button class="bg-gradient-to-r from-sky-400 to-purple-500 text-slate-900 font-display font-700 px-7 py-3 rounded-xl hover:opacity-90">立即免費開始</button>
+    <button class="border border-slate-700 px-7 py-3 rounded-xl font-display font-600 hover:border-slate-500">預約產品 Demo</button>
+  </div>
+  <p class="mt-4 text-xs text-slate-500">無需信用卡 · 14 天完整功能試用</p>
+</header>
+
+<section id="features" class="max-w-6xl mx-auto px-6 py-10">
+  <div class="text-center mb-14">
+    <h2 class="font-display text-3xl font-700">一個平台，取代五個工具</h2>
+    <p class="text-slate-400 mt-3">從排程到報表，每一個團隊日常都內建在同一個地方</p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="card rounded-2xl p-7">
+      <div class="w-11 h-11 rounded-xl bg-sky-500/15 flex items-center justify-center text-xl mb-5">🗂️</div>
+      <h3 class="font-display font-700 text-lg mb-2">看板與時間軸</h3>
+      <p class="text-slate-400 text-sm leading-relaxed">拖拉就能排程，自動依照優先度排序，誰在忙什麼一目了然。</p>
+    </div>
+    <div class="card rounded-2xl p-7">
+      <div class="w-11 h-11 rounded-xl bg-purple-500/15 flex items-center justify-center text-xl mb-5">⚙️</div>
+      <h3 class="font-display font-700 text-lg mb-2">無程式碼自動化</h3>
+      <p class="text-slate-400 text-sm leading-relaxed">「任務完成就通知客戶」這種規則，用三個步驟設定完成，不用寫一行程式。</p>
+    </div>
+    <div class="card rounded-2xl p-7">
+      <div class="w-11 h-11 rounded-xl bg-pink-500/15 flex items-center justify-center text-xl mb-5">📊</div>
+      <h3 class="font-display font-700 text-lg mb-2">即時進度報表</h3>
+      <p class="text-slate-400 text-sm leading-relaxed">專案健康度一張圖看完，延遲項目自動標紅，不用再手動催進度。</p>
+    </div>
+    <div class="card rounded-2xl p-7">
+      <div class="w-11 h-11 rounded-xl bg-emerald-500/15 flex items-center justify-center text-xl mb-5">💬</div>
+      <h3 class="font-display font-700 text-lg mb-2">任務內討論串</h3>
+      <p class="text-slate-400 text-sm leading-relaxed">討論直接掛在任務上，日後回頭找決策脈絡，不再翻聊天記錄。</p>
+    </div>
+    <div class="card rounded-2xl p-7">
+      <div class="w-11 h-11 rounded-xl bg-amber-500/15 flex items-center justify-center text-xl mb-5">🔗</div>
+      <h3 class="font-display font-700 text-lg mb-2">60＋ 整合串接</h3>
+      <p class="text-slate-400 text-sm leading-relaxed">Slack、Google 日曆、GitHub、發票系統，既有工具直接接上不用搬家。</p>
+    </div>
+    <div class="card rounded-2xl p-7">
+      <div class="w-11 h-11 rounded-xl bg-indigo-500/15 flex items-center justify-center text-xl mb-5">🔒</div>
+      <h3 class="font-display font-700 text-lg mb-2">企業級權限控管</h3>
+      <p class="text-slate-400 text-sm leading-relaxed">依部門、專案、客戶設定存取權限，敏感資料只有該看的人能看。</p>
+    </div>
+  </div>
+</section>
+
+<section id="workflow" class="max-w-6xl mx-auto px-6 py-16">
+  <div class="card rounded-3xl p-8 md:p-12 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="text-xs font-semibold text-sky-300">工作流程</span>
+      <h3 class="font-display text-2xl md:text-3xl font-700 mt-2 mb-4">從接案到結案，<br>流程自己會跑</h3>
+      <ul class="space-y-3 text-slate-300 text-sm">
+        <li class="flex gap-3"><span class="text-emerald-400">✓</span>客戶下單 → 自動建立專案與任務清單</li>
+        <li class="flex gap-3"><span class="text-emerald-400">✓</span>任務逾期 → 自動通知負責人與主管</li>
+        <li class="flex gap-3"><span class="text-emerald-400">✓</span>專案結案 → 自動產出結案報告與請款單</li>
+      </ul>
+    </div>
+    <div class="bg-slate-900/60 rounded-2xl p-5 border border-slate-700/60 font-mono text-xs text-slate-400">
+      <p class="text-slate-500 mb-2">// 自動化規則範例</p>
+      <p><span class="text-sky-400">當</span> 任務狀態 = 完成</p>
+      <p><span class="text-purple-400">且</span> 標籤 = 客戶交付物</p>
+      <p><span class="text-emerald-400">執行</span> 寄送通知 → 客戶負責人</p>
+      <p><span class="text-emerald-400">執行</span> 建立 → 請款任務</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="max-w-5xl mx-auto px-6 py-16 text-center">
+  <h2 class="font-display text-3xl font-700 mb-10">簡單透明的方案</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="card rounded-2xl p-7">
+      <p class="font-display font-700 text-lg">基礎版</p>
+      <p class="font-display text-3xl font-800 mt-3">NT$0</p>
+      <p class="text-slate-500 text-xs mb-5">最多 5 人團隊</p>
+      <button class="w-full border border-slate-700 rounded-lg py-2 text-sm hover:border-slate-500">開始使用</button>
+    </div>
+    <div class="card rounded-2xl p-7 border-sky-400/50 glow">
+      <p class="font-display font-700 text-lg text-sky-300">專業版</p>
+      <p class="font-display text-3xl font-800 mt-3">NT$390<span class="text-sm text-slate-500">／人／月</span></p>
+      <p class="text-slate-500 text-xs mb-5">無限專案＋自動化流程</p>
+      <button class="w-full bg-gradient-to-r from-sky-400 to-purple-500 text-slate-900 font-700 rounded-lg py-2 text-sm">立即升級</button>
+    </div>
+    <div class="card rounded-2xl p-7">
+      <p class="font-display font-700 text-lg">企業版</p>
+      <p class="font-display text-3xl font-800 mt-3">客製報價</p>
+      <p class="text-slate-500 text-xs mb-5">專屬客戶經理＋SSO</p>
+      <button class="w-full border border-slate-700 rounded-lg py-2 text-sm hover:border-slate-500">聯絡銷售</button>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center py-10 text-slate-500 text-xs border-t border-slate-800">
+  © 2026 任務雲 TaskCloud · 讓團隊協作回到一個地方
+</footer>
+
+</body>
+</html>

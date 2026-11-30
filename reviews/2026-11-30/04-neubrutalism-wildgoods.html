@@ -1,0 +1,126 @@
+<!-- style #54 Neubrutalism v2 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狠潮選物 · 限量潮流選品 App</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Space Grotesk', sans-serif; background:#fdf6e9; color:#111; }
+  .display{ font-family:'Archivo Black', sans-serif; }
+  .nb-card{
+    background:#fff; border:3px solid #111; border-radius:18px;
+    box-shadow: 8px 8px 0 #111;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .nb-card:hover{ transform: translate(-3px,-3px); box-shadow: 11px 11px 0 #111; }
+  .nb-btn{
+    border:3px solid #111; border-radius:12px; box-shadow:5px 5px 0 #111;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .nb-btn:hover{ transform: translate(-2px,-2px); box-shadow:7px 7px 0 #111; }
+  .nb-btn:active{ transform: translate(2px,2px); box-shadow:2px 2px 0 #111; }
+  .tag{ border:2.5px solid #111; border-radius:999px; }
+</style>
+</head>
+<body>
+
+<nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+  <span class="display text-xl">狠潮選物</span>
+  <div class="hidden md:flex gap-6 font-semibold text-sm">
+    <a href="#drops" class="hover:underline">最新開賣</a>
+    <a href="#how" class="hover:underline">搶購規則</a>
+    <a href="#" class="hover:underline">社群戰績</a>
+  </div>
+  <button class="nb-btn bg-yellow-300 px-4 py-2 display text-xs">立即登入</button>
+</nav>
+
+<header class="max-w-6xl mx-auto px-6 pt-6 pb-16">
+  <div class="nb-card bg-[#ff6b6b] p-8 md:p-14 relative overflow-hidden">
+    <div class="absolute -right-10 -top-10 w-40 h-40 bg-yellow-300 border-4 border-black rounded-full hidden md:block"></div>
+    <span class="tag inline-block bg-white px-3 py-1 text-xs font-bold mb-5">⚡ 限量搶購中</span>
+    <h1 class="display text-4xl md:text-6xl leading-[1.05] text-white" style="text-shadow:3px 3px 0 #111;">
+      手慢無的款，<br>這裡先讓你知道
+    </h1>
+    <p class="mt-5 text-white font-semibold max-w-md">每週三 12:00 準點開賣，街頭品牌、聯名限定、二手真品全部一個 App 搶。</p>
+    <div class="mt-8 flex gap-4 flex-wrap">
+      <button class="nb-btn bg-white px-7 py-3 display text-sm">下載 App</button>
+      <button class="nb-btn bg-[#4ecdc4] px-7 py-3 display text-sm">查看開賣時程</button>
+    </div>
+  </div>
+</header>
+
+<section id="drops" class="max-w-6xl mx-auto px-6 pb-16">
+  <h2 class="display text-2xl md:text-3xl mb-8">本週開賣清單</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="nb-card overflow-hidden">
+      <div class="h-40 bg-[#a388ee] border-b-3 border-black flex items-center justify-center text-5xl">👟</div>
+      <div class="p-5">
+        <span class="tag inline-block bg-yellow-300 px-2.5 py-0.5 text-xs font-bold mb-2">聯名限定</span>
+        <p class="display text-sm mb-1">狼跑者 02 · 霧灰配色</p>
+        <p class="text-sm text-slate-600 mb-3">全球限量 800 雙，台灣配額 60 雙</p>
+        <div class="flex justify-between items-center">
+          <span class="font-bold">NT$ 6,280</span>
+          <button class="nb-btn bg-[#ff6b6b] text-white px-4 py-1.5 text-xs display">加入搶購</button>
+        </div>
+      </div>
+    </div>
+    <div class="nb-card overflow-hidden">
+      <div class="h-40 bg-[#4ecdc4] border-b-3 border-black flex items-center justify-center text-5xl">🧥</div>
+      <div class="p-5">
+        <span class="tag inline-block bg-[#ff6b6b] text-white px-2.5 py-0.5 text-xs font-bold mb-2">二手真品</span>
+        <p class="display text-sm mb-1">古著工裝外套 · 90 年代</p>
+        <p class="text-sm text-slate-600 mb-3">已通過三階段真品鑑定</p>
+        <div class="flex justify-between items-center">
+          <span class="font-bold">NT$ 3,450</span>
+          <button class="nb-btn bg-[#ff6b6b] text-white px-4 py-1.5 text-xs display">加入搶購</button>
+        </div>
+      </div>
+    </div>
+    <div class="nb-card overflow-hidden">
+      <div class="h-40 bg-yellow-300 border-b-3 border-black flex items-center justify-center text-5xl">🧢</div>
+      <div class="p-5">
+        <span class="tag inline-block bg-yellow-300 px-2.5 py-0.5 text-xs font-bold mb-2">本季新品</span>
+        <p class="display text-sm mb-1">狠潮選物 × 街頭藝術家聯名帽</p>
+        <p class="text-sm text-slate-600 mb-3">每位用戶限購 1 件</p>
+        <div class="flex justify-between items-center">
+          <span class="font-bold">NT$ 1,280</span>
+          <button class="nb-btn bg-[#ff6b6b] text-white px-4 py-1.5 text-xs display">加入搶購</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="max-w-6xl mx-auto px-6 pb-16">
+  <div class="nb-card bg-[#111] text-white p-8 md:p-10">
+    <h3 class="display text-2xl mb-6">搶購三步驟，不用懂程式也懂</h3>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div>
+        <p class="display text-3xl text-yellow-300 mb-2">01</p>
+        <p class="font-semibold">提前登記</p>
+        <p class="text-sm text-slate-300 mt-1">開賣前 24 小時完成登記，系統會記住你的尺碼。</p>
+      </div>
+      <div>
+        <p class="display text-3xl text-[#4ecdc4] mb-2">02</p>
+        <p class="font-semibold">準點搶購</p>
+        <p class="text-sm text-slate-300 mt-1">12:00 整點開放下單，先搶先贏，無候補機制。</p>
+      </div>
+      <div>
+        <p class="display text-3xl text-[#ff6b6b] mb-2">03</p>
+        <p class="font-semibold">48 小時內出貨</p>
+        <p class="text-sm text-slate-300 mt-1">搶到立即出貨，門市取貨最快當天可拿。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="max-w-6xl mx-auto px-6 pb-10 text-center font-semibold text-sm">
+  © 2026 狠潮選物 · 街頭不等人
+</footer>
+
+</body>
+</html>
