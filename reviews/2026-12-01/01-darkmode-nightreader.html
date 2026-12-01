@@ -1,0 +1,141 @@
+<!-- style #07 Dark Mode (OLED) -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜讀 NightReader</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --surface:#121212; --line:#1f1f1f; --accent:#39ff14; --accent-dim:#1f8f0c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:#e5e5e5;
+    font-family:'Noto Sans TC','Space Grotesk',sans-serif;
+  }
+  .font-display{ font-family:'Space Grotesk','Noto Sans TC',sans-serif; }
+  .font-mono{ font-family:'JetBrains Mono', monospace; }
+  .glow{ text-shadow: 0 0 10px rgba(57,255,20,.55), 0 0 24px rgba(57,255,20,.25); }
+  .card{ background:var(--surface); border:1px solid var(--line); }
+  .accent-text{ color:var(--accent); }
+  .btn-accent{
+    background:var(--accent); color:#06140a;
+    box-shadow:0 0 18px rgba(57,255,20,.35);
+  }
+  .btn-accent:hover{ box-shadow:0 0 28px rgba(57,255,20,.55); }
+  .progress-track{ background:#1a1a1a; }
+  .progress-fill{ background:var(--accent); box-shadow:0 0 12px rgba(57,255,20,.6); }
+  .page-curl{
+    background: radial-gradient(circle at 30% 30%, #1c1c1c, #0a0a0a 70%);
+  }
+  .divider{ border-color:var(--line); }
+  ::selection{ background:rgba(57,255,20,.25); }
+  .pulse-dot{ animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)] pulse-dot"></span>
+      <span class="font-display font-bold text-lg tracking-tight">夜讀<span class="accent-text glow"> NightReader</span></span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm text-neutral-400 font-mono">
+      <a href="#" class="hover:text-white transition">書庫</a>
+      <a href="#" class="hover:text-white transition">閱讀統計</a>
+      <a href="#" class="hover:text-white transition">護眼設定</a>
+    </div>
+    <button class="btn-accent font-display font-bold text-sm px-5 py-2.5 rounded-full">開始免費試用</button>
+  </nav>
+
+  <header class="max-w-6xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="font-mono text-xs tracking-[0.3em] text-neutral-500 mb-4">OLED · 純黑護眼模式</p>
+      <h1 class="font-display text-5xl md:text-6xl font-bold leading-[1.05]">
+        把螢幕<br>
+        變回<span class="accent-text glow">一盞燈</span>
+      </h1>
+      <p class="text-neutral-400 mt-6 text-base leading-relaxed max-w-md">
+        夜讀使用純黑背景搭配單一螢光色強調，在 OLED 螢幕上接近零耗電，讓你熬夜看書也不刺眼、不傷電池。
+      </p>
+      <div class="flex items-center gap-4 mt-8">
+        <button class="btn-accent font-display font-bold px-7 py-3.5 rounded-full">免費下載</button>
+        <button class="font-mono text-sm text-neutral-400 hover:text-white transition flex items-center gap-2">
+          <span>▶</span> 看 40 秒介紹
+        </button>
+      </div>
+      <div class="flex items-center gap-8 mt-10 font-mono text-xs text-neutral-500">
+        <div><span class="accent-text text-lg font-bold block">92%</span>省電提升</div>
+        <div><span class="accent-text text-lg font-bold block">4.9</span>App Store 評分</div>
+        <div><span class="accent-text text-lg font-bold block">120K+</span>夜間讀者</div>
+      </div>
+    </div>
+
+    <div class="card rounded-3xl p-6 page-curl">
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-mono text-xs text-neutral-500">第 14 章 · 深夜的港口</span>
+        <span class="font-mono text-xs accent-text">63%</span>
+      </div>
+      <div class="space-y-4 text-neutral-300 text-sm leading-7">
+        <p>碼頭的燈一盞一盞熄滅，只剩下遠處貨輪的汽笛聲，提醒著還有人在夜裡工作。</p>
+        <p class="text-neutral-500">她把外套的領口拉高，望著漆黑的海面，想起了很久以前的那封信……</p>
+      </div>
+      <div class="mt-8">
+        <div class="progress-track h-1.5 rounded-full overflow-hidden">
+          <div class="progress-fill h-full rounded-full" style="width:63%"></div>
+        </div>
+        <div class="flex justify-between font-mono text-[11px] text-neutral-500 mt-2">
+          <span>已讀 3 小時 20 分</span>
+          <span>剩餘 48 頁</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-6 pt-6 divider border-t">
+        <button class="text-neutral-500 hover:text-white transition text-sm">Aa 字級</button>
+        <button class="text-neutral-500 hover:text-white transition text-sm">亮度</button>
+        <button class="accent-text text-sm font-bold">書籤 ★</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 pb-24">
+    <h2 class="font-display text-2xl font-bold mb-8">為什麼夜間閱讀者選夜讀</h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="card rounded-2xl p-6">
+        <p class="font-mono text-xs accent-text mb-3">01</p>
+        <h3 class="font-display font-bold text-lg mb-2">真正的純黑</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed">OLED 像素在純黑下直接關閉，不只是「深灰色」偽裝的省電。</p>
+      </div>
+      <div class="card rounded-2xl p-6">
+        <p class="font-mono text-xs accent-text mb-3">02</p>
+        <h3 class="font-display font-bold text-lg mb-2">單一強調色</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed">全畫面只留一個螢光色當焦點，視線不用在多種顏色間來回切換。</p>
+      </div>
+      <div class="card rounded-2xl p-6">
+        <p class="font-mono text-xs accent-text mb-3">03</p>
+        <h3 class="font-display font-bold text-lg mb-2">睡前自動調暗</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed">偵測到時間接近就寢，逐步降低強調色亮度，陪你自然睡著。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-6 py-10 border-t divider flex items-center justify-between text-xs text-neutral-500 font-mono">
+    <span>© 2026 夜讀 NightReader</span>
+    <span>為夜貓子設計的閱讀器</span>
+  </footer>
+
+<script>
+  const fill = document.querySelector('.progress-fill');
+  let pct = 63;
+  setInterval(()=>{
+    pct = pct >= 98 ? 63 : pct + 1;
+    fill.style.width = pct + '%';
+    document.querySelector('header .card span.accent-text.font-mono').textContent = pct + '%';
+  }, 1800);
+</script>
+</body>
+</html>

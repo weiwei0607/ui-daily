@@ -1,0 +1,122 @@
+<!-- style #21 Conversion-Optimized -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>職人課 SkillPath</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC','Sora',sans-serif; background:#fffaf2; color:#201a12; }
+  .font-display{ font-family:'Sora','Noto Sans TC',sans-serif; }
+  .brand{ color:#e8622c; }
+  .bg-brand{ background:#e8622c; }
+  .cta-pulse{ animation: ctaPulse 2.4s ease-in-out infinite; }
+  @keyframes ctaPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(232,98,44,.4); } 50%{ box-shadow:0 0 0 10px rgba(232,98,44,0); } }
+  .sticky-bar{ position:sticky; top:0; z-index:40; backdrop-filter:blur(8px); background:rgba(255,250,242,.9); }
+  .badge{ background:#fff1e6; color:#e8622c; }
+  .countdown span{ font-family:'Sora',sans-serif; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="sticky-bar border-b border-orange-100 py-3">
+    <div class="max-w-5xl mx-auto px-6 flex items-center justify-between text-sm">
+      <span class="text-neutral-600">🔥 早鳥優惠倒數</span>
+      <span class="countdown font-bold brand"><span id="h">06</span>時<span id="m">42</span>分<span id="s">10</span>秒</span>
+      <a href="#enroll" class="bg-brand text-white font-display font-bold text-xs px-4 py-2 rounded-full">立即報名</a>
+    </div>
+  </div>
+
+  <header class="max-w-5xl mx-auto px-6 pt-16 pb-14 text-center">
+    <span class="badge inline-block px-4 py-1.5 rounded-full text-xs font-bold mb-6">已有 8,214 人完成第一堂課</span>
+    <h1 class="font-display text-4xl md:text-5xl font-extrabold leading-tight max-w-3xl mx-auto">
+      三個月，從「我不會」<br>變成<span class="brand">「我可以接案」</span>
+    </h1>
+    <p class="text-neutral-600 mt-6 max-w-xl mx-auto leading-relaxed">
+      職人課是給完全沒基礎的人設計的技能課程：UI 設計、影片剪輯、文案寫作，每週交一份真實作品，老師親自改。
+    </p>
+    <div class="mt-9 flex flex-col items-center gap-3">
+      <a href="#enroll" class="cta-pulse bg-brand text-white font-display font-bold text-lg px-10 py-4 rounded-full">搶早鳥優惠，現在報名</a>
+      <span class="text-xs text-neutral-500">7 天內不滿意，全額退費</span>
+    </div>
+    <div class="flex items-center justify-center gap-10 mt-10 text-sm text-neutral-500">
+      <div><span class="font-display font-bold text-xl text-neutral-900 block">4.8 / 5</span>2,310 則評價</div>
+      <div><span class="font-display font-bold text-xl text-neutral-900 block">92%</span>完課後接到案子</div>
+      <div><span class="font-display font-bold text-xl text-neutral-900 block">36</span>堂實戰作業</div>
+    </div>
+  </header>
+
+  <section class="max-w-5xl mx-auto px-6 py-14 border-t border-orange-100">
+    <h2 class="font-display text-2xl font-bold text-center mb-10">他們是這樣開始接案的</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-neutral-600 leading-relaxed mb-4">"原本只是想換個興趣學，結果第二個月就有人在社團看到作品私訊找我接案。"</p>
+        <p class="font-display font-bold text-sm">林雅婷 · UI 設計班</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-neutral-600 leading-relaxed mb-4">"老師每週都會指出我剪輯的節奏問題，三個月後我的作品集直接拿去面試。"</p>
+        <p class="font-display font-bold text-sm">陳柏安 · 影片剪輯班</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-neutral-600 leading-relaxed mb-4">"文案班最實用的是每堂都要交真的要發出去的稿，不是練習題而已。"</p>
+        <p class="font-display font-bold text-sm">吳欣潓 · 文案寫作班</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-6 py-14 border-t border-orange-100">
+    <h2 class="font-display text-2xl font-bold text-center mb-10">選一個方向，馬上開始</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="border-2 border-orange-100 rounded-2xl p-6 hover:border-orange-300 transition cursor-pointer" onclick="selectPlan(this,'ui')">
+        <p class="font-display font-bold text-lg mb-2">UI 設計入門班</p>
+        <p class="text-sm text-neutral-500 mb-4">零基礎到能接案的介面設計訓練</p>
+        <p class="font-display text-2xl font-extrabold">NT$ 12,800</p>
+      </div>
+      <div class="border-2 border-orange-500 bg-orange-50 rounded-2xl p-6 relative cursor-pointer" onclick="selectPlan(this,'video')">
+        <span class="absolute -top-3 left-6 bg-brand text-white text-xs font-bold px-3 py-1 rounded-full">最多人選</span>
+        <p class="font-display font-bold text-lg mb-2">影片剪輯實戰班</p>
+        <p class="text-sm text-neutral-500 mb-4">從剪輯到節奏感，做出能上架的作品</p>
+        <p class="font-display text-2xl font-extrabold">NT$ 15,800</p>
+      </div>
+      <div class="border-2 border-orange-100 rounded-2xl p-6 hover:border-orange-300 transition cursor-pointer" onclick="selectPlan(this,'copy')">
+        <p class="font-display font-bold text-lg mb-2">接案文案寫作班</p>
+        <p class="text-sm text-neutral-500 mb-4">寫出真正會賣的商品文案</p>
+        <p class="font-display text-2xl font-extrabold">NT$ 10,800</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enroll" class="max-w-xl mx-auto px-6 py-16 text-center">
+    <h2 class="font-display text-2xl font-bold mb-3">已選擇：<span id="chosen" class="brand">影片剪輯實戰班</span></h2>
+    <p class="text-sm text-neutral-500 mb-8">填手機號碼，課程顧問 10 分鐘內回電確認名額</p>
+    <form class="flex flex-col gap-3" onsubmit="event.preventDefault(); document.getElementById('done').classList.remove('hidden'); this.classList.add('hidden');">
+      <input required type="tel" placeholder="輸入手機號碼" class="border-2 border-orange-100 rounded-xl px-4 py-3.5 outline-none focus:border-orange-400">
+      <button type="submit" class="cta-pulse bg-brand text-white font-display font-bold py-3.5 rounded-xl">確認搶名額</button>
+    </form>
+    <p id="done" class="hidden font-display font-bold brand mt-4">已收到！課程顧問將盡快與你聯繫 🎉</p>
+  </section>
+
+  <footer class="text-center text-xs text-neutral-400 py-10 border-t border-orange-100">© 2026 職人課 SkillPath</footer>
+
+<script>
+  function selectPlan(el, key){
+    document.querySelectorAll('#enroll ~ *').forEach(()=>{});
+    const names = {ui:'UI 設計入門班', video:'影片剪輯實戰班', copy:'接案文案寫作班'};
+    document.getElementById('chosen').textContent = names[key];
+    document.querySelectorAll('.border-orange-500').forEach(e=>e.classList.remove('border-orange-500','bg-orange-50'));
+    el.classList.add('border-orange-500','bg-orange-50');
+  }
+  let total = 6*3600 + 42*60 + 10;
+  setInterval(()=>{
+    total = total > 0 ? total - 1 : 6*3600+42*60+10;
+    const h = Math.floor(total/3600), m = Math.floor((total%3600)/60), s = total%60;
+    document.getElementById('h').textContent = String(h).padStart(2,'0');
+    document.getElementById('m').textContent = String(m).padStart(2,'0');
+    document.getElementById('s').textContent = String(s).padStart(2,'0');
+  }, 1000);
+</script>
+</body>
+</html>

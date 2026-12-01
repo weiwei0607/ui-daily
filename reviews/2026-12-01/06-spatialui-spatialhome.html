@@ -1,0 +1,135 @@
+<!-- style #55 Spatial UI -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空間感 SpatialHome</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','M PLUS Rounded 1c',sans-serif;
+    background: radial-gradient(circle at 20% 10%, #cfe0ff 0%, #e9ecf5 40%, #f3f1ea 100%);
+    color:#272a33; min-height:100vh; perspective:1400px;
+  }
+  .font-display{ font-family:'Zen Maru Gothic','M PLUS Rounded 1c','Noto Sans TC',sans-serif; }
+  .glass{
+    background: rgba(255,255,255,.45);
+    border: 1px solid rgba(255,255,255,.65);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 45px -15px rgba(60,80,140,.25);
+  }
+  .float-card{
+    transform: translateZ(0) rotateX(2deg);
+    transition: transform .4s ease, box-shadow .4s ease;
+  }
+  .float-card:hover{
+    transform: translateZ(40px) rotateX(0deg) scale(1.02);
+    box-shadow: 0 30px 60px -15px rgba(60,80,140,.35);
+  }
+  .orb{
+    position:absolute; border-radius:50%; filter:blur(40px); opacity:.5;
+    animation: drift 10s ease-in-out infinite;
+  }
+  @keyframes drift{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-16px);} }
+  .toggle-pill{ transition: background .25s; }
+  .toggle-dot{ transition: transform .25s; }
+  .toggle-pill.on{ background:#5b8def; }
+  .toggle-pill.on .toggle-dot{ transform: translateX(20px); }
+</style>
+</head>
+<body class="relative overflow-x-hidden">
+
+  <div class="orb w-72 h-72 bg-blue-200 top-[-60px] left-[-60px]"></div>
+  <div class="orb w-72 h-72 bg-purple-200 top-[200px] right-[-80px]"></div>
+
+  <div class="max-w-5xl mx-auto px-6 py-10 relative z-10">
+
+    <header class="flex items-center justify-between mb-8">
+      <h1 class="font-display font-bold text-2xl">空間感<span class="text-[#5b8def]">·</span>Home</h1>
+      <div class="glass rounded-full px-4 py-2 text-sm">今天 · 室內空氣品質 良好</div>
+    </header>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="glass float-card rounded-[28px] p-6 md:col-span-2">
+        <p class="font-display font-bold text-lg mb-4">客廳 · 3D 空間視角</p>
+        <div class="relative h-56 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 overflow-hidden" style="perspective:800px;">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-40 h-28 glass rounded-2xl" style="transform: rotateX(45deg) rotateZ(-20deg);"></div>
+          </div>
+          <div class="absolute top-8 left-10 glass rounded-xl px-3 py-2 text-xs font-display font-bold cursor-pointer" onclick="toggleDevice(this,'燈光')">💡 主燈</div>
+          <div class="absolute bottom-10 right-12 glass rounded-xl px-3 py-2 text-xs font-display font-bold cursor-pointer" onclick="toggleDevice(this,'音響')">🔊 音響</div>
+          <div class="absolute top-20 right-20 glass rounded-xl px-3 py-2 text-xs font-display font-bold cursor-pointer" onclick="toggleDevice(this,'窗簾')">🪟 窗簾</div>
+        </div>
+        <p id="deviceLog" class="text-xs text-neutral-500 mt-3">點一下空間裡的裝置圖示，就能直接開關。</p>
+      </div>
+
+      <div class="glass float-card rounded-[28px] p-6 flex flex-col justify-between">
+        <div>
+          <p class="font-display font-bold text-lg mb-4">溫度調節</p>
+          <p class="font-display font-bold text-4xl" id="temp">24.0°</p>
+          <p class="text-xs text-neutral-500 mt-1">目前室溫 25.6°</p>
+        </div>
+        <div class="flex items-center justify-between mt-6">
+          <button class="glass w-10 h-10 rounded-full font-display font-bold" onclick="changeTemp(-0.5)">－</button>
+          <button class="glass w-10 h-10 rounded-full font-display font-bold" onclick="changeTemp(0.5)">＋</button>
+        </div>
+      </div>
+
+      <div class="glass float-card rounded-[28px] p-6">
+        <p class="font-display font-bold mb-4">主燈</p>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-neutral-600">開關</span>
+          <div class="toggle-pill on w-11 h-6 rounded-full relative cursor-pointer" onclick="this.classList.toggle('on')">
+            <div class="toggle-dot absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow"></div>
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="68" class="w-full mt-5 accent-[#5b8def]" oninput="document.getElementById('lightPct').textContent=this.value">
+        <p class="text-xs text-neutral-500 mt-2">亮度 <span id="lightPct">68</span>%</p>
+      </div>
+
+      <div class="glass float-card rounded-[28px] p-6">
+        <p class="font-display font-bold mb-4">窗簾</p>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-neutral-600">開合</span>
+          <div class="toggle-pill w-11 h-6 rounded-full relative cursor-pointer" onclick="this.classList.toggle('on')">
+            <div class="toggle-dot absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow"></div>
+          </div>
+        </div>
+        <p class="text-xs text-neutral-500 mt-5">已設定日落時自動關閉</p>
+      </div>
+
+      <div class="glass float-card rounded-[28px] p-6">
+        <p class="font-display font-bold mb-4">情境模式</p>
+        <div class="flex flex-wrap gap-2">
+          <button class="scene-btn glass px-3 py-1.5 rounded-full text-xs font-display font-bold" onclick="setScene(this,'電影時刻')">電影時刻</button>
+          <button class="scene-btn glass px-3 py-1.5 rounded-full text-xs font-display font-bold" onclick="setScene(this,'晨間喚醒')">晨間喚醒</button>
+          <button class="scene-btn glass px-3 py-1.5 rounded-full text-xs font-display font-bold" onclick="setScene(this,'專注工作')">專注工作</button>
+        </div>
+        <p id="sceneLog" class="text-xs text-neutral-500 mt-4">尚未套用情境</p>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  function toggleDevice(el, name){
+    document.getElementById('deviceLog').textContent = `${name} 已切換狀態`;
+    el.classList.toggle('bg-[#5b8def]/30');
+  }
+  let temp = 24.0;
+  function changeTemp(delta){
+    temp = Math.max(16, Math.min(30, temp + delta));
+    document.getElementById('temp').textContent = temp.toFixed(1) + '°';
+  }
+  function setScene(el, name){
+    document.querySelectorAll('.scene-btn').forEach(b=>b.classList.remove('ring-2','ring-[#5b8def]'));
+    el.classList.add('ring-2','ring-[#5b8def]');
+    document.getElementById('sceneLog').textContent = `已套用「${name}」情境`;
+  }
+</script>
+</body>
+</html>

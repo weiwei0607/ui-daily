@@ -1,0 +1,97 @@
+<!-- style #18 Zero Interface -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留白 Blank</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','Manrope',sans-serif;
+    background:#fafafa; color:#1a1a1a;
+  }
+  .font-display{ font-family:'Manrope','Noto Sans TC',sans-serif; }
+  .hairline{ border-color:#eceae4; }
+  .ghost-btn{
+    background:transparent; color:#1a1a1a;
+    border-bottom:1px solid #1a1a1a; padding-bottom:2px;
+  }
+  .fade-in{ animation: fadeIn 1s ease forwards; opacity:0; }
+  @keyframes fadeIn{ to{ opacity:1; } }
+  .cursor-blink::after{
+    content:'|'; animation: blink 1s step-end infinite; color:#9a958a;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  textarea{ caret-color:#1a1a1a; }
+  .word-count{ letter-spacing:.08em; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="max-w-2xl mx-auto px-6">
+
+    <div class="flex items-center justify-between py-10 text-xs text-neutral-400 word-count">
+      <span class="font-display tracking-wide">留白</span>
+      <span>無干擾寫作</span>
+    </div>
+
+    <main class="fade-in" style="animation-delay:.1s">
+      <p class="text-neutral-400 text-sm mb-10 leading-relaxed">
+        沒有工具列、沒有側邊欄、沒有通知。<br>
+        打開就是一張白紙，只有你和你要寫的字。
+      </p>
+
+      <div class="hairline border-t pt-10">
+        <textarea
+          class="w-full h-72 resize-none outline-none bg-transparent text-lg leading-8 placeholder:text-neutral-300"
+          placeholder="在這裡開始寫……"
+        >今天想把那件一直沒說出口的事，寫下來。
+
+不是為了給誰看，只是想知道，如果把它排成句子，會不會比較輕一點。</textarea>
+      </div>
+
+      <div class="flex items-center justify-between mt-6 text-xs text-neutral-400">
+        <span id="wc">38 字</span>
+        <span>自動儲存於 2 秒前</span>
+      </div>
+    </main>
+
+    <section class="fade-in mt-24 pb-10" style="animation-delay:.3s">
+      <div class="hairline border-t pt-10 space-y-8 text-sm text-neutral-500 leading-relaxed">
+        <div class="flex items-start gap-6">
+          <span class="text-neutral-300 font-display">01</span>
+          <p>沒有字數目標、沒有連續天數提醒。壓力感是留白故意拿掉的東西。</p>
+        </div>
+        <div class="flex items-start gap-6">
+          <span class="text-neutral-300 font-display">02</span>
+          <p>快捷鍵呼叫才會出現的極簡選單：匯出、字體大小、換一個留白色。平時完全隱形。</p>
+        </div>
+        <div class="flex items-start gap-6">
+          <span class="text-neutral-300 font-display">03</span>
+          <p>所有文字只存在你的裝置本機，留白本身沒有雲端帳號、沒有分享功能。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="fade-in hairline border-t py-10 flex items-center justify-between text-xs text-neutral-400" style="animation-delay:.5s">
+      <span>留白 Blank</span>
+      <button class="ghost-btn font-display">開始寫 →</button>
+    </footer>
+
+  </div>
+
+<script>
+  const ta = document.querySelector('textarea');
+  const wc = document.getElementById('wc');
+  function count(){
+    const n = ta.value.replace(/\s/g,'').length;
+    wc.textContent = n + ' 字';
+  }
+  ta.addEventListener('input', count);
+  count();
+</script>
+</body>
+</html>
