@@ -1,0 +1,423 @@
+<!-- style #44 Memphis Revival -->
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ColorCraft Studio 拼色工作室｜色彩拼貼 ‧ 插畫 ‧ 手作海報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --pink:#FF4FA3;
+    --yellow:#FFD400;
+    --teal:#00C2A8;
+    --purple:#8B5CF6;
+    --orange:#FF7A33;
+    --cream:#FFF6E9;
+    --ink:#161616;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    background-color: var(--cream);
+    font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .font-display{
+    font-family: 'Archivo Black', 'Noto Sans TC', sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------- dot pattern ---------- */
+  .dots-bg{
+    background-image: radial-gradient(var(--ink) 2.2px, transparent 2.2px);
+    background-size: 22px 22px;
+    opacity: 0.12;
+  }
+  .dots-bg-color{
+    background-image: radial-gradient(var(--purple) 3px, transparent 3px);
+    background-size: 26px 26px;
+  }
+
+  /* ---------- stripes ---------- */
+  .stripes{
+    background: repeating-linear-gradient(
+      45deg,
+      var(--ink) 0px, var(--ink) 6px,
+      transparent 6px, transparent 16px
+    );
+  }
+  .stripes-diag{
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow) 0px, var(--yellow) 14px,
+      var(--ink) 14px, var(--ink) 28px
+    );
+  }
+
+  /* ---------- geometric clip shapes ---------- */
+  .shape-triangle{ clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+  .shape-triangle-down{ clip-path: polygon(0% 0%, 100% 0%, 50% 100%); }
+  .shape-diamond{ clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+  .shape-zigzag{
+    clip-path: polygon(
+      0% 0%, 100% 0%, 100% 85%,
+      90% 100%, 80% 85%, 70% 100%, 60% 85%, 50% 100%,
+      40% 85%, 30% 100%, 20% 85%, 10% 100%, 0% 85%
+    );
+  }
+  .shape-blob-card{
+    clip-path: polygon(
+      6% 0%, 94% 0%, 100% 8%, 100% 92%, 94% 100%,
+      6% 100%, 0% 92%, 0% 8%
+    );
+  }
+  .shape-cut-corner{
+    clip-path: polygon(0% 0%, 92% 0%, 100% 14%, 100% 100%, 8% 100%, 0% 86%);
+  }
+  .shape-arch{
+    clip-path: path('M0,80 C0,30 30,0 80,0 L220,0 C270,0 300,30 300,80 L300,200 L0,200 Z');
+  }
+  .shape-squiggle-underline{
+    height: 14px;
+    background-image: radial-gradient(circle at 10px 7px, var(--ink) 6px, transparent 7px);
+    background-size: 20px 14px;
+    background-repeat: repeat-x;
+  }
+
+  .outline-ink{
+    border: 3px solid var(--ink);
+  }
+  .outline-ink-thick{
+    border: 4px solid var(--ink);
+  }
+
+  .hard-shadow{
+    box-shadow: 8px 8px 0px 0px var(--ink);
+  }
+  .hard-shadow-sm{
+    box-shadow: 5px 5px 0px 0px var(--ink);
+  }
+  .hard-shadow-pink{
+    box-shadow: 8px 8px 0px 0px var(--pink);
+  }
+
+  .rotate-card{ transform: rotate(-2.5deg); }
+  .rotate-card-r{ transform: rotate(2.5deg); }
+
+  .btn-pop{
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-pop:hover{
+    transform: translate(-3px,-3px);
+    box-shadow: 11px 11px 0px 0px var(--ink);
+  }
+  .btn-pop:active{
+    transform: translate(0,0);
+    box-shadow: 3px 3px 0px 0px var(--ink);
+  }
+
+  .scallop-top{
+    background-image: radial-gradient(circle at 10px 0px, transparent 10px, var(--cream) 10.5px);
+    background-size: 20px 20px;
+    background-position: top;
+    height: 20px;
+  }
+
+  @media (max-width: 768px){
+    .hard-shadow{ box-shadow: 5px 5px 0px 0px var(--ink); }
+  }
+</style>
+</head>
+<body class="relative">
+
+  <!-- floating background decoration (fixed-ish large shapes) -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute inset-0 dots-bg"></div>
+    <div class="absolute -top-10 -left-10 w-40 h-40 md:w-64 md:h-64 rounded-full border-4 border-dashed opacity-20" style="border-color: var(--purple);"></div>
+    <div class="absolute top-1/3 -right-16 w-56 h-56 shape-diamond opacity-10" style="background: var(--teal);"></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="relative z-10 max-w-6xl mx-auto px-5 md:px-8 pt-6 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 md:w-10 md:h-10 outline-ink shape-diamond" style="background: var(--pink);"></div>
+      <span class="font-display text-base md:text-lg">ColorCraft</span>
+    </div>
+    <a href="#signup" class="hidden sm:inline-block font-display text-xs md:text-sm px-4 py-2 outline-ink bg-white hard-shadow-sm btn-pop">
+      立即報名
+    </a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="relative z-10 max-w-6xl mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-16 md:pb-24">
+    <div class="grid md:grid-cols-12 gap-8 items-center">
+
+      <div class="md:col-span-7 relative">
+        <span class="inline-block font-display text-[11px] md:text-xs px-3 py-1.5 outline-ink mb-5 -rotate-2" style="background: var(--yellow);">
+          台北 ‧ 色彩系創意工作室
+        </span>
+
+        <h1 class="font-display leading-[1.05] text-[13vw] sm:text-5xl md:text-6xl lg:text-7xl">
+          <span class="block">拼貼你的</span>
+          <span class="relative inline-block mt-1">
+            <span class="relative z-10" style="color: var(--pink);">顏色宇宙</span>
+            <span class="absolute left-0 bottom-1 w-full h-3 md:h-4 -z-0" style="background: var(--yellow);"></span>
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base md:text-lg max-w-md leading-relaxed" style="font-weight:500;">
+          ColorCraft Studio 拼色工作室，專教色彩拼貼、插畫、手作海報。
+          不管你是色盲程度的選色障礙，還是手超巧但沒自信，這裡只要你願意亂搭、亂貼、亂塗，
+          <span class="font-bold">保證比你想的更會玩色。</span>
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#signup" class="font-display text-sm md:text-base px-7 py-4 outline-ink-thick text-white hard-shadow btn-pop" style="background: var(--purple);">
+            立即報名工作坊 →
+          </a>
+          <a href="#courses" class="font-display text-sm md:text-base px-6 py-4 outline-ink bg-white hard-shadow-sm btn-pop">
+            看看開什麼課
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-center gap-5 text-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 outline-ink" style="background: var(--teal);"></span>
+            <span>每月開課</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full outline-ink" style="background: var(--orange);"></span>
+            <span>小班制 ≤ 10 人</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 shape-triangle outline-ink" style="background: var(--pink);"></span>
+            <span>材料全包</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 relative h-[320px] md:h-[420px]">
+        <!-- Memphis composition of shapes replacing a hero image -->
+        <div class="absolute top-0 right-0 w-44 h-44 md:w-56 md:h-56 outline-ink-thick hard-shadow rotate-card" style="background: var(--teal);"></div>
+        <div class="absolute top-6 right-8 md:top-8 md:right-10 w-40 h-40 md:w-52 md:h-52 shape-diamond outline-ink" style="background: var(--yellow); opacity:0.0;"></div>
+        <div class="absolute top-10 right-4 md:top-14 md:right-6 w-36 h-36 md:w-44 md:h-44 shape-triangle outline-ink-thick" style="background: var(--orange);"></div>
+        <div class="absolute bottom-6 left-2 w-28 h-28 md:w-36 md:h-36 rounded-full outline-ink-thick hard-shadow-pink" style="background: var(--pink);"></div>
+        <div class="absolute bottom-24 left-24 md:bottom-28 md:left-32 w-20 h-20 shape-diamond outline-ink" style="background: var(--purple);"></div>
+        <div class="absolute bottom-0 right-10 w-24 h-24 stripes-diag outline-ink rotate-card-r"></div>
+        <div class="absolute top-1/2 left-0 -translate-y-1/2 w-16 h-16 rounded-full outline-ink" style="background: var(--cream);"></div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============ marquee / strip ============ -->
+  <div class="relative z-10 py-3 overflow-hidden outline-ink border-y-4" style="background: var(--ink);">
+    <div class="flex gap-8 whitespace-nowrap font-display text-sm md:text-base" style="color: var(--yellow); animation: marquee 18s linear infinite;">
+      <span>★ 色彩拼貼</span><span>★ 插畫基礎</span><span>★ 手作海報</span><span>★ 歡迎零基礎</span>
+      <span>★ 色彩拼貼</span><span>★ 插畫基礎</span><span>★ 手作海報</span><span>★ 歡迎零基礎</span>
+      <span>★ 色彩拼貼</span><span>★ 插畫基礎</span><span>★ 手作海報</span><span>★ 歡迎零基礎</span>
+    </div>
+  </div>
+  <style>
+    @keyframes marquee{
+      0%{ transform: translateX(0); }
+      100%{ transform: translateX(-50%); }
+    }
+  </style>
+
+  <!-- ============ COURSES ============ -->
+  <section id="courses" class="relative z-10 max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24">
+    <div class="text-center mb-12 md:mb-16">
+      <span class="font-display text-[11px] md:text-xs px-3 py-1 outline-ink inline-block rotate-2" style="background: var(--teal);">
+        我們的工作坊
+      </span>
+      <h2 class="font-display text-3xl md:text-5xl mt-4">三種玩法，任你挑選</h2>
+      <p class="mt-3 text-sm md:text-base max-w-lg mx-auto">
+        每一堂課都從「亂貼亂塗」開始，再慢慢帶你找到屬於自己的手感與配色邏輯。
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 md:gap-6">
+
+      <!-- Course 1 -->
+      <div class="relative shape-blob-card outline-ink-thick hard-shadow p-6 md:p-7 flex flex-col" style="background: #FFFFFF;">
+        <div class="absolute -top-5 -left-5 w-16 h-16 shape-triangle outline-ink" style="background: var(--pink);"></div>
+        <span class="font-display text-[11px] px-2.5 py-1 self-start outline-ink" style="background: var(--yellow);">單堂體驗</span>
+        <h3 class="font-display text-xl md:text-2xl mt-4">色彩拼貼工作坊</h3>
+        <p class="mt-3 text-sm leading-relaxed flex-1">
+          從色輪原理到紙張剪貼，手把手帶你拼出專屬的色彩宇宙。零基礎也能上手，當天就能帶走一張獨一無二的拼貼作品。
+        </p>
+        <div class="mt-5 flex items-center justify-between font-display text-sm">
+          <span>3 小時</span>
+          <span style="color: var(--pink);">NT$1,200</span>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="relative shape-blob-card outline-ink-thick hard-shadow p-6 md:p-7 flex flex-col md:-translate-y-4" style="background: #FFFFFF;">
+        <div class="absolute -top-5 -right-5 w-16 h-16 rounded-full outline-ink" style="background: var(--teal);"></div>
+        <span class="font-display text-[11px] px-2.5 py-1 self-start outline-ink text-white" style="background: var(--purple);">六週系列課</span>
+        <h3 class="font-display text-xl md:text-2xl mt-4">插畫基礎課</h3>
+        <p class="mt-3 text-sm leading-relaxed flex-1">
+          線條、造型到角色設計一次搞懂。從隨手塗鴉練到成形風格，六週練出一套屬於自己的插畫手感。
+        </p>
+        <div class="mt-5 flex items-center justify-between font-display text-sm">
+          <span>6 週 / 每週一堂</span>
+          <span style="color: var(--purple);">NT$4,800</span>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="relative shape-blob-card outline-ink-thick hard-shadow p-6 md:p-7 flex flex-col" style="background: #FFFFFF;">
+        <div class="absolute -top-5 -left-5 w-16 h-16 shape-diamond outline-ink" style="background: var(--orange);"></div>
+        <span class="font-display text-[11px] px-2.5 py-1 self-start outline-ink" style="background: var(--teal);">三堂課程</span>
+        <h3 class="font-display text-xl md:text-2xl mt-4">手作海報課</h3>
+        <p class="mt-3 text-sm leading-relaxed flex-1">
+          排版、印刷到孟菲斯風格視覺語言，三堂課帶你打造一張能理所當然掛上牆的個人海報。
+        </p>
+        <div class="mt-5 flex items-center justify-between font-display text-sm">
+          <span>3 堂課程</span>
+          <span style="color: var(--orange);">NT$2,400</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimonials" class="relative z-10 py-16 md:py-24 outline-ink border-y-4" style="background: var(--purple);">
+    <div class="absolute inset-0 dots-bg-color opacity-10"></div>
+    <div class="relative max-w-6xl mx-auto px-5 md:px-8">
+      <div class="text-center mb-12">
+        <span class="font-display text-[11px] md:text-xs px-3 py-1 outline-ink inline-block -rotate-2 text-white" style="background: var(--ink);">
+          學員怎麼說
+        </span>
+        <h2 class="font-display text-3xl md:text-5xl mt-4 text-white">不是只有我們說好玩</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white outline-ink-thick hard-shadow p-6 rotate-card">
+          <p class="text-sm leading-relaxed">
+            「原來配色可以這麼直覺！老師完全打開我對顏色的想像，現在看招牌都在偷偷分析配色。」
+          </p>
+          <p class="font-display text-xs mt-4" style="color: var(--pink);">— 阿里，色彩拼貼工作坊學員</p>
+        </div>
+        <div class="bg-white outline-ink-thick hard-shadow p-6 md:translate-y-3">
+          <p class="text-sm leading-relaxed">
+            「一堂課拼出來的海報，現在還掛在我房間牆上，朋友都以為是花錢請設計師做的。」
+          </p>
+          <p class="font-display text-xs mt-4" style="color: var(--teal);">— 小雯，手作海報課學員</p>
+        </div>
+        <div class="bg-white outline-ink-thick hard-shadow p-6 rotate-card-r">
+          <p class="text-sm leading-relaxed">
+            「完全沒有美術基礎也能跟上，氣氛超放鬆，整堂課笑到我都忘記自己在上課。」
+          </p>
+          <p class="font-display text-xs mt-4" style="color: var(--orange);">— Ken，插畫基礎課學員</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIGNUP FORM ============ -->
+  <section id="signup" class="relative z-10 max-w-4xl mx-auto px-5 md:px-8 py-16 md:py-24">
+    <div class="text-center mb-10">
+      <span class="font-display text-[11px] md:text-xs px-3 py-1 outline-ink inline-block rotate-2" style="background: var(--pink); color: white;">
+        報名體驗課
+      </span>
+      <h2 class="font-display text-3xl md:text-5xl mt-4">把位子留給你</h2>
+      <p class="mt-3 text-sm md:text-base">填好以下資料，我們會在 1-2 個工作日內與你聯繫確認場次。</p>
+    </div>
+
+    <form class="relative outline-ink-thick hard-shadow p-6 md:p-10 grid md:grid-cols-2 gap-5" style="background: #FFFFFF;" onsubmit="return false;">
+      <div class="absolute -top-6 -right-6 w-14 h-14 shape-triangle outline-ink hidden md:block" style="background: var(--yellow);"></div>
+
+      <label class="flex flex-col gap-2 text-sm font-semibold">
+        姓名
+        <input type="text" placeholder="請輸入你的姓名" class="px-4 py-3 outline-ink text-sm font-normal focus:outline-none" style="background: var(--cream);" />
+      </label>
+
+      <label class="flex flex-col gap-2 text-sm font-semibold">
+        電子郵件
+        <input type="email" placeholder="your@email.com" class="px-4 py-3 outline-ink text-sm font-normal focus:outline-none" style="background: var(--cream);" />
+      </label>
+
+      <label class="flex flex-col gap-2 text-sm font-semibold">
+        聯絡電話
+        <input type="tel" placeholder="09xx-xxx-xxx" class="px-4 py-3 outline-ink text-sm font-normal focus:outline-none" style="background: var(--cream);" />
+      </label>
+
+      <label class="flex flex-col gap-2 text-sm font-semibold">
+        想參加的課程
+        <select class="px-4 py-3 outline-ink text-sm font-normal focus:outline-none" style="background: var(--cream);">
+          <option>色彩拼貼工作坊</option>
+          <option>插畫基礎課</option>
+          <option>手作海報課</option>
+          <option>還在考慮，想先了解</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-2 text-sm font-semibold md:col-span-2">
+        備註（想問的問題、方便的時段）
+        <textarea rows="3" placeholder="例如：平日晚上或週末下午都可以" class="px-4 py-3 outline-ink text-sm font-normal resize-none focus:outline-none" style="background: var(--cream);"></textarea>
+      </label>
+
+      <div class="md:col-span-2 flex items-center justify-between flex-wrap gap-4 mt-2">
+        <span class="text-xs">送出即表示你同意我們用上述方式與你聯繫課程資訊。</span>
+        <button type="submit" class="font-display text-sm px-7 py-4 outline-ink-thick text-white hard-shadow btn-pop" style="background: var(--purple);">
+          送出報名
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="relative z-10 outline-ink border-t-4" style="background: var(--ink); color: var(--cream);">
+    <div class="stripes h-3 opacity-30"></div>
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-16">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 shape-diamond outline-ink" style="background: var(--yellow);"></div>
+            <span class="font-display text-lg text-white">ColorCraft Studio</span>
+          </div>
+          <p class="text-sm max-w-xs opacity-80">
+            拼色工作室 —— 一個教你色彩拼貼、插畫與手作海報的創意基地。
+            我們相信每個人都該有機會亂搭亂貼一次，找到屬於自己的顏色語言。
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display text-sm mb-3" style="color: var(--yellow);">聯絡我們</h4>
+          <ul class="text-sm space-y-2 opacity-90">
+            <li>台北市大同區迪化街一段 87 號 2 樓</li>
+            <li>02-2555-6688</li>
+            <li>hello@colorcraft.studio</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display text-sm mb-3" style="color: var(--yellow);">社群</h4>
+          <ul class="text-sm space-y-2 opacity-90">
+            <li>Instagram @colorcraft.studio</li>
+            <li>Facebook ColorCraft Studio 拼色工作室</li>
+            <li>營業時間 週二至週日 11:00–19:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/20 flex flex-col md:flex-row items-center justify-between gap-3 text-xs opacity-70">
+        <span>© 2026 ColorCraft Studio 拼色工作室．保留所有權利</span>
+        <span class="font-display" style="color: var(--pink);">用顏色，說自己的話。</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
