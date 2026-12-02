@@ -1,0 +1,507 @@
+<!-- style #08 Accessible / Ethical -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好讀生活 — 用藥提醒與大字健康管理 App</title>
+<meta name="description" content="好讀生活：專為長輩與視力不佳使用者設計的用藥提醒與大字版健康管理 App">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --color-blue: #0066cc;
+    --color-blue-dark: #004a99;
+    --color-red: #d32f2f;
+    --color-red-dark: #a51c1c;
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-offwhite: #fafafa;
+    --color-border: #1a1a1a;
+    --font-main: "Atkinson Hyperlegible", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    background: var(--color-white);
+    color: var(--color-black);
+  }
+
+  body {
+    font-family: var(--font-main);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-main);
+    font-weight: 700;
+  }
+
+  /* 統一、明顯的 focus 樣式，確保鍵盤操作可見 */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 4px solid var(--color-red);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* 移除瀏覽器預設不一致的 outline，改用上面統一樣式 */
+  a:focus,
+  button:focus {
+    outline: none;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 4px solid var(--color-red);
+    outline-offset: 3px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 14px 36px;
+    background: var(--color-blue);
+    color: var(--color-white);
+    border: 3px solid var(--color-blue);
+    font-weight: 700;
+    font-size: 1.25rem;
+    border-radius: 12px;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-primary:hover {
+    background: var(--color-white);
+    color: var(--color-blue);
+    border-color: var(--color-blue);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 14px 36px;
+    background: var(--color-white);
+    color: var(--color-black);
+    border: 3px solid var(--color-black);
+    font-weight: 700;
+    font-size: 1.25rem;
+    border-radius: 12px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-secondary:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--color-red);
+    color: var(--color-white);
+    padding: 12px 20px;
+    font-weight: 700;
+    z-index: 100;
+    border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus {
+    left: 0;
+  }
+
+  .feature-card {
+    border: 3px solid var(--color-black);
+    border-radius: 16px;
+    padding: 28px;
+    background: var(--color-white);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .feature-card:hover,
+  .feature-card:focus-within {
+    border-color: var(--color-blue);
+    box-shadow: 6px 6px 0 var(--color-blue);
+  }
+
+  .icon-box {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .testimonial-card {
+    border: 3px solid var(--color-black);
+    border-radius: 16px;
+    padding: 28px;
+    background: var(--color-offwhite);
+  }
+
+  .divider {
+    height: 4px;
+    background: var(--color-black);
+    border: none;
+  }
+
+  .underline-link {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    font-weight: 700;
+  }
+  .underline-link:hover {
+    color: var(--color-red);
+  }
+
+  .step-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid var(--color-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    background: var(--color-white);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<a href="#main-content" class="skip-link">跳到主要內容</a>
+
+<!-- 頂部導覽 -->
+<header class="border-b-4 border-black">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
+    <div class="flex items-center gap-3">
+      <div class="icon-box" style="background: var(--color-blue);" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2z"></path>
+          <path d="M19 14l.9 2.7L22.6 17.6l-2.7.9L19 21.2l-.9-2.7-2.7-.9 2.7-.9L19 14z"></path>
+        </svg>
+      </div>
+      <span class="text-2xl font-heading">好讀生活</span>
+    </div>
+    <nav aria-label="主選單">
+      <a href="#download" class="btn-primary text-base" style="min-height:44px; padding: 10px 24px;">立即下載</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- Hero 區 -->
+  <section class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="inline-block text-base font-bold px-4 py-2 rounded-full border-2 border-black mb-6" style="background: #fff3f3; color: var(--color-red); border-color: var(--color-red);">
+          為長輩與視力不佳的朋友設計
+        </p>
+        <h1 class="text-4xl md:text-5xl font-heading mb-6" style="line-height:1.3;">
+          字夠大，看得清楚；
+          <span style="color: var(--color-blue);">提醒夠準，吃藥不漏。</span>
+        </h1>
+        <p class="text-xl md:text-2xl mb-8" style="line-height:1.6;">
+          「好讀生活」把吃藥時間、字體大小、語音朗讀都為您調整到最舒服的狀態，讓您和家人都能安心。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a id="download" href="#download-options" class="btn-primary">
+            立即下載，免費使用
+          </a>
+          <a href="#features" class="btn-secondary">
+            先看看功能
+          </a>
+        </div>
+        <p class="mt-5 text-base" style="color:#333;">
+          已有 <strong>12 萬</strong>位長輩與家庭在使用，台灣團隊打造。
+        </p>
+      </div>
+
+      <div class="relative">
+        <div class="rounded-2xl border-4 border-black p-6 md:p-8" style="background: var(--color-offwhite);">
+          <div class="rounded-xl border-3 border-black bg-white p-6" style="border-width:3px;">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-lg font-bold">今天的用藥</span>
+              <span class="text-base font-bold px-3 py-1 rounded-full" style="background:#e8f1ff; color: var(--color-blue);">12月2日 星期三</span>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-xl border-2" style="border-color:#ddd;">
+                <div class="icon-box" style="width:56px;height:56px; background:#e8f1ff;" aria-hidden="true">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                </div>
+                <div class="flex-1">
+                  <p class="font-bold text-lg">早上 8:00</p>
+                  <p class="text-base">血壓藥　1 顆</p>
+                </div>
+                <span class="font-bold text-base px-3 py-1 rounded-full text-white" style="background: var(--color-blue);">已服用</span>
+              </div>
+              <div class="flex items-center gap-4 p-4 rounded-xl border-2" style="border-color: var(--color-red);">
+                <div class="icon-box" style="width:56px;height:56px; background:#fdeaea;" aria-hidden="true">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--color-red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                </div>
+                <div class="flex-1">
+                  <p class="font-bold text-lg">中午 12:30</p>
+                  <p class="text-base">糖尿病藥　1 顆</p>
+                </div>
+                <span class="font-bold text-base px-3 py-1 rounded-full" style="background: var(--color-red); color:white;">即將提醒</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 功能說明區 -->
+  <section id="features" class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <h2 class="text-3xl md:text-4xl font-heading mb-5">
+        四個貼心設計，讓每一天都安心
+      </h2>
+      <p class="text-xl" style="color:#333;">
+        我們把常見的困難一一想過，盡量讓您不用學、不用問，打開就會用。
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- 功能一 -->
+      <div class="feature-card">
+        <div class="flex items-start gap-5">
+          <div class="icon-box" style="background: var(--color-blue);" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4"></path><path d="M12 18v4"></path><path d="M4.93 4.93l2.83 2.83"></path><path d="M16.24 16.24l2.83 2.83"></path><circle cx="12" cy="12" r="6"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-2xl font-heading mb-3">用藥提醒，準時到秒</h3>
+            <p class="text-lg" style="color:#333;">
+              到了吃藥時間，手機會響鈴也會震動，畫面上清楚寫著「現在要吃什麼藥」，按一下就能記錄已服用。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 功能二 -->
+      <div class="feature-card">
+        <div class="flex items-start gap-5">
+          <div class="icon-box" style="background: var(--color-red);" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7V4h16v3"></path><path d="M9 20h6"></path><path d="M12 4v16"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-2xl font-heading mb-3">字體可以調到最大</h3>
+            <p class="text-lg" style="color:#333;">
+              從一般大小到特大字，滑一下就能調整，整個 App 的文字都會跟著變大，不用瞇眼也看得清楚。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 功能三 -->
+      <div class="feature-card">
+        <div class="flex items-start gap-5">
+          <div class="icon-box" style="background: var(--color-blue);" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19 9a4 4 0 010 6"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-2xl font-heading mb-3">文字唸給您聽</h3>
+            <p class="text-lg" style="color:#333;">
+              不管是用藥說明還是健康紀錄，按下喇叭按鈕，App 就會用清楚的聲音慢慢唸出來給您聽。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 功能四 -->
+      <div class="feature-card">
+        <div class="flex items-start gap-5">
+          <div class="icon-box" style="background: var(--color-red);" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-2xl font-heading mb-3">緊急聯絡人，一鍵打通</h3>
+            <p class="text-lg" style="color:#333;">
+              首頁有一個大大的紅色按鈕，不舒服的時候按一下，馬上就能打電話給家人或指定的緊急聯絡人。
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 使用情境／簡單步驟 -->
+  <section class="max-w-5xl mx-auto px-6 py-16 md:py-20">
+    <h2 class="text-3xl md:text-4xl font-heading mb-12 text-center">
+      三個步驟，就能開始使用
+    </h2>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="step-number">1</div>
+        <h3 class="text-xl font-heading">下載並打開 App</h3>
+        <p class="text-lg" style="color:#333;">從手機的應用程式商店搜尋「好讀生活」，下載後打開即可。</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="step-number">2</div>
+        <h3 class="text-xl font-heading">填入藥物與時間</h3>
+        <p class="text-lg" style="color:#333;">把每天要吃的藥和時間輸入一次，或請家人幫忙設定。</p>
+      </div>
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="step-number">3</div>
+        <h3 class="text-xl font-heading">安心等提醒就好</h3>
+        <p class="text-lg" style="color:#333;">時間一到，App 會主動提醒您，不用再擔心忘記吃藥。</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 使用者見證 -->
+  <section class="px-6 py-16 md:py-20" style="background: var(--color-offwhite);">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-heading mb-12 text-center">
+        大家怎麼說
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <blockquote class="testimonial-card">
+          <p class="text-lg mb-5" style="color:#222;">
+            「字真的很大，我不用戴老花眼鏡也看得清楚。現在每天吃藥都不會漏掉了。」
+          </p>
+          <footer class="flex items-center gap-3 mt-4">
+            <div class="icon-box" style="width:48px;height:48px; background:var(--color-blue);" aria-hidden="true">
+              <span class="text-white font-bold text-lg">陳</span>
+            </div>
+            <div>
+              <p class="font-bold">陳女士</p>
+              <p class="text-base" style="color:#555;">72 歲，使用 8 個月</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card">
+          <p class="text-lg mb-5" style="color:#222;">
+            「我爸爸眼睛不太好，語音朗讀這個功能幫他省了很多麻煩，不用一直叫我幫忙看。」
+          </p>
+          <footer class="flex items-center gap-3 mt-4">
+            <div class="icon-box" style="width:48px;height:48px; background:var(--color-red);" aria-hidden="true">
+              <span class="text-white font-bold text-lg">林</span>
+            </div>
+            <div>
+              <p class="font-bold">林先生</p>
+              <p class="text-base" style="color:#555;">45 歲，為父親設定使用</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card">
+          <p class="text-lg mb-5" style="color:#222;">
+            「那個紅色的緊急按鈕讓我安心很多，知道真的有需要的時候，一按就能聯絡到家人。」
+          </p>
+          <footer class="flex items-center gap-3 mt-4">
+            <div class="icon-box" style="width:48px;height:48px; background:var(--color-blue);" aria-hidden="true">
+              <span class="text-white font-bold text-lg">王</span>
+            </div>
+            <div>
+              <p class="font-bold">王先生</p>
+              <p class="text-base" style="color:#555;">68 歲，使用 1 年以上</p>
+            </div>
+          </footer>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 下載區 CTA -->
+  <section id="download-options" class="max-w-5xl mx-auto px-6 py-16 md:py-20 text-center">
+    <h2 class="text-3xl md:text-4xl font-heading mb-6">
+      現在就下載，陪您與家人安心每一天
+    </h2>
+    <p class="text-xl mb-10" style="color:#333;">
+      完全免費下載，不需要信用卡，三分鐘就能設定完成。
+    </p>
+    <div class="flex flex-wrap justify-center gap-5">
+      <a href="#" class="btn-primary" aria-label="前往應用程式商店下載好讀生活">
+        立即下載好讀生活
+      </a>
+      <a href="#" class="btn-secondary" aria-label="了解好讀生活的無障礙設計理念">
+        了解我們的設計理念
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- 頁尾 -->
+<footer class="border-t-4 border-black px-6 py-12" style="background: var(--color-offwhite);">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:48px;height:48px; background: var(--color-blue);" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2z"></path>
+            </svg>
+          </div>
+          <span class="text-xl font-heading">好讀生活</span>
+        </div>
+        <p class="text-base" style="color:#444;">
+          讓每一位長輩都能安心、清楚地照顧自己的健康。
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold mb-4">了解更多</h3>
+        <ul class="space-y-3 text-base">
+          <li><a href="#features" class="underline-link">功能介紹</a></li>
+          <li><a href="#" class="underline-link">無障礙設計承諾</a></li>
+          <li><a href="#" class="underline-link">隱私權保護政策</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold mb-4">需要協助？</h3>
+        <ul class="space-y-3 text-base">
+          <li>客服專線：0800-123-456（週一至週五 9:00–18:00）</li>
+          <li>電子郵件：hello@haoduseikatsu.tw</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-6 border-t-2 border-black text-base" style="color:#444;">
+      <p>&copy; 2026 好讀生活團隊。版權所有，保留一切權利。</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
