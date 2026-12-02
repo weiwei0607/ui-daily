@@ -1,0 +1,320 @@
+<!-- style #49 Parallax Storytelling -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾穗 Harvest Tales｜品牌故事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --paper:#f5f1e8;
+    --paper-deep:#ece2cd;
+    --ink:#2b2420;
+    --ink-soft:#4a4038;
+    --wood:#6b4226;
+    --wood-deep:#4a2f1f;
+    --clay:#a8572c;
+    --moss:#5c6b47;
+    --gold:#b4862c;
+    --line: rgba(43,36,32,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  body{
+    font-family:'Newsreader','Noto Serif TC',serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif-cn{font-family:'Noto Serif TC','Newsreader',serif;}
+  .chapter-num{
+    font-family:'Newsreader','Noto Serif TC',serif;
+    font-style:italic;
+    font-optical-sizing:auto;
+  }
+  .rule{
+    width:48px;height:2px;background:var(--wood);display:inline-block;
+  }
+  /* parallax scaffolding */
+  .scene{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .parallax-layer{
+    position:absolute;
+    inset:-20% -10%;
+    will-change:transform;
+    pointer-events:none;
+    z-index:0;
+  }
+  .content-layer{
+    position:relative;
+    z-index:10;
+  }
+  .grain::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(circle at 1px 1px, rgba(43,36,32,0.06) 1px, transparent 0);
+    background-size:3px 3px;
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .paper-edge{
+    box-shadow: inset 0 1px 0 var(--line);
+  }
+  .fade-up{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .fade-up.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .btn-primary{
+    background:var(--wood);
+    color:var(--paper);
+    transition:background 0.25s ease, transform 0.25s ease;
+  }
+  .btn-primary:hover{
+    background:var(--wood-deep);
+    transform:translateY(-1px);
+  }
+  .scroll-cue{
+    animation:cueDrop 2.2s ease-in-out infinite;
+  }
+  @keyframes cueDrop{
+    0%,100%{transform:translateY(0);opacity:0.5;}
+    50%{transform:translateY(10px);opacity:1;}
+  }
+  ::selection{background:var(--gold);color:var(--paper);}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-5 flex items-center justify-between backdrop-blur-sm bg-[#f5f1e8]/80 border-b border-[rgba(43,36,32,0.08)]">
+  <div class="serif-cn text-lg md:text-xl tracking-wide" style="color:var(--wood-deep);">拾穗 <span class="chapter-num text-sm md:text-base">Harvest Tales</span></div>
+  <nav class="hidden md:flex items-center gap-8 text-sm serif-cn" style="color:var(--ink-soft);">
+    <a href="#chapter-01" class="hover:opacity-60 transition">緣起</a>
+    <a href="#chapter-02" class="hover:opacity-60 transition">理念</a>
+    <a href="#chapter-03" class="hover:opacity-60 transition">產地與工藝</a>
+    <a href="#chapter-04" class="px-4 py-2 rounded-full btn-primary text-sm">訂購禮盒</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="scene grain min-h-[100vh] flex items-center justify-center" style="background:linear-gradient(180deg,#f5f1e8 0%, #ece2cd 100%);">
+  <div class="parallax-layer" data-speed="0.15" style="background:radial-gradient(ellipse at 20% 30%, rgba(92,107,71,0.18) 0%, transparent 55%), radial-gradient(ellipse at 80% 70%, rgba(168,87,44,0.14) 0%, transparent 50%);"></div>
+  <div class="parallax-layer" data-speed="0.35" style="background:radial-gradient(circle at 50% 85%, rgba(107,66,38,0.22) 0%, transparent 42%);"></div>
+  <div class="parallax-layer" data-speed="0.55" style="top:60%; bottom:auto; height:50%; background:linear-gradient(0deg, rgba(74,47,31,0.28) 0%, transparent 100%);"></div>
+
+  <div class="content-layer text-center px-6 max-w-3xl">
+    <p class="chapter-num text-sm md:text-base tracking-[0.25em] uppercase mb-6" style="color:var(--clay);">Est. 1998 · 南投信義鄉</p>
+    <h1 class="serif-cn text-5xl md:text-7xl font-medium leading-tight mb-6" style="color:var(--ink);">拾穗<br class="md:hidden"> Harvest&nbsp;Tales</h1>
+    <p class="serif-cn text-lg md:text-xl leading-relaxed" style="color:var(--ink-soft);">在南投山裡，拾起每一顆被遺忘的果實，<br class="hidden md:block">也拾起一份不願浪費的心意。</p>
+    <div class="mt-16 flex flex-col items-center gap-2 scroll-cue">
+      <span class="text-xs serif-cn tracking-[0.2em]" style="color:var(--ink-soft);">向下滾動　開始閱讀</span>
+      <span style="color:var(--wood);">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 01 緣起 ============ -->
+<section id="chapter-01" class="scene min-h-[100vh] flex items-center" style="background:var(--paper);">
+  <div class="parallax-layer" data-speed="0.2" style="background:linear-gradient(135deg, rgba(92,107,71,0.16) 0%, transparent 60%);"></div>
+  <div class="parallax-layer" data-speed="0.42" style="right:-15%; left:auto; width:60%; background:radial-gradient(circle, rgba(168,87,44,0.20) 0%, transparent 65%);"></div>
+  <div class="parallax-layer" data-speed="0.65" style="top:auto; bottom:-10%; height:40%; background:linear-gradient(0deg, rgba(74,47,31,0.16), transparent);"></div>
+
+  <div class="content-layer w-full px-6 md:px-12 py-24">
+    <div class="max-w-3xl mx-auto grid md:grid-cols-[120px_1fr] gap-8 md:gap-12">
+      <div class="fade-up">
+        <span class="chapter-num text-6xl md:text-7xl" style="color:var(--wood);">01</span>
+        <p class="serif-cn text-sm mt-2 tracking-widest" style="color:var(--ink-soft);">緣起</p>
+      </div>
+      <div class="fade-up">
+        <h2 class="serif-cn text-3xl md:text-4xl font-medium mb-6" style="color:var(--ink);">外婆的竹籮</h2>
+        <div class="rule mb-6"></div>
+        <p class="serif-cn text-base md:text-lg leading-loose mb-5" style="color:var(--ink-soft);">1998 年的夏天，外婆每天清晨五點走進信義鄉的梅林。採收隊早已離開，枝頭上還掛著幾顆被漏摘的青梅，地上散落著因為太小、太醜、賣不出好價錢而被捨棄的果實。她捨不得，便拎著一個竹籮，一顆一顆彎腰拾起。</p>
+        <p class="serif-cn text-base md:text-lg leading-loose mb-5" style="color:var(--ink-soft);">「賣相不好，不代表不好吃。」這句話，外婆說了半輩子。那些被市場退回的梅子，進了她家廚房的大灶，熬成梅醬、釀成梅醋，端上自家的餐桌，也端上了左鄰右舍的飯桌。</p>
+        <p class="serif-cn text-base md:text-lg leading-loose" style="color:var(--ink-soft);">2015 年，第三代接手了這片梅林，也接下了那只竹籮。我們把品牌取名「拾穗」——拾起被忽略的果實，也拾起一份幾乎要被遺忘的待人之道。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 02 理念 ============ -->
+<section id="chapter-02" class="scene min-h-[100vh] flex items-center" style="background:var(--paper-deep);">
+  <div class="parallax-layer" data-speed="0.25" style="background:radial-gradient(ellipse at 75% 20%, rgba(180,134,44,0.18) 0%, transparent 55%);"></div>
+  <div class="parallax-layer" data-speed="0.5" style="left:-10%; width:55%; background:radial-gradient(circle, rgba(92,107,71,0.22) 0%, transparent 60%);"></div>
+
+  <div class="content-layer w-full px-6 md:px-12 py-24">
+    <div class="max-w-3xl mx-auto grid md:grid-cols-[120px_1fr] gap-8 md:gap-12">
+      <div class="fade-up">
+        <span class="chapter-num text-6xl md:text-7xl" style="color:var(--moss);">02</span>
+        <p class="serif-cn text-sm mt-2 tracking-widest" style="color:var(--ink-soft);">理念</p>
+      </div>
+      <div class="fade-up">
+        <h2 class="serif-cn text-3xl md:text-4xl font-medium mb-6" style="color:var(--ink);">一顆都不浪費</h2>
+        <div class="rule mb-6" style="background:var(--moss);"></div>
+        <p class="serif-cn text-base md:text-lg leading-loose mb-5" style="color:var(--ink-soft);">台灣每年有超過三成的蔬果因為「賣相」被篩選淘汰——形狀歪斜、果皮有疤、個頭偏小，它們的風味往往毫不遜色，卻連上架的機會都沒有。</p>
+        <p class="serif-cn text-base md:text-lg leading-loose mb-5" style="color:var(--ink-soft);">拾穗只做三件事：只用當季當地的原料、只做人工揀選分級、絕不添加人工色素與防腐劑。我們向合作的三十二戶農家收購全部的採收成果，不論大小美醜，依照用途分類——熟果鮮售、裂果醃漬、落果熬醬，讓每一顆都有自己的去處。</p>
+        <p class="serif-cn text-base md:text-lg leading-loose" style="color:var(--ink-soft);">我們相信，真正的講究不是挑三揀四，而是讓每一份土地的收穫都被好好對待。</p>
+      </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 fade-up">
+      <div class="paper-edge rounded-xl p-5 text-center" style="background:rgba(245,241,232,0.6);">
+        <p class="chapter-num text-3xl" style="color:var(--wood);">32</p>
+        <p class="serif-cn text-xs mt-2" style="color:var(--ink-soft);">合作農家</p>
+      </div>
+      <div class="paper-edge rounded-xl p-5 text-center" style="background:rgba(245,241,232,0.6);">
+        <p class="chapter-num text-3xl" style="color:var(--wood);">0</p>
+        <p class="serif-cn text-xs mt-2" style="color:var(--ink-soft);">人工色素添加</p>
+      </div>
+      <div class="paper-edge rounded-xl p-5 text-center" style="background:rgba(245,241,232,0.6);">
+        <p class="chapter-num text-3xl" style="color:var(--wood);">90</p>
+        <p class="serif-cn text-xs mt-2" style="color:var(--ink-soft);">天陶甕發酵</p>
+      </div>
+      <div class="paper-edge rounded-xl p-5 text-center" style="background:rgba(245,241,232,0.6);">
+        <p class="chapter-num text-3xl" style="color:var(--wood);">100%</p>
+        <p class="serif-cn text-xs mt-2" style="color:var(--ink-soft);">採收全數利用</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 03 產地與工藝 ============ -->
+<section id="chapter-03" class="scene min-h-[100vh] flex items-center" style="background:linear-gradient(180deg,var(--paper) 0%, #e9ddc4 100%);">
+  <div class="parallax-layer" data-speed="0.18" style="background:linear-gradient(200deg, rgba(74,47,31,0.14) 0%, transparent 50%);"></div>
+  <div class="parallax-layer" data-speed="0.4" style="top:-10%; height:60%; background:radial-gradient(ellipse at 30% 10%, rgba(92,107,71,0.22) 0%, transparent 55%);"></div>
+  <div class="parallax-layer" data-speed="0.6" style="bottom:-15%; top:auto; height:45%; background:radial-gradient(ellipse at 70% 100%, rgba(168,87,44,0.22) 0%, transparent 55%);"></div>
+
+  <div class="content-layer w-full px-6 md:px-12 py-24">
+    <div class="max-w-3xl mx-auto grid md:grid-cols-[120px_1fr] gap-8 md:gap-12">
+      <div class="fade-up">
+        <span class="chapter-num text-6xl md:text-7xl" style="color:var(--clay);">03</span>
+        <p class="serif-cn text-sm mt-2 tracking-widest" style="color:var(--ink-soft);">產地與工藝</p>
+      </div>
+      <div class="fade-up">
+        <h2 class="serif-cn text-3xl md:text-4xl font-medium mb-6" style="color:var(--ink);">海拔八百公尺的梅林</h2>
+        <div class="rule mb-6" style="background:var(--clay);"></div>
+        <p class="serif-cn text-base md:text-lg leading-loose mb-5" style="color:var(--ink-soft);">南投信義鄉，沿著山路往東埔方向而上，海拔八百公尺處有一片梅林，四月開滿雪白梅花，六月轉為青翠的果實。這裡日夜溫差大，土壤排水良好，是台灣最知名的梅子產地之一。</p>
+        <p class="serif-cn text-base md:text-lg leading-loose mb-5" style="color:var(--ink-soft);">採收後的青梅，當天就要送進灶房。我們用相思木起火，以土灶慢熬八小時，期間不間斷攪拌，讓糖與果酸緩緩融合；去籽全靠老師傅的手工刀法，一天最多處理四十斤。熬好的梅醬裝入陶甕，靜置發酵至少九十天，讓時間把風味磨得圓潤。</p>
+        <p class="serif-cn text-base md:text-lg leading-loose" style="color:var(--ink-soft);">沒有自動化生產線，因為有些事，機器做不來——比如判斷一顆梅子今天熬到哪個火候，最剛好。</p>
+      </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto mt-16 grid md:grid-cols-3 gap-6 fade-up">
+      <div class="rounded-xl p-6 paper-edge" style="background:rgba(245,241,232,0.55);">
+        <p class="chapter-num text-2xl mb-2" style="color:var(--wood);">四月</p>
+        <p class="serif-cn text-sm leading-relaxed" style="color:var(--ink-soft);">滿山梅花盛開，農家開始整枝、疏果，為六月的採收做準備。</p>
+      </div>
+      <div class="rounded-xl p-6 paper-edge" style="background:rgba(245,241,232,0.55);">
+        <p class="chapter-num text-2xl mb-2" style="color:var(--wood);">六月</p>
+        <p class="serif-cn text-sm leading-relaxed" style="color:var(--ink-soft);">青梅採收旺季，當日採摘、當日入灶，鎖住最飽滿的酸香。</p>
+      </div>
+      <div class="rounded-xl p-6 paper-edge" style="background:rgba(245,241,232,0.55);">
+        <p class="chapter-num text-2xl mb-2" style="color:var(--wood);">九月</p>
+        <p class="serif-cn text-sm leading-relaxed" style="color:var(--ink-soft);">陶甕裡的梅醬熬過三個月的靜置發酵，風味終於圓熟上市。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 04 CTA ============ -->
+<section id="chapter-04" class="scene min-h-[100vh] flex items-center justify-center" style="background:var(--wood-deep);">
+  <div class="parallax-layer" data-speed="0.2" style="background:radial-gradient(ellipse at 30% 30%, rgba(180,134,44,0.22) 0%, transparent 55%);"></div>
+  <div class="parallax-layer" data-speed="0.45" style="background:radial-gradient(ellipse at 80% 80%, rgba(92,107,71,0.22) 0%, transparent 55%);"></div>
+
+  <div class="content-layer w-full px-6 md:px-12 py-24 text-center">
+    <div class="max-w-2xl mx-auto fade-up">
+      <p class="chapter-num text-sm tracking-[0.25em] uppercase mb-6" style="color:var(--gold);">04 · 加入我們</p>
+      <h2 class="serif-cn text-3xl md:text-5xl font-medium mb-8" style="color:var(--paper);">把這片梅林，帶回你的餐桌</h2>
+      <p class="serif-cn text-base md:text-lg leading-loose mb-4" style="color:rgba(245,241,232,0.82);">本季「拾穗手作禮盒」收錄青梅原味醬、紫蘇梅餅、手摘梅醋三款經典風味，以及限量的裂果格外品果乾，每一份都附上採收當週的農家紀錄卡，讓你知道這份風味從哪裡來。</p>
+      <p class="serif-cn text-base md:text-lg leading-loose mb-10" style="color:rgba(245,241,232,0.82);">我們採訂單現做，下單後三個工作日內出貨，新鮮直送。</p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button type="button" class="px-8 py-4 rounded-full serif-cn text-base tracking-wide btn-primary" style="background:var(--gold); color:var(--wood-deep);">預訂本季禮盒</button>
+        <a href="#chapter-01" class="serif-cn text-sm underline-offset-4 hover:underline" style="color:rgba(245,241,232,0.78);">認識三十二戶合作農家 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 md:px-12 py-10 text-center" style="background:var(--ink); color:rgba(245,241,232,0.55);">
+  <p class="serif-cn text-xs tracking-wide">拾穗 Harvest Tales・南投信義鄉 2026 採收季</p>
+  <p class="serif-cn text-xs mt-2">© 2026 拾穗 Harvest Tales．版權所有</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var layers = Array.prototype.slice.call(document.querySelectorAll(".parallax-layer"));
+  var fadeEls = Array.prototype.slice.call(document.querySelectorAll(".fade-up"));
+  var ticking = false;
+  var winH = window.innerHeight;
+
+  function updateParallax(){
+    var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+    for (var i = 0; i < layers.length; i++){
+      var layer = layers[i];
+      var speed = parseFloat(layer.getAttribute("data-speed")) || 0.2;
+      var section = layer.closest(".scene");
+      var rect = section.getBoundingClientRect();
+      // each scene's layers drift at their own speed as the section
+      // itself moves through the viewport, producing real depth as
+      // the user scrolls (not a fixed/decorative animation)
+      var translateY = rect.top * speed * -1;
+      layer.style.transform = "translate3d(0, " + translateY + "px, 0)";
+    }
+
+    ticking = false;
+  }
+
+  function onScroll(){
+    if (!ticking){
+      window.requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function(){
+    winH = window.innerHeight;
+    updateParallax();
+  });
+
+  updateParallax();
+
+  // reveal-on-scroll for text blocks
+  if ("IntersectionObserver" in window){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+        }
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -60px 0px" });
+
+    fadeEls.forEach(function(el){ observer.observe(el); });
+  } else {
+    fadeEls.forEach(function(el){ el.classList.add("is-visible"); });
+  }
+})();
+</script>
+
+</body>
+</html>
