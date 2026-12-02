@@ -1,0 +1,547 @@
+<!-- style #31 Real-Time Monitoring -->
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脈動 Pulse｜電商物流即時營運戰情室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg: #0f172a;
+    --bg-deep: #0b1222;
+    --panel: #141f3b;
+    --panel-2: #0f1830;
+    --border: #243356;
+    --border-soft: #1b2745;
+    --text-1: #e7ecf7;
+    --text-2: #aab6d4;
+    --text-3: #70799b;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", system-ui, sans-serif;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(59,130,246,0.08), transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba(34,197,94,0.06), transparent 40%),
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+  }
+
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: -0.01em; }
+
+  .panel {
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+  /* 狀態燈 */
+  .dot {
+    --c: var(--success);
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 7px var(--c);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .dot::after {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: var(--c);
+    animation: dot-ripple 1.7s ease-out infinite;
+  }
+  .dot-success { --c: var(--success); }
+  .dot-warning { --c: var(--warning); }
+  .dot-danger  { --c: var(--danger); animation: dot-urgent 1s ease-in-out infinite; }
+  .dot-info    { --c: var(--info); }
+
+  @keyframes dot-ripple {
+    0%   { transform: scale(1);   opacity: .65; }
+    70%  { transform: scale(3.2); opacity: 0; }
+    100% { transform: scale(3.2); opacity: 0; }
+  }
+  @keyframes dot-urgent {
+    0%, 100% { box-shadow: 0 0 6px var(--c); }
+    50%      { box-shadow: 0 0 14px 3px var(--c); }
+  }
+
+  /* 即時數字跳動 */
+  @keyframes number-tick {
+    0%   { opacity: .35; transform: translateY(-3px); filter: blur(1px); }
+    100% { opacity: 1;   transform: translateY(0);     filter: blur(0); }
+  }
+  .ticking { animation: number-tick .35s ease-out; }
+
+  @keyframes pulse-ring-soft {
+    0%, 100% { opacity: .55; }
+    50%      { opacity: 1; }
+  }
+  .live-chip-dot { animation: pulse-ring-soft 1.6s ease-in-out infinite; }
+
+  /* 新進訂單高亮 */
+  @keyframes row-enter {
+    0%   { background-color: rgba(59,130,246,0.22); transform: translateY(-6px); opacity: 0; }
+    60%  { background-color: rgba(59,130,246,0.14); }
+    100% { background-color: transparent; transform: translateY(0); opacity: 1; }
+  }
+  .row-enter { animation: row-enter 1.1s ease-out; }
+
+  .badge {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .kpi-spark {
+    width: 100%;
+    height: 28px;
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,.9), transparent);
+    animation: scan-move 3.2s linear infinite;
+  }
+  @keyframes scan-move {
+    0%   { transform: translateX(-100%); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+</style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg-deep)]/90 backdrop-blur">
+    <div class="max-w-[1440px] mx-auto px-6 py-3 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="relative w-9 h-9 rounded-xl bg-[var(--panel)] border border-[var(--border)] flex items-center justify-center">
+          <span class="dot dot-info"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-[15px] font-extrabold tracking-tight text-[var(--text-1)]">脈動 <span class="mono font-semibold text-[var(--info)]">PULSE</span></h1>
+            <span class="text-[11px] px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--text-2)]">V2.4</span>
+          </div>
+          <p class="text-[12px] text-[var(--text-3)]">電商物流即時營運戰情室</p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-2 text-[12px] text-[var(--text-2)]">
+        <button class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--panel)] hover:border-[var(--info)]/50 transition">全臺倉儲 <span class="text-[var(--text-3)]">▾</span></button>
+        <button class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--panel)] hover:border-[var(--info)]/50 transition">近 1 小時 <span class="text-[var(--text-3)]">▾</span></button>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--success)]/10 border border-[var(--success)]/30">
+          <span class="dot dot-success live-chip-dot"></span>
+          <span class="text-[12px] font-semibold text-[var(--success)]">系統正常運作中</span>
+        </div>
+        <div class="text-right leading-tight hidden sm:block">
+          <div id="clock" class="mono text-[15px] font-semibold text-[var(--text-1)]">--:--:--</div>
+          <div id="today-date" class="text-[11px] text-[var(--text-3)]">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="scan-line"></div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-6 pt-6">
+
+    <!-- KPI 卡片列 -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <!-- 今日訂單量 -->
+      <div class="panel p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] text-[var(--text-2)] font-medium">今日訂單量</span>
+          <span class="dot dot-info"></span>
+        </div>
+        <div class="mt-2 flex items-end gap-2">
+          <span id="kpi-orders" class="mono text-[30px] font-bold text-[var(--text-1)] tabular-nums">48,236</span>
+          <span class="text-[12px] text-[var(--text-3)] pb-1">筆</span>
+        </div>
+        <div class="mt-2 flex items-center gap-1.5 text-[12px]">
+          <span class="text-[var(--success)] font-semibold">▲ 12.4%</span>
+          <span class="text-[var(--text-3)]">較昨日同時段</span>
+        </div>
+      </div>
+
+      <!-- 即時出貨中 -->
+      <div class="panel p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] text-[var(--text-2)] font-medium">即時出貨中</span>
+          <span class="dot dot-success"></span>
+        </div>
+        <div class="mt-2 flex items-end gap-2">
+          <span id="kpi-shipping" class="mono text-[30px] font-bold text-[var(--text-1)] tabular-nums">3,182</span>
+          <span class="text-[12px] text-[var(--text-3)] pb-1">筆</span>
+        </div>
+        <div class="mt-2 flex items-center gap-1.5 text-[12px]">
+          <span class="text-[var(--text-3)]">涵蓋商品件數</span>
+          <span id="kpi-shipping-items" class="mono text-[var(--text-2)] font-medium tabular-nums">128,450</span>
+        </div>
+      </div>
+
+      <!-- 異常警示數 -->
+      <div class="panel p-4 relative overflow-hidden border-[var(--danger)]/30">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] text-[var(--text-2)] font-medium">異常警示數</span>
+          <span class="dot dot-danger"></span>
+        </div>
+        <div class="mt-2 flex items-end gap-2">
+          <span id="kpi-alerts" class="mono text-[30px] font-bold text-[var(--danger)] tabular-nums">7</span>
+          <span class="text-[12px] text-[var(--text-3)] pb-1">件待處理</span>
+        </div>
+        <div class="mt-2 flex items-center gap-1.5 text-[12px]">
+          <span id="kpi-alerts-delta" class="text-[var(--danger)] font-semibold">▲ 2</span>
+          <span class="text-[var(--text-3)]">較前一小時</span>
+        </div>
+      </div>
+
+      <!-- 平均配送時間 -->
+      <div class="panel p-4 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] text-[var(--text-2)] font-medium">平均配送時間</span>
+          <span class="dot dot-warning"></span>
+        </div>
+        <div class="mt-2 flex items-end gap-2">
+          <span id="kpi-delivery" class="mono text-[30px] font-bold text-[var(--text-1)] tabular-nums">18.6</span>
+          <span class="text-[12px] text-[var(--text-3)] pb-1">分鐘</span>
+        </div>
+        <div class="mt-2 flex items-center gap-1.5 text-[12px]">
+          <span class="text-[var(--text-3)]">SLA 目標</span>
+          <span class="mono text-[var(--text-2)] font-medium">≤ 24 分鐘</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 中段監控卡片 -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5">
+
+      <!-- 倉儲狀態燈列表 -->
+      <div class="panel p-4 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[13px] font-bold text-[var(--text-1)]">倉儲即時戰況</h2>
+          <span class="text-[11px] text-[var(--text-3)] mono">6 座倉儲</span>
+        </div>
+        <div id="warehouse-list" class="flex flex-col gap-2.5">
+          <!-- JS 動態渲染 -->
+        </div>
+        <div class="mt-3 pt-3 border-t border-[var(--border-soft)] flex items-center gap-4 text-[11px] text-[var(--text-3)]">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>正常</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>延遲</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--info)]"></span>維護</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--danger)]"></span>警戒</span>
+        </div>
+      </div>
+
+      <!-- 即時訂單流 -->
+      <div class="panel p-4 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[13px] font-bold text-[var(--text-1)]">即時訂單動態</h2>
+          <span class="flex items-center gap-1.5 text-[11px] text-[var(--success)]">
+            <span class="dot dot-success"></span>即時串流中
+          </span>
+        </div>
+        <div class="grid grid-cols-[72px_96px_1fr_64px] gap-2 text-[10px] text-[var(--text-3)] px-2 pb-1.5 border-b border-[var(--border-soft)]">
+          <span>時間</span><span>訂單編號</span><span>配送城市 / 商品</span><span class="text-right">狀態</span>
+        </div>
+        <div id="order-feed" class="flex flex-col divide-y divide-[var(--border-soft)]/60 max-h-[340px] overflow-y-auto scrollbar-thin">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 配送延遲警示列表 -->
+      <div class="panel p-4 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[13px] font-bold text-[var(--text-1)]">配送延遲警示</h2>
+          <span id="alert-count-chip" class="text-[11px] mono px-2 py-0.5 rounded-full bg-[var(--danger)]/15 text-[var(--danger)] border border-[var(--danger)]/30">7 筆</span>
+        </div>
+        <div id="delay-alerts" class="flex flex-col gap-2 max-h-[340px] overflow-y-auto scrollbar-thin pr-1">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部狀態列 -->
+    <footer class="mt-5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[var(--text-3)] px-1">
+      <div class="flex items-center gap-2">
+        <span class="dot dot-info"></span>
+        <span>資料來源：戰情室即時監控系統・每 2 秒自動更新一次</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span>最後同步</span>
+        <span id="last-sync" class="mono text-[var(--text-2)]">--:--:--</span>
+      </div>
+    </footer>
+
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 即時時鐘 ---------- */
+  var clockEl = document.getElementById("clock");
+  var dateEl = document.getElementById("today-date");
+  var syncEl = document.getElementById("last-sync");
+  var weekdayNames = ["週日","週一","週二","週三","週四","週五","週六"];
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function renderClock() {
+    var now = new Date();
+    var timeStr = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+    clockEl.textContent = timeStr;
+    syncEl.textContent = timeStr;
+    dateEl.textContent = now.getFullYear() + " 年 " + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日 " + weekdayNames[now.getDay()];
+  }
+  renderClock();
+  setInterval(renderClock, 1000);
+
+  /* ---------- 工具：數字跳動效果 ---------- */
+  function flashTick(el) {
+    el.classList.remove("ticking");
+    // 強制重新觸發動畫
+    void el.offsetWidth;
+    el.classList.add("ticking");
+  }
+
+  function fmt(n) { return n.toLocaleString("en-US"); }
+
+  /* ---------- KPI：今日訂單量 ---------- */
+  var ordersEl = document.getElementById("kpi-orders");
+  var ordersCount = 48236;
+  setInterval(function () {
+    ordersCount += Math.floor(Math.random() * 4); // 0~3
+    ordersEl.textContent = fmt(ordersCount);
+    flashTick(ordersEl);
+  }, 2400);
+
+  /* ---------- KPI：即時出貨中 ---------- */
+  var shippingEl = document.getElementById("kpi-shipping");
+  var shippingItemsEl = document.getElementById("kpi-shipping-items");
+  var shippingCount = 3182;
+  var shippingItems = 128450;
+  setInterval(function () {
+    var delta = Math.floor(Math.random() * 9) - 4; // -4~4
+    shippingCount = Math.max(2950, Math.min(3450, shippingCount + delta));
+    shippingItems = Math.max(120000, Math.min(135000, shippingItems + delta * 13));
+    shippingEl.textContent = fmt(shippingCount);
+    shippingItemsEl.textContent = fmt(shippingItems);
+    flashTick(shippingEl);
+  }, 1900);
+
+  /* ---------- KPI：異常警示數 ---------- */
+  var alertsEl = document.getElementById("kpi-alerts");
+  var alertsDeltaEl = document.getElementById("kpi-alerts-delta");
+  var alertCountChip = document.getElementById("alert-count-chip");
+  var alertsCount = 7;
+  setInterval(function () {
+    if (Math.random() < 0.3) {
+      var step = Math.random() < 0.5 ? -1 : 1;
+      alertsCount = Math.max(2, Math.min(15, alertsCount + step));
+      alertsEl.textContent = alertsCount;
+      alertCountChip.textContent = alertsCount + " 筆";
+      alertsDeltaEl.textContent = (step > 0 ? "▲ " : "▼ ") + Math.abs(step);
+      alertsDeltaEl.style.color = step > 0 ? "var(--danger)" : "var(--success)";
+      flashTick(alertsEl);
+    }
+  }, 3600);
+
+  /* ---------- KPI：平均配送時間 ---------- */
+  var deliveryEl = document.getElementById("kpi-delivery");
+  var deliveryTime = 18.6;
+  setInterval(function () {
+    var delta = (Math.random() * 0.6 - 0.3);
+    deliveryTime = Math.max(14.5, Math.min(26, deliveryTime + delta));
+    deliveryEl.textContent = deliveryTime.toFixed(1);
+    flashTick(deliveryEl);
+  }, 3100);
+
+  /* ---------- 倉儲即時戰況 ---------- */
+  var warehouses = [
+    { name: "桃園倉",  code: "TY-01", load: 82, status: "success" },
+    { name: "林口倉",  code: "LK-02", load: 91, status: "warning" },
+    { name: "台中倉",  code: "TC-01", load: 67, status: "success" },
+    { name: "台南倉",  code: "TN-01", load: 73, status: "success" },
+    { name: "高雄倉",  code: "KH-01", load: 58, status: "info"    },
+    { name: "新竹倉",  code: "HC-01", load: 96, status: "danger"  }
+  ];
+  var statusText = {
+    success: "正常運作",
+    warning: "輕微延遲",
+    info: "系統維護中",
+    danger: "爆單警戒"
+  };
+  var statusTextColor = {
+    success: "var(--success)",
+    warning: "var(--warning)",
+    info: "var(--info)",
+    danger: "var(--danger)"
+  };
+  var warehouseListEl = document.getElementById("warehouse-list");
+
+  function renderWarehouses() {
+    warehouseListEl.innerHTML = warehouses.map(function (w) {
+      return (
+        '<div class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-white/[0.03] transition">' +
+          '<span class="dot dot-' + w.status + '"></span>' +
+          '<div class="flex-1 min-w-0">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="text-[12.5px] font-semibold text-[var(--text-1)]">' + w.name + '</span>' +
+              '<span class="mono text-[11px] text-[var(--text-3)]">' + w.code + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 mt-1">' +
+              '<div class="h-1.5 flex-1 rounded-full bg-[var(--border-soft)] overflow-hidden">' +
+                '<div class="h-full rounded-full" style="width:' + w.load + '%; background:' + statusTextColor[w.status] + ';"></div>' +
+              '</div>' +
+              '<span class="mono text-[11px] text-[var(--text-2)] w-9 text-right">' + w.load + '%</span>' +
+            '</div>' +
+          '</div>' +
+          '<span class="text-[11px] font-medium w-[72px] text-right" style="color:' + statusTextColor[w.status] + ';">' + statusText[w.status] + '</span>' +
+        '</div>'
+      );
+    }).join("");
+  }
+  renderWarehouses();
+
+  setInterval(function () {
+    var idx = Math.floor(Math.random() * warehouses.length);
+    var w = warehouses[idx];
+    w.load = Math.max(40, Math.min(99, w.load + Math.floor(Math.random() * 11) - 5));
+    if (Math.random() < 0.18) {
+      var pool = ["success", "warning", "info", "danger"];
+      w.status = pool[Math.floor(Math.random() * pool.length)];
+    }
+    renderWarehouses();
+  }, 2600);
+
+  /* ---------- 即時訂單動態 ---------- */
+  var cities = ["台北市", "新北市", "桃園市", "台中市", "台南市", "高雄市", "新竹市", "基隆市", "彰化縣", "宜蘭縣"];
+  var products = ["居家生活用品", "3C 周邊配件", "美妝保養組合", "運動機能服飾", "母嬰用品", "寵物生活用品", "冷凍食品禮盒", "生鮮蔬果箱"];
+  var statuses = [
+    { label: "待揀貨", color: "var(--text-2)",  bg: "rgba(148,163,184,0.12)", border: "rgba(148,163,184,0.3)" },
+    { label: "揀貨中", color: "var(--warning)", bg: "rgba(245,158,11,0.12)",  border: "rgba(245,158,11,0.35)" },
+    { label: "已出貨", color: "var(--info)",    bg: "rgba(59,130,246,0.12)", border: "rgba(59,130,246,0.35)" },
+    { label: "配送中", color: "var(--info)",    bg: "rgba(59,130,246,0.12)", border: "rgba(59,130,246,0.35)" },
+    { label: "已送達", color: "var(--success)", bg: "rgba(34,197,94,0.12)", border: "rgba(34,197,94,0.35)" }
+  ];
+
+  var orderFeedEl = document.getElementById("order-feed");
+  var orderSeq = 88213;
+  var MAX_ROWS = 10;
+
+  function randomOrderId() {
+    orderSeq += Math.floor(Math.random() * 6) + 1;
+    return "ORD-" + orderSeq;
+  }
+
+  function buildOrderRow(highlight) {
+    var now = new Date();
+    var timeStr = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+    var city = cities[Math.floor(Math.random() * cities.length)];
+    var product = products[Math.floor(Math.random() * products.length)];
+    var st = statuses[Math.floor(Math.random() * statuses.length)];
+    var row = document.createElement("div");
+    row.className = "grid grid-cols-[72px_96px_1fr_64px] gap-2 items-center px-2 py-2 text-[12px]" + (highlight ? " row-enter" : "");
+    row.innerHTML =
+      '<span class="mono text-[var(--text-3)]">' + timeStr + '</span>' +
+      '<span class="mono text-[var(--text-1)] font-medium">' + randomOrderId() + '</span>' +
+      '<span class="text-[var(--text-2)] truncate">' + city + ' · ' + product + '</span>' +
+      '<span class="text-right"><span class="badge" style="color:' + st.color + ';background:' + st.bg + ';border-color:' + st.border + ';">' + st.label + '</span></span>';
+    return row;
+  }
+
+  // 初始填充
+  for (var i = 0; i < 8; i++) {
+    orderFeedEl.appendChild(buildOrderRow(false));
+  }
+
+  setInterval(function () {
+    var row = buildOrderRow(true);
+    orderFeedEl.insertBefore(row, orderFeedEl.firstChild);
+    while (orderFeedEl.children.length > MAX_ROWS) {
+      orderFeedEl.removeChild(orderFeedEl.lastChild);
+    }
+  }, 3400);
+
+  /* ---------- 配送延遲警示 ---------- */
+  var delayAlerts = [
+    { severity: "高", order: "ORD-88041", eta: "+58 分鐘", reason: "新竹倉揀貨區塞車，人力調度中", warehouse: "新竹倉" },
+    { severity: "高", order: "ORD-87992", eta: "+46 分鐘", reason: "出貨車輛故障，已改派備援車輛", warehouse: "林口倉" },
+    { severity: "中", order: "ORD-88107", eta: "+22 分鐘", reason: "收件地址需二次確認", warehouse: "桃園倉" },
+    { severity: "中", order: "ORD-88129", eta: "+18 分鐘", reason: "物流商攬收延遲", warehouse: "台中倉" },
+    { severity: "低", order: "ORD-88166", eta: "+9 分鐘",  reason: "包材庫存短暫不足", warehouse: "台南倉" },
+    { severity: "低", order: "ORD-88171", eta: "+6 分鐘",  reason: "尖峰時段運力調配中", warehouse: "高雄倉" },
+    { severity: "中", order: "ORD-88184", eta: "+15 分鐘", reason: "海關文件補件中", warehouse: "桃園倉" }
+  ];
+  var severityStyle = {
+    "高": { color: "var(--danger)",  bg: "rgba(239,68,68,0.1)",  border: "rgba(239,68,68,0.35)" },
+    "中": { color: "var(--warning)", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.35)" },
+    "低": { color: "var(--info)",    bg: "rgba(59,130,246,0.1)", border: "rgba(59,130,246,0.3)" }
+  };
+  var delayAlertsEl = document.getElementById("delay-alerts");
+
+  function renderDelayAlerts() {
+    delayAlertsEl.innerHTML = delayAlerts.map(function (a) {
+      var s = severityStyle[a.severity];
+      return (
+        '<div class="rounded-lg px-3 py-2.5 border-l-[3px]" style="border-left-color:' + s.color + '; background:' + s.bg + ';">' +
+          '<div class="flex items-center justify-between">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="badge" style="color:' + s.color + ';background:transparent;border-color:' + s.border + ';">' + a.severity + '風險</span>' +
+              '<span class="mono text-[12px] text-[var(--text-1)] font-medium">' + a.order + '</span>' +
+            '</div>' +
+            '<span class="mono text-[12px] font-semibold" style="color:' + s.color + ';">' + a.eta + '</span>' +
+          '</div>' +
+          '<p class="text-[11.5px] text-[var(--text-2)] mt-1.5 leading-snug">' + a.reason + '</p>' +
+          '<p class="text-[10.5px] text-[var(--text-3)] mt-1">負責倉別：' + a.warehouse + '</p>' +
+        '</div>'
+      );
+    }).join("");
+  }
+  renderDelayAlerts();
+
+  setInterval(function () {
+    // 隨機微調其中一筆的延遲分鐘數，模擬即時變化
+    var idx = Math.floor(Math.random() * delayAlerts.length);
+    var a = delayAlerts[idx];
+    var current = parseInt(a.eta.replace(/[^0-9]/g, ""), 10) || 10;
+    var next = Math.max(3, current + (Math.floor(Math.random() * 7) - 3));
+    a.eta = "+" + next + " 分鐘";
+    renderDelayAlerts();
+  }, 5200);
+
+})();
+</script>
+</body>
+</html>
