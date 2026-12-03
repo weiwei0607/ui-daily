@@ -1,0 +1,112 @@
+<!-- style #04 Brutalism -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狠戲 RAW THEATRE — 地下劇場售票</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#ff0000; --blue:#0000ff; --yellow:#ffff00; --black:#000; --white:#fff;
+  }
+  body{
+    font-family:'Space Grotesk', sans-serif;
+    background:var(--white);
+    color:var(--black);
+    overflow-x:hidden;
+  }
+  .disp{font-family:'Archivo Black', sans-serif;}
+  .hard{box-shadow: 10px 10px 0 var(--black); border:4px solid var(--black);}
+  .hard-sm{box-shadow: 6px 6px 0 var(--black); border:3px solid var(--black);}
+  .tilt{transform: rotate(-1.2deg);}
+  .tilt2{transform: rotate(1.5deg);}
+  .marquee{white-space:nowrap; overflow:hidden; border-top:4px solid black; border-bottom:4px solid black;}
+  .marquee span{display:inline-block; animation: scroll 14s linear infinite;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .noise{
+    background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0, rgba(0,0,0,0.04) 2px, transparent 2px, transparent 6px);
+  }
+  button, .btn{transition: transform .08s ease;}
+  button:active, .btn:active{transform: translate(6px,6px); box-shadow:0 0 0 var(--black) !important;}
+</style>
+</head>
+<body class="noise">
+
+  <div class="marquee bg-black text-white disp text-sm py-2">
+    <span>警告・售票中・站立席已售完・滾動加場・警告・售票中・站立席已售完・滾動加場・&nbsp;&nbsp;&nbsp;&nbsp;警告・售票中・站立席已售完・滾動加場・警告・售票中・站立席已售完・滾動加場・&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+
+  <header class="relative px-5 md:px-10 pt-10 pb-16 border-b-4 border-black">
+    <div class="flex justify-between items-start">
+      <div class="disp text-2xl md:text-3xl">狠戲.</div>
+      <div class="hard-sm bg-[var(--yellow)] px-4 py-2 disp text-xs md:text-sm tilt2">地下劇場 第七號倉庫</div>
+    </div>
+
+    <h1 class="disp mt-10 text-[14vw] md:text-[9vw] leading-[0.85] tilt">
+      <span class="bg-[var(--red)] text-white px-2">不</span>演<br>
+      給<span class="bg-[var(--blue)] text-white px-2">乖</span>人<br>
+      看
+    </h1>
+
+    <p class="mt-8 max-w-md text-base md:text-lg font-medium">
+      一檯沒有劇本結局的即興劇場實驗。三位演員、一盞燈、零排練。你買的不是座位，是一場你無法預測的 73 分鐘。
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#tickets" class="btn hard disp bg-[var(--yellow)] px-8 py-4 text-lg inline-block">立刻搶票 →</a>
+      <a href="#info" class="btn hard-sm bg-white px-6 py-4 text-sm inline-block tilt2">看場地照片</a>
+    </div>
+  </header>
+
+  <section id="info" class="px-5 md:px-10 py-16 grid md:grid-cols-3 gap-6 border-b-4 border-black">
+    <div class="hard p-6 bg-[var(--blue)] text-white tilt2">
+      <div class="disp text-sm mb-2">時間</div>
+      <div class="text-2xl font-bold">12/19（五）21:30</div>
+      <div class="mt-2 text-sm opacity-90">開演後謝絕入場，沒有中場休息。</div>
+    </div>
+    <div class="hard p-6 bg-white tilt">
+      <div class="disp text-sm mb-2">地點</div>
+      <div class="text-2xl font-bold">第七號倉庫</div>
+      <div class="mt-2 text-sm">台北市大同區承德路三段 7 號 B1（自行找入口）</div>
+    </div>
+    <div class="hard p-6 bg-[var(--red)] text-white tilt2">
+      <div class="disp text-sm mb-2">警告</div>
+      <div class="text-2xl font-bold">內容含驚嚇與大音量</div>
+      <div class="mt-2 text-sm opacity-90">心臟不好、怕黑者請三思，退票不受理。</div>
+    </div>
+  </section>
+
+  <section id="tickets" class="px-5 md:px-10 py-16 border-b-4 border-black bg-[var(--yellow)]">
+    <h2 class="disp text-4xl md:text-6xl mb-10 tilt">票價 / PRICE</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="hard bg-white p-6">
+        <div class="disp text-xl mb-1">自由席</div>
+        <div class="disp text-5xl my-4">$580</div>
+        <p class="text-sm mb-6">場內隨便站、隨便坐，先搶先贏。</p>
+        <button class="btn hard-sm w-full bg-black text-white disp py-3">加入購物車</button>
+      </div>
+      <div class="hard bg-black text-white p-6 tilt2">
+        <div class="disp text-xl mb-1 text-[var(--yellow)]">前排震撼席</div>
+        <div class="disp text-5xl my-4">$980</div>
+        <p class="text-sm mb-6 opacity-80">演員可能會碰到你，不是意外。</p>
+        <button class="btn hard-sm w-full bg-[var(--red)] text-white disp py-3">加入購物車</button>
+      </div>
+      <div class="hard bg-white p-6">
+        <div class="disp text-xl mb-1">已售完</div>
+        <div class="disp text-5xl my-4 line-through opacity-40">$1280</div>
+        <p class="text-sm mb-6">貴賓對談席，12 席，已全數售罄。</p>
+        <button disabled class="hard-sm w-full bg-gray-200 text-gray-400 disp py-3 cursor-not-allowed">已結束</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="px-5 md:px-10 py-10 flex flex-wrap justify-between items-center gap-4">
+    <div class="disp text-xl">狠戲 RAW THEATRE</div>
+    <div class="text-sm">售票 / 退換票規則請詳閱場館公告・本頁為獨立製作，不代表任何劇院官方立場。</div>
+  </footer>
+
+</body>
+</html>

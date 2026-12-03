@@ -1,0 +1,88 @@
+<!-- style #42 Organic Biophilic -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>森之萃 Forest Elixir — 手工精油</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Nunito', sans-serif; background:#f5f1e8; color:#3e4a32; }
+  .disp{ font-family:'Cormorant Garamond', serif; }
+  .organic{
+    border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+  }
+  .leaf-card{ background:#fff; border-radius: 26px 8px 26px 8px; border:1px solid #d9d4c0; }
+  .sway{ animation: sway 7s ease-in-out infinite; }
+  @keyframes sway{ 0%,100%{transform:rotate(-2deg);} 50%{transform:rotate(2deg);} }
+</style>
+</head>
+<body>
+
+  <div class="max-w-5xl mx-auto px-6 md:px-10 py-8">
+
+    <nav class="flex justify-between items-center mb-14">
+      <div class="disp text-2xl italic text-[#3e4a32]">森之萃 <span class="text-sm not-italic font-normal text-[#8fa07e]">Forest Elixir</span></div>
+      <div class="hidden md:flex gap-8 text-sm text-[#5c6b4a]">
+        <a href="#">香氣系列</a><a href="#">產地故事</a><a href="#">預約體驗</a>
+      </div>
+    </nav>
+
+    <section class="grid md:grid-cols-2 gap-10 items-center mb-20">
+      <div>
+        <p class="text-sm text-[#8fa07e] mb-3 tracking-wide">來自南投竹山的原生林萃取</p>
+        <h1 class="disp italic text-5xl md:text-6xl leading-tight mb-6 text-[#2f3826]">
+          把一座森林，<br>裝進一滴油裡
+        </h1>
+        <p class="text-[#5c6b4a] mb-8 leading-7">
+          我們不追求產量，只追求當季、當地、當下的氣味。每一瓶精油，都來自同一片林地，由同一群手工蒸餾師完成。
+        </p>
+        <div class="flex gap-4">
+          <button class="bg-[#3e4a32] text-[#f5f1e8] px-7 py-3.5 organic">探索香氣系列</button>
+          <button class="border border-[#8fa07e] text-[#3e4a32] px-7 py-3.5 organic">預約體驗工坊</button>
+        </div>
+      </div>
+      <div class="relative h-72 md:h-96">
+        <div class="sway absolute top-0 right-6 w-40 h-40 organic bg-[#8fbc8f] opacity-70"></div>
+        <div class="absolute bottom-6 left-6 w-52 h-52 organic bg-[#dfe6cf]"></div>
+        <div class="absolute top-20 left-16 w-24 h-24 organic bg-[#3e4a32] opacity-80"></div>
+      </div>
+    </section>
+
+    <section class="mb-20">
+      <h2 class="disp italic text-3xl mb-8 text-[#2f3826]">本季三種氣味</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="leaf-card p-7">
+          <div class="w-16 h-16 organic bg-[#8fbc8f] mb-5"></div>
+          <div class="disp text-2xl italic mb-2">檜木霧</div>
+          <p class="text-sm text-[#6b7a5a] mb-4">海拔 1800 公尺，老檜木倒木蒸餾，沉穩木質調。</p>
+          <div class="disp text-xl">$1,480</div>
+        </div>
+        <div class="leaf-card p-7">
+          <div class="w-16 h-16 organic bg-[#c9b48a] mb-5"></div>
+          <div class="disp text-2xl italic mb-2">野薑花晨</div>
+          <p class="text-sm text-[#6b7a5a] mb-4">溪畔野生薑花，清晨採摘當日蒸餾，清透花香。</p>
+          <div class="disp text-xl">$1,280</div>
+        </div>
+        <div class="leaf-card p-7">
+          <div class="w-16 h-16 organic bg-[#9fae7e] mb-5"></div>
+          <div class="disp text-2xl italic mb-2">竹林雨後</div>
+          <p class="text-sm text-[#6b7a5a] mb-4">雨後竹葉與土壤氣息，安定焦躁情緒的夜間香。</p>
+          <div class="disp text-xl">$1,380</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="leaf-card p-10 md:p-14 text-center mb-10">
+      <p class="disp italic text-2xl md:text-3xl text-[#2f3826] leading-relaxed">
+        「不是做一款香水，是想留住某個午後，<br class="hidden md:block">走進那片林子時的呼吸。」
+      </p>
+      <p class="mt-5 text-sm text-[#8fa07e]">— 森之萃 創辦人 林恩慈</p>
+    </section>
+
+  </div>
+
+</body>
+</html>

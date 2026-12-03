@@ -1,0 +1,108 @@
+<!-- style #19 Soft UI Evolution -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>軟綿 SoftSleep — 睡眠冥想</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Quicksand', sans-serif;
+    background: linear-gradient(160deg, #eef3fb 0%, #f7eef5 50%, #eef9f1 100%);
+    color:#3a3550;
+  }
+  .disp{font-family:'Baloo 2', cursive;}
+  .soft{
+    background:#f3f6fc;
+    border-radius: 28px;
+    box-shadow: 10px 10px 24px rgba(165,180,210,0.45), -10px -10px 24px rgba(255,255,255,0.9);
+  }
+  .soft-in{
+    background:#eef1f8;
+    border-radius: 22px;
+    box-shadow: inset 6px 6px 14px rgba(165,180,210,0.4), inset -6px -6px 14px rgba(255,255,255,0.85);
+  }
+  .pill-btn{
+    border-radius: 999px;
+    box-shadow: 7px 7px 16px rgba(165,180,210,0.5), -7px -7px 16px rgba(255,255,255,0.9);
+    transition: all .2s ease;
+  }
+  .pill-btn:active{ box-shadow: inset 5px 5px 10px rgba(165,180,210,0.5), inset -5px -5px 10px rgba(255,255,255,0.8); }
+  .glow{ animation: breathe 5s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+  .ring-track{ stroke: #e2e8f5; }
+  .ring-fill{ stroke: #b7a6e0; stroke-linecap:round; transition: stroke-dashoffset 1s ease; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="max-w-5xl mx-auto px-5 md:px-8 py-10">
+
+    <nav class="flex justify-between items-center mb-10">
+      <div class="disp text-2xl text-[#6a5a95]">軟綿 <span class="text-base font-normal text-[#9aa0c0]">SoftSleep</span></div>
+      <div class="soft px-5 py-2 text-sm">晚安，韡寧 🌙</div>
+    </nav>
+
+    <section class="soft p-8 md:p-12 mb-10 text-center">
+      <p class="text-sm text-[#9a8fc0] mb-2">今晚的冥想時刻</p>
+      <h1 class="disp text-4xl md:text-5xl text-[#5b4e85] mb-4">把呼吸，放慢一點</h1>
+      <p class="max-w-md mx-auto text-[#716a8c] mb-8">十分鐘的「雲朵呼吸法」，陪你從今天的喧嘩裡，輕輕降落。</p>
+
+      <div class="flex justify-center mb-8">
+        <div class="relative w-40 h-40 glow">
+          <svg viewBox="0 0 120 120" class="w-40 h-40 -rotate-90">
+            <circle cx="60" cy="60" r="50" fill="none" stroke-width="10" class="ring-track"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke-width="10" class="ring-fill"
+              stroke-dasharray="314" stroke-dashoffset="90"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center flex-col">
+            <div class="disp text-2xl text-[#6a5a95]">71%</div>
+            <div class="text-xs text-[#a39bc0]">放鬆指數</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="pill-btn disp text-[#6a5a95] bg-[#eef1f8] px-10 py-4 text-lg">▶ 開始今晚的練習</button>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="soft p-6">
+        <div class="soft-in w-12 h-12 flex items-center justify-center text-2xl mb-4 rounded-full">☁️</div>
+        <div class="disp text-lg text-[#5b4e85] mb-1">雲朵呼吸</div>
+        <p class="text-sm text-[#8a84a3]">10 分鐘・初階</p>
+      </div>
+      <div class="soft p-6">
+        <div class="soft-in w-12 h-12 flex items-center justify-center text-2xl mb-4 rounded-full">🌊</div>
+        <div class="disp text-lg text-[#5b4e85] mb-1">海浪白噪音</div>
+        <p class="text-sm text-[#8a84a3]">45 分鐘・助眠</p>
+      </div>
+      <div class="soft p-6">
+        <div class="soft-in w-12 h-12 flex items-center justify-center text-2xl mb-4 rounded-full">🕯️</div>
+        <div class="disp text-lg text-[#5b4e85] mb-1">睡前放鬆掃描</div>
+        <p class="text-sm text-[#8a84a3]">15 分鐘・中階</p>
+      </div>
+    </section>
+
+    <section class="soft p-8">
+      <h2 class="disp text-2xl text-[#5b4e85] mb-6">這七天的睡眠曲線</h2>
+      <div class="flex items-end gap-3 h-32">
+        <div class="soft-in flex-1" style="height:55%"></div>
+        <div class="soft-in flex-1" style="height:70%"></div>
+        <div class="soft-in flex-1" style="height:45%"></div>
+        <div class="soft-in flex-1 bg-[#e4dcf5]" style="height:82%; box-shadow: inset 6px 6px 14px rgba(165,150,210,0.35), inset -6px -6px 14px rgba(255,255,255,0.85);"></div>
+        <div class="soft-in flex-1" style="height:60%"></div>
+        <div class="soft-in flex-1" style="height:75%"></div>
+        <div class="soft-in flex-1" style="height:68%"></div>
+      </div>
+      <div class="flex justify-between text-xs text-[#a39bc0] mt-3">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
