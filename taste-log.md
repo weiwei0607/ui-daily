@@ -21,6 +21,10 @@
 
 ## 紀錄（每輪追加，最新在上）
 
+### 2026-12-04（6 個，#01–06）
+- 本輪開工前用 `curl -s "https://b-battle-580b5-default-rtdb.firebaseio.com/uigallery.json"` 測試，agent-proxy 回 `connect_rejected` HTTP 403；`api.telegram.org/getMe` 回 HTTP code 000（連線失敗）；`api.github.com/repos/weiwei0607/ui-daily` 回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致，非暫時性問題，無法讀取上一批（12-03）按讚結果，沿用「已確認偏好」規則生成本輪；Telegram 改走系統 PushNotification 管道補發通知。畫廊頁內的 ❤️ fetch 邏輯仍完整保留，僅本容器對外連線被擋，不影響韡寧瀏覽器端實際點讚。
+- 本批風格挑選依據：用 `grep -roh "style #[0-9]\+" reviews/*/*.html` 統計全庫歷史各風格使用次數，並避開最近三天（12-01/12-02/12-03）用過的 17 種風格（#07/18/21/35/39/55/08/31/49/09/44/04/19/26/30/42/45），從低使用池挑出跨 A/B/C/D 四組、方向明顯不同、且字體嚴格依「已確認偏好」分流的 6 個：**3D / Hyperrealism #05**（A 組擬真立體/金屬光澤，改用 Fraunces 優雅展示襯線 + Noto Serif TC 取代配方表預設 Inter，做成高級腕表品牌頁「縵光 LUXE TIME」）、**Micro-interactions #16**（A 組細節互動，依規則用 Baloo 2 + Quicksand + Zen Maru Gothic 圓體，做成習慣養成 App「小日子 Daily Spark」）、**Social Proof-Focused #24**（B 組需要建立信任的 B2B 結構，依規則用 Newsreader + Noto Serif TC 報紙體，做成數位轉型顧問頁「ScaleConsult 導入顧問」）、**Comparative Dashboard #33**（C 組並排對比儀表板，依資料類慣例改用 Sora + JetBrains Mono 等寬數字取代 Inter，做成行銷方案比較儀表板「方案比對室 PlanCompare」）、**Kinetic Typography #48**（D 組文字動態主導，依配方表用 Bebas Neue + Archivo 展示字搭配 Noto Sans TC 黑體，做成跨年電音祭宣傳頁「聲浪 SOUNDWAVE」）、**E-Ink / Paper #56**（D 組電子墨水紙感，依配方表用 Newsreader + Noto Serif TC 閱讀襯線搭配 JetBrains Mono，做成電子紙感筆記 App「紙頁 PaperNote」）。六個皆未使用 Inter/Helvetica 當主美術字體（`grep -inE "\binter\b|\bhelvetica\b" reviews/2026-12-04/0*.html` 零命中）；用 `python3.13 -I`（因 `python3` 預設版本 3.11 與 pip 安裝目標版本 3.13 不一致）搭配 opencc（s2t）逐字元簡繁比對，僅「台→臺」「群→羣」被標記，皆為標準繁體台灣用語／正字異體關係（非簡體污染），全數保留；並確認六檔與 index.html 的 `<html>`/`</html>`、`<body>`/`</body>` 標籤皆各一對。
+
 ### 2026-12-03（6 個，#01–06）
 - 本輪開工前用 `curl -m 15` 測試三個 host：Firebase（`b-battle-580b5-default-rtdb.firebaseio.com`）回 `connect_rejected` HTTP 403；Telegram（`api.telegram.org`）逾時無回應（`000`）；GitHub（`api.github.com/repos/weiwei0607/ui-daily`）回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致，無法讀取上一批（12-02）按讚結果，沿用「已確認偏好」規則生成本輪；Telegram 改走系統 PushNotification 管道補發通知。畫廊頁內的 ❤️ fetch 邏輯仍完整保留，僅本容器對外連線被擋，不影響韡寧瀏覽器端實際點讚。
 - `publish.py` 延續 12-01 起記錄的政策（GitHub Git Data API 寫入路徑被 agent-proxy 擋下），本輪直接改用 `git add` + `git commit` + `git push` 完成發布，未呼叫 `publish.py`。

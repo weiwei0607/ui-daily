@@ -1,0 +1,93 @@
+<!-- style #48 Kinetic Typography -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聲浪 SOUNDWAVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<style>
+  body{ background:#0a0a0a; color:#f5f5f0; font-family:'Archivo','Noto Sans TC',sans-serif; overflow-x:hidden; }
+  .disp{ font-family:'Bebas Neue','Noto Sans TC',sans-serif; letter-spacing:.02em; }
+  .cjk-disp{ font-family:'Noto Sans TC',sans-serif; font-weight:900; }
+  .marquee{ display:flex; white-space:nowrap; animation: scroll 14s linear infinite; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .kinetic-in{ animation: rise .9s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(40px) scale(.96); } to{ opacity:1; transform:translateY(0) scale(1); } }
+  .glitch{ position:relative; display:inline-block; }
+  .glitch::before, .glitch::after{
+    content:attr(data-text); position:absolute; left:0; top:0; width:100%; height:100%;
+    opacity:.7; mix-blend-mode:screen;
+  }
+  .glitch::before{ color:#ff2d6b; transform:translate(-3px,0); animation: gl1 2.4s infinite; }
+  .glitch::after{ color:#2de3ff; transform:translate(3px,0); animation: gl2 2.8s infinite; }
+  @keyframes gl1{ 0%,92%,100%{ transform:translate(-3px,0);} 94%{transform:translate(4px,2px);} 96%{transform:translate(-5px,-1px);} }
+  @keyframes gl2{ 0%,90%,100%{ transform:translate(3px,0);} 93%{transform:translate(-4px,1px);} 97%{transform:translate(5px,-2px);} }
+  .bar-eq{ display:flex; gap:4px; align-items:flex-end; height:40px; }
+  .bar-eq div{ width:5px; background:#ff2d6b; animation: eq 1s ease-in-out infinite; }
+  @keyframes eq{ 0%,100%{height:20%;} 50%{height:90%;} }
+  .stroke-text{ color:transparent; -webkit-text-stroke:2px #f5f5f0; }
+  .ticket-btn{ background:#ff2d6b; transition: transform .2s; }
+  .ticket-btn:hover{ transform: skew(-4deg) scale(1.03); }
+</style>
+</head>
+<body>
+
+  <div class="bg-[#ff2d6b] text-black overflow-hidden py-2">
+    <div class="marquee disp text-sm font-bold">
+      <span class="px-4">★ 2026.12.31 跨年倒數 ★ 四大舞台 ★ 32 組演出 ★ 單日票倒數售罄中 ★ 2026.12.31 跨年倒數 ★ 四大舞台 ★ 32 組演出 ★ 單日票倒數售罄中 ★</span>
+      <span class="px-4">★ 2026.12.31 跨年倒數 ★ 四大舞台 ★ 32 組演出 ★ 單日票倒數售罄中 ★ 2026.12.31 跨年倒數 ★ 四大舞台 ★ 32 組演出 ★ 單日票倒數售罄中 ★</span>
+    </div>
+  </div>
+
+  <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="disp text-2xl">聲浪 SOUNDWAVE</div>
+    <button class="ticket-btn text-black disp text-sm px-6 py-2.5">搶票</button>
+  </nav>
+
+  <header class="max-w-6xl mx-auto px-6 py-16 text-center">
+    <div class="kinetic-in">
+      <h1 class="disp text-[18vw] md:text-[9vw] leading-[0.9] stroke-text">LOUDER</h1>
+      <h1 class="disp text-[18vw] md:text-[9vw] leading-[0.9] glitch" data-text="THAN EVER">THAN EVER</h1>
+    </div>
+    <div class="cjk-disp text-3xl md:text-5xl mt-6 kinetic-in" style="animation-delay:.2s">
+      台北最大跨年電音祭
+    </div>
+    <p class="text-[#9a9a9a] mt-6 max-w-xl mx-auto kinetic-in" style="animation-delay:.35s">
+      四座舞台同時開唱，32 組國內外 DJ 與樂團接力到天亮。這不是演唱會，是一整晚不會停的聲浪。
+    </p>
+    <div class="flex justify-center mt-8 kinetic-in" style="animation-delay:.5s">
+      <div class="bar-eq">
+        <div style="animation-delay:0s"></div><div style="animation-delay:.1s"></div><div style="animation-delay:.2s"></div>
+        <div style="animation-delay:.3s"></div><div style="animation-delay:.15s"></div><div style="animation-delay:.25s"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 py-16 border-t border-white/10">
+    <div class="disp text-5xl md:text-7xl text-center mb-10 leading-none">
+      <div>FEEL</div>
+      <div class="stroke-text">THE</div>
+      <div>BASS</div>
+    </div>
+    <div class="grid md:grid-cols-4 gap-4 text-center">
+      <div class="bg-[#161616] rounded-lg py-6"><div class="disp text-3xl text-[#ff2d6b]">04</div><div class="text-xs text-[#9a9a9a] mt-2">座主題舞台</div></div>
+      <div class="bg-[#161616] rounded-lg py-6"><div class="disp text-3xl text-[#2de3ff]">32</div><div class="text-xs text-[#9a9a9a] mt-2">組演出陣容</div></div>
+      <div class="bg-[#161616] rounded-lg py-6"><div class="disp text-3xl text-[#ff2d6b]">12</div><div class="text-xs text-[#9a9a9a] mt-2">小時不間斷</div></div>
+      <div class="bg-[#161616] rounded-lg py-6"><div class="disp text-3xl text-[#2de3ff]">8萬</div><div class="text-xs text-[#9a9a9a] mt-2">人次參與</div></div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl mx-auto px-6 py-16 text-center">
+    <div class="cjk-disp text-2xl mb-3">票價即將調漲</div>
+    <p class="text-[#9a9a9a] mb-8">單日票 NT$ 1,680 起，12/10 前購買享早鳥優惠。</p>
+    <button class="ticket-btn text-black disp text-xl px-10 py-4">立即搶票 →</button>
+  </section>
+
+  <footer class="text-center text-xs text-[#555] py-10 border-t border-white/10">聲浪音樂祭主辦單位 © 2026</footer>
+
+</body>
+</html>

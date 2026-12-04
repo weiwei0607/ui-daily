@@ -1,0 +1,126 @@
+<!-- style #05 3D / Hyperrealism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>縵光 LUXE TIME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Serif+TC:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<style>
+  :root{
+    --gold:#d4af6a; --gold-light:#f3e2bb; --gold-dark:#8a6a2f;
+    --ink:#1b1712; --plum:#2b1f33; --silver:#c9ced6;
+  }
+  body{
+    background: radial-gradient(1200px 800px at 15% -10%, #3a2a4a 0%, #1b1712 45%, #0e0c0a 100%);
+    font-family:'Manrope','Noto Sans TC',sans-serif;
+    color:#f1e9da;
+  }
+  .disp{font-family:'Fraunces','Noto Serif TC',serif; font-optical-sizing:auto;}
+  .metal{
+    background: linear-gradient(135deg,#fff7e0 0%, var(--gold) 22%, #7a5a22 45%, var(--gold-light) 60%, #a07a2e 78%, #fff3d2 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 2px 8px rgba(212,175,106,.35));
+  }
+  .silver-metal{
+    background: linear-gradient(135deg,#fdfdfd 0%, var(--silver) 25%, #6b7280 50%, #e5e9ef 70%, #9aa3af 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .card3d{
+    background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    border:1px solid rgba(212,175,106,.25);
+    box-shadow: 0 25px 60px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(6px);
+  }
+  .watch-face{
+    width:220px; height:220px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #4a3a5a, #15101c 70%);
+    border: 10px solid;
+    border-image: linear-gradient(135deg,#f3e2bb,#8a6a2f,#f3e2bb) 1;
+    box-shadow: 0 30px 50px -10px rgba(0,0,0,.8), inset 0 0 30px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.05);
+    position:relative;
+  }
+  .watch-face::before{
+    content:''; position:absolute; inset:14px; border-radius:50%;
+    background: repeating-conic-gradient(from 0deg, rgba(212,175,106,.12) 0deg 1deg, transparent 1deg 30deg);
+  }
+  .hand{position:absolute; left:50%; bottom:50%; transform-origin:bottom center; background:linear-gradient(to top,#f3e2bb,#fff);}
+  .btn-gold{
+    background: linear-gradient(135deg,#f3e2bb,#d4af6a,#8a6a2f);
+    color:#1b1712; box-shadow:0 10px 30px -8px rgba(212,175,106,.6);
+  }
+  .divider-gold{ height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .num{font-family:'Fraunces','Noto Serif TC',serif; font-weight:600;}
+</style>
+</head>
+<body class="min-h-screen">
+
+  <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="text-2xl disp metal font-semibold tracking-wide">縵光 LUXE TIME</div>
+    <div class="hidden md:flex gap-8 text-sm text-[#e6d9bb]/80">
+      <a href="#" class="hover:text-[var(--gold)] transition">系列</a>
+      <a href="#" class="hover:text-[var(--gold)] transition">工藝故事</a>
+      <a href="#" class="hover:text-[var(--gold)] transition">預約鑑賞</a>
+      <a href="#" class="hover:text-[var(--gold)] transition">門店</a>
+    </div>
+    <button class="btn-gold text-sm font-semibold px-5 py-2 rounded-full">預約試戴</button>
+  </nav>
+
+  <header class="max-w-6xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="text-[var(--gold)] tracking-[0.3em] text-xs mb-4">LIMITED EDITION · 全球限量 288 件</p>
+      <h1 class="disp text-5xl md:text-6xl leading-[1.15] mb-6">
+        <span class="metal">時間</span>，<br>值得被<span class="metal">鑄造</span>。
+      </h1>
+      <p class="text-[#e6d9bb]/80 text-lg leading-relaxed mb-8 max-w-md">
+        錶殼以 18K 玫瑰金實心鑄造，機芯由日內瓦製錶師手工調校，走時誤差每日小於 2 秒。每一枚都刻上獨立編號，是傳家而非消耗。
+      </p>
+      <div class="flex gap-4">
+        <button class="btn-gold font-semibold px-7 py-3.5 rounded-full">即刻珍藏 · NT$ 268,000</button>
+        <button class="px-7 py-3.5 rounded-full border border-[var(--gold)]/50 text-[#e6d9bb]">觀看工藝影片</button>
+      </div>
+      <div class="divider-gold my-10"></div>
+      <div class="grid grid-cols-3 gap-4 text-center">
+        <div><div class="num text-2xl silver-metal">42mm</div><div class="text-xs text-[#e6d9bb]/60 mt-1">錶徑</div></div>
+        <div><div class="num text-2xl silver-metal">80hr</div><div class="text-xs text-[#e6d9bb]/60 mt-1">動力儲存</div></div>
+        <div><div class="num text-2xl silver-metal">100m</div><div class="text-xs text-[#e6d9bb]/60 mt-1">防水深度</div></div>
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="watch-face flex items-center justify-center">
+        <div class="hand w-[2px] h-[70px] rotate-[35deg]"></div>
+        <div class="hand w-[3px] h-[50px] rotate-[160deg]"></div>
+        <div class="absolute w-3 h-3 rounded-full bg-[var(--gold)]"></div>
+        <div class="absolute top-6 disp text-[10px] text-[#e6d9bb]/70 tracking-widest">GENÈVE</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 pb-20">
+    <h2 class="disp text-3xl text-center mb-10">三種材質，三種<span class="metal">光</span></h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card3d rounded-2xl p-8">
+        <div class="metal disp text-xl mb-2">玫瑰金 · 流光</div>
+        <p class="text-[#e6d9bb]/70 text-sm leading-relaxed">18K 實心玫瑰金，表面經七道手工拋光，隨光線角度流轉出不同溫度的金色。</p>
+      </div>
+      <div class="card3d rounded-2xl p-8">
+        <div class="silver-metal disp text-xl mb-2">鈷鉻合金 · 冷鋒</div>
+        <p class="text-[#e6d9bb]/70 text-sm leading-relaxed">航太級鈷鉻合金錶殼，硬度是不鏽鋼三倍，耐刮不易氧化，適合日常佩戴。</p>
+      </div>
+      <div class="card3d rounded-2xl p-8">
+        <div class="disp text-xl mb-2" style="color:#2b1f33;background:linear-gradient(135deg,#9b7fd1,#2b1f33);-webkit-background-clip:text;background-clip:text;">星空紫鈚 · 深邃</div>
+        <p class="text-[#e6d9bb]/70 text-sm leading-relaxed">錶面以紫鈚礦物結晶層層堆疊，近看如星雲，是全系列最受收藏家追捧的限定款。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-6 py-10 border-t border-[var(--gold)]/20 text-center text-[#e6d9bb]/50 text-xs">
+    縵光製錶工坊 © 2026 · 台北大直旗艦店 · 預約鑑賞需提前三日來電
+  </footer>
+
+</body>
+</html>
