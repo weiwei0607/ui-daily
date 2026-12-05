@@ -1,0 +1,131 @@
+<!-- style #25 Interactive Demo -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簽啦 SignFlow｜線上電子簽署工具</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC','Manrope',sans-serif; background:#f7f8fb; }
+  .font-display{ font-family:'Manrope','Noto Sans TC',sans-serif; }
+  .sig-line{ stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2.6s ease forwards; animation-iteration-count: infinite; }
+  @keyframes draw{ 0%{ stroke-dashoffset:600; } 55%{ stroke-dashoffset:0; } 100%{ stroke-dashoffset:0; } }
+  .doc-shadow{ box-shadow: 0 20px 50px -15px rgba(30,41,59,.18); }
+  .tab-active{ background:#111827; color:#fff; }
+</style>
+</head>
+<body class="text-slate-800">
+
+<nav class="flex items-center justify-between px-6 md:px-16 py-6">
+  <div class="font-display font-extrabold text-xl text-slate-900">簽啦<span class="text-indigo-600">.</span>SignFlow</div>
+  <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500">
+    <a href="#" class="hover:text-slate-900">產品</a>
+    <a href="#" class="hover:text-slate-900">企業方案</a>
+    <a href="#" class="hover:text-slate-900">資源中心</a>
+  </div>
+  <button class="font-display font-bold text-sm px-5 py-2.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">免費開始</button>
+</nav>
+
+<section class="px-6 md:px-16 pt-10 pb-6 text-center max-w-2xl mx-auto">
+  <h1 class="font-display text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+    合約簽署，<br>不用再印出來蓋章
+  </h1>
+  <p class="mt-5 text-lg text-slate-500">
+    上傳文件、拖拉放置簽名框、一鍵送出。右邊就是真的產品介面，直接點點看。
+  </p>
+</section>
+
+<section class="px-6 md:px-16 py-10">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.3fr] gap-8 items-start">
+
+    <div class="space-y-3">
+      <button onclick="setStep(1)" id="step1" class="tab-active w-full text-left px-5 py-4 rounded-xl font-display font-bold transition">
+        <span class="text-sm opacity-70">步驟 1</span><br>上傳要簽署的文件
+      </button>
+      <button onclick="setStep(2)" id="step2" class="w-full text-left px-5 py-4 rounded-xl font-display font-bold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 transition">
+        <span class="text-sm opacity-50">步驟 2</span><br>拖拉放置簽名欄位
+      </button>
+      <button onclick="setStep(3)" id="step3" class="w-full text-left px-5 py-4 rounded-xl font-display font-bold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 transition">
+        <span class="text-sm opacity-50">步驟 3</span><br>送出並即時追蹤狀態
+      </button>
+      <div class="mt-6 p-5 rounded-xl bg-indigo-50 text-indigo-700 text-sm leading-relaxed">
+        💡 試試點擊左邊的步驟，右邊的模擬畫面會跟著切換，體驗真實的操作流程。
+      </div>
+    </div>
+
+    <div class="doc-shadow rounded-2xl bg-white border border-slate-200 p-6 md:p-8 min-h-[420px]">
+
+      <div id="panel1" class="panel">
+        <div class="border-2 border-dashed border-indigo-300 rounded-xl p-10 text-center bg-indigo-50/50">
+          <div class="text-4xl mb-3">📄</div>
+          <p class="font-display font-bold text-slate-700">拖曳檔案到這裡</p>
+          <p class="text-sm text-slate-400 mt-1">支援 PDF、Word，單檔最大 50MB</p>
+          <button class="mt-5 font-display font-bold text-sm px-5 py-2.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition" onclick="setStep(2)">模擬：選擇檔案</button>
+        </div>
+      </div>
+
+      <div id="panel2" class="panel hidden">
+        <p class="font-display font-bold mb-4 text-slate-700">勞務合作合約書.pdf</p>
+        <div class="relative bg-slate-50 border border-slate-200 rounded-lg h-72 p-6 text-xs text-slate-400 leading-relaxed overflow-hidden">
+          第三條　服務期間自即日起至本合約終止為止，雙方得提前三十日以書面通知方式終止合作……
+          <div class="absolute left-8 bottom-10 w-40 border-2 border-dashed border-pink-400 rounded bg-pink-50/80 text-pink-600 text-[11px] font-display font-bold flex items-center justify-center h-12">
+            拖拉簽名欄到這裡
+          </div>
+        </div>
+        <button class="mt-5 font-display font-bold text-sm px-5 py-2.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition" onclick="setStep(3)">模擬：完成放置</button>
+      </div>
+
+      <div id="panel3" class="panel hidden text-center py-10">
+        <svg width="220" height="90" class="mx-auto mb-4">
+          <path class="sig-line" d="M10,60 C40,20 60,80 90,45 S140,10 170,55 S200,70 210,40" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="font-display font-bold text-slate-700">已送出，等待對方簽署</p>
+        <p class="text-sm text-slate-400 mt-2">狀態會即時更新，雙方簽完自動寄送完整副本</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="px-6 md:px-16 py-16 border-t border-slate-200 mt-10">
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+    <div>
+      <div class="font-display text-3xl font-extrabold text-indigo-600">平均 3 分鐘</div>
+      <div class="text-sm text-slate-500 mt-1">完成一份合約簽署</div>
+    </div>
+    <div>
+      <div class="font-display text-3xl font-extrabold text-indigo-600">符合法規</div>
+      <div class="text-sm text-slate-500 mt-1">電子簽章具法律效力</div>
+    </div>
+    <div>
+      <div class="font-display text-3xl font-extrabold text-indigo-600">4,800+</div>
+      <div class="text-sm text-slate-500 mt-1">企業客戶在用</div>
+    </div>
+  </div>
+</section>
+
+<footer class="px-6 md:px-16 py-10 text-center text-sm text-slate-400">
+  © 2026 簽啦 SignFlow · 讓簽署這件事變簡單
+</footer>
+
+<script>
+  function setStep(n){
+    for(let i=1;i<=3;i++){
+      document.getElementById('panel'+i).classList.toggle('hidden', i!==n);
+      const btn = document.getElementById('step'+i);
+      if(i===n){
+        btn.classList.add('tab-active');
+        btn.classList.remove('bg-white','border','border-slate-200','text-slate-700');
+      } else {
+        btn.classList.remove('tab-active');
+        btn.classList.add('bg-white','border','border-slate-200','text-slate-700');
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

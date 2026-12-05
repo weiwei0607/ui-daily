@@ -1,0 +1,108 @@
+<!-- style #07 Dark Mode (OLED) -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜行 NightCode｜深色模式程式協作平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --accent:#39ff14; --accent2:#00e5ff; }
+  body{ background:#0a0a0a; font-family:'Noto Sans TC','Space Grotesk',sans-serif; }
+  .font-display{ font-family:'Space Grotesk','Noto Sans TC',sans-serif; }
+  .font-mono{ font-family:'JetBrains Mono',monospace; }
+  .glow{ text-shadow: 0 0 12px rgba(57,255,20,.55), 0 0 28px rgba(57,255,20,.25); }
+  .glow-cyan{ text-shadow: 0 0 12px rgba(0,229,255,.55), 0 0 28px rgba(0,229,255,.25); }
+  .card{ background:#121212; border:1px solid #1f1f1f; }
+  .card:hover{ border-color:#2a2a2a; }
+  .pulse-dot{ animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  ::selection{ background:var(--accent); color:#000; }
+  .scanline::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(transparent 0%, rgba(57,255,20,.04) 50%, transparent 100%);
+  }
+</style>
+</head>
+<body class="text-neutral-300">
+
+<nav class="flex items-center justify-between px-6 md:px-16 py-6 border-b border-neutral-900">
+  <div class="font-display font-bold text-xl text-white">夜行<span class="text-[#39ff14]">.</span>NightCode</div>
+  <div class="hidden md:flex items-center gap-8 text-sm text-neutral-400">
+    <a href="#" class="hover:text-white transition">功能</a>
+    <a href="#" class="hover:text-white transition">定價</a>
+    <a href="#" class="hover:text-white transition">文件</a>
+  </div>
+  <button class="font-display text-sm font-medium px-4 py-2 rounded border border-[#39ff14]/40 text-[#39ff14] hover:bg-[#39ff14]/10 transition">免費試用</button>
+</nav>
+
+<section class="relative overflow-hidden px-6 md:px-16 py-20 md:py-28 scanline">
+  <div class="max-w-4xl">
+    <div class="inline-flex items-center gap-2 text-xs font-mono text-neutral-500 border border-neutral-800 rounded-full px-3 py-1 mb-6">
+      <span class="w-2 h-2 rounded-full bg-[#39ff14] pulse-dot"></span>
+      3,204 名工程師正在線上協作
+    </div>
+    <h1 class="font-display text-4xl md:text-6xl font-bold text-white leading-tight glow">
+      深夜寫程式，<br>也不必刺眼。
+    </h1>
+    <p class="mt-6 text-lg text-neutral-400 max-w-xl leading-relaxed">
+      夜行是為夜貓子工程師打造的程式協作平台。純黑 OLED 介面、即時共編、低延遲語音頻道，讓你在凌晨三點也能保護眼睛，專心把 bug 修完。
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <button class="font-display font-semibold px-6 py-3 rounded bg-[#39ff14] text-black hover:brightness-110 transition">立即開始使用</button>
+      <button class="font-display font-semibold px-6 py-3 rounded border border-neutral-700 text-neutral-200 hover:border-neutral-500 transition">觀看 90 秒介紹</button>
+    </div>
+  </div>
+</section>
+
+<section class="px-6 md:px-16 py-16 border-t border-neutral-900">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="card rounded-xl p-6">
+      <div class="font-mono text-xs text-[#00e5ff] mb-2">01 / 即時共編</div>
+      <h3 class="font-display text-white text-lg font-semibold mb-2">多人同步游標</h3>
+      <p class="text-sm text-neutral-500 leading-relaxed">毫秒級同步，不會互相蓋掉彼此的修改，衝突自動標記。</p>
+    </div>
+    <div class="card rounded-xl p-6">
+      <div class="font-mono text-xs text-[#39ff14] mb-2">02 / 低延遲語音</div>
+      <h3 class="font-display text-white text-lg font-semibold mb-2">邊寫邊講</h3>
+      <p class="text-sm text-neutral-500 leading-relaxed">內建語音頻道，不用再切去其他 App，專注力不被打斷。</p>
+    </div>
+    <div class="card rounded-xl p-6">
+      <div class="font-mono text-xs text-[#00e5ff] mb-2">03 / 護眼模式</div>
+      <h3 class="font-display text-white text-lg font-semibold mb-2">純黑 OLED</h3>
+      <p class="text-sm text-neutral-500 leading-relaxed">每一個像素都只在需要時發光，長時間使用也不疲勞。</p>
+    </div>
+  </div>
+</section>
+
+<section class="px-6 md:px-16 py-16 border-t border-neutral-900">
+  <div class="card rounded-2xl p-8 md:p-10">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display text-white font-semibold text-lg">本週活躍度</h3>
+      <span class="font-mono text-xs text-neutral-500">即時更新</span>
+    </div>
+    <div class="grid grid-cols-3 gap-6 font-mono">
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-[#39ff14] glow">128.4k</div>
+        <div class="text-xs text-neutral-500 mt-1">今日提交次數</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-[#00e5ff] glow-cyan">42ms</div>
+        <div class="text-xs text-neutral-500 mt-1">平均同步延遲</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-white">99.98%</div>
+        <div class="text-xs text-neutral-500 mt-1">服務可用率</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="px-6 md:px-16 py-10 border-t border-neutral-900 text-center text-xs text-neutral-600 font-mono">
+  © 2026 夜行 NightCode. 為夜晚而生的開發工具。
+</footer>
+
+</body>
+</html>
