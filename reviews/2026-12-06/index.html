@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韡寧的 UI 待審 · 2026-12-06</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC', sans-serif; background:#f4f5f7; }
+  .frame-wrap{ position:relative; width:100%; height:260px; overflow:hidden; background:#e2e8f0; border-radius:12px 12px 0 0; }
+  .frame-wrap iframe{
+    position:absolute; top:0; left:0;
+    width:200%; height:200%;
+    transform: scale(.5); transform-origin: top left;
+    border:0;
+  }
+  .heart{ transition: transform .15s ease; cursor:pointer; user-select:none; }
+  .heart:active{ transform: scale(1.3); }
+  .heart.liked{ color:#ef4444; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<header class="max-w-6xl mx-auto px-6 pt-10 pb-6">
+  <h1 class="text-3xl font-black">韡寧的 UI 待審 · 2026-12-06</h1>
+  <p class="text-slate-500 mt-2">本輪 6 個方向，跨風格族群、字體依偏好嚴格配對。喜歡就按 ❤️，會記起來。</p>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 pb-16 grid grid-cols-1 md:grid-cols-2 gap-6" id="gallery">
+
+  <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-id="01">
+    <div class="frame-wrap"><iframe src="01-clayful.html" loading="lazy"></iframe></div>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <p class="font-bold">#01 · Claymorphism</p>
+        <p class="text-xs text-slate-500 mt-0.5">捏捏手作 Clayful · 親子手作陶土課程預約</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="01-clayful.html" target="_blank" class="text-sm text-blue-600 font-medium">開啟 ↗</a>
+        <span class="heart text-2xl" onclick="toggleLike('01', this)">🤍</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-id="02">
+    <div class="frame-wrap"><iframe src="02-launchpulse.html" loading="lazy"></iframe></div>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <p class="font-bold">#02 · Motion-Driven</p>
+        <p class="text-xs text-slate-500 mt-0.5">開賣倒數 LaunchPulse · 限量商品搶購倒數頁</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="02-launchpulse.html" target="_blank" class="text-sm text-blue-600 font-medium">開啟 ↗</a>
+        <span class="heart text-2xl" onclick="toggleLike('02', this)">🤍</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-id="03">
+    <div class="frame-wrap"><iframe src="03-collabcloud.html" loading="lazy"></iframe></div>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <p class="font-bold">#03 · Feature-Rich Showcase</p>
+        <p class="text-xs text-slate-500 mt-0.5">協作雲 CollabCloud · 團隊協作 SaaS 功能展示</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="03-collabcloud.html" target="_blank" class="text-sm text-blue-600 font-medium">開啟 ↗</a>
+        <span class="heart text-2xl" onclick="toggleLike('03', this)">🤍</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-id="04">
+    <div class="frame-wrap"><iframe src="04-ticketradar.html" loading="lazy"></iframe></div>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <p class="font-bold">#04 · Data-Dense Dashboard</p>
+        <p class="text-xs text-slate-500 mt-0.5">工單雷達 TicketRadar · 客服工單數據後台</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="04-ticketradar.html" target="_blank" class="text-sm text-blue-600 font-medium">開啟 ↗</a>
+        <span class="heart text-2xl" onclick="toggleLike('04', this)">🤍</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-id="05">
+    <div class="frame-wrap"><iframe src="05-novacore.html" loading="lazy"></iframe></div>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <p class="font-bold">#05 · HUD / Sci-Fi</p>
+        <p class="text-xs text-slate-500 mt-0.5">星核 NOVA Core · 智能家居中控介面</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="05-novacore.html" target="_blank" class="text-sm text-blue-600 font-medium">開啟 ↗</a>
+        <span class="heart text-2xl" onclick="toggleLike('05', this)">🤍</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-id="06">
+    <div class="frame-wrap"><iframe src="06-finbento.html" loading="lazy"></iframe></div>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <p class="font-bold">#06 · Bento Box</p>
+        <p class="text-xs text-slate-500 mt-0.5">理財便當 FinBento · 個人理財總覽 App</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="06-finbento.html" target="_blank" class="text-sm text-blue-600 font-medium">開啟 ↗</a>
+        <span class="heart text-2xl" onclick="toggleLike('06', this)">🤍</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const DATE = "2026-12-06";
+const DB_BASE = "https://b-battle-580b5-default-rtdb.firebaseio.com/uigallery";
+
+function setHeartUI(el, liked){
+  el.textContent = liked ? "❤️" : "🤍";
+  el.classList.toggle("liked", liked);
+}
+
+function toggleLike(id, el){
+  const liked = el.textContent.trim() === "🤍";
+  setHeartUI(el, liked);
+  fetch(`${DB_BASE}/${DATE}_${id}.json`, {
+    method: "PUT",
+    body: JSON.stringify(liked)
+  }).catch(() => {});
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  fetch(`${DB_BASE}.json`)
+    .then(r => r.json())
+    .then(data => {
+      if (!data) return;
+      document.querySelectorAll("[data-id]").forEach(card => {
+        const id = card.getAttribute("data-id");
+        const key = `${DATE}_${id}`;
+        if (data[key] === true) {
+          setHeartUI(card.querySelector(".heart"), true);
+        }
+      });
+    })
+    .catch(() => {});
+});
+</script>
+
+</body>
+</html>

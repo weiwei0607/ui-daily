@@ -1,0 +1,126 @@
+<!-- style #28 Data-Dense Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工單雷達 TicketRadar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC','IBM Plex Sans',sans-serif; background:#f1f3f7; color:#1a2233; font-size:14px; }
+  .en{ font-family:'IBM Plex Sans','Noto Sans TC',sans-serif; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .card{ background:#fff; border:1px solid #e3e7ee; border-radius:10px; }
+  .up{ color:#059669; } .down{ color:#dc2626; }
+  .bar{ height:6px; border-radius:4px; background:#e3e7ee; overflow:hidden; }
+  .bar > span{ display:block; height:100%; border-radius:4px; }
+  .sidebar-item{ border-radius:8px; }
+  .sidebar-item.active{ background:#eef2ff; color:#4338ca; }
+  table td, table th{ padding:.55rem .75rem; }
+  table thead th{ font-size:.72rem; color:#6b7280; font-weight:600; text-transform:uppercase; letter-spacing:.03em; border-bottom:1px solid #e3e7ee; text-align:left; }
+  table tbody tr{ border-bottom:1px solid #f1f3f7; }
+  .dot{ width:7px; height:7px; border-radius:50%; display:inline-block; }
+</style>
+</head>
+<body>
+
+<div class="flex min-h-screen">
+  <aside class="w-56 bg-white border-r border-gray-200 px-4 py-6 hidden md:block">
+    <div class="en font-bold text-lg mb-8 px-2">工單雷達 <span class="text-indigo-600">TicketRadar</span></div>
+    <nav class="space-y-1 text-sm font-medium text-gray-600">
+      <a class="sidebar-item active flex items-center gap-2 px-3 py-2.5">📡 總覽</a>
+      <a class="sidebar-item flex items-center gap-2 px-3 py-2.5 hover:bg-gray-50">🎫 工單列表</a>
+      <a class="sidebar-item flex items-center gap-2 px-3 py-2.5 hover:bg-gray-50">👥 客服團隊</a>
+      <a class="sidebar-item flex items-center gap-2 px-3 py-2.5 hover:bg-gray-50">📈 SLA 報表</a>
+      <a class="sidebar-item flex items-center gap-2 px-3 py-2.5 hover:bg-gray-50">⚙️ 設定</a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 px-6 py-6 max-w-6xl">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-xl font-bold">客服工單總覽</h1>
+        <p class="text-xs text-gray-500 mt-1">即時資料 · 最後更新 <span class="mono">2026-12-06 09:41:03</span></p>
+      </div>
+      <div class="flex gap-2 text-xs">
+        <button class="en border border-gray-300 rounded-md px-3 py-1.5 bg-white">今日</button>
+        <button class="en border border-gray-300 rounded-md px-3 py-1.5 bg-white">本週</button>
+        <button class="en bg-indigo-600 text-white rounded-md px-3 py-1.5">本月</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="card p-4">
+        <p class="text-xs text-gray-500 mb-1">待處理工單</p>
+        <p class="en mono text-2xl font-bold">186</p>
+        <p class="text-xs down mt-1">▼ 4.2% 較昨日</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-xs text-gray-500 mb-1">平均回應時間</p>
+        <p class="en mono text-2xl font-bold">14<span class="text-sm">分</span></p>
+        <p class="text-xs up mt-1">▲ 1.8 分鐘優化</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-xs text-gray-500 mb-1">SLA 達成率</p>
+        <p class="en mono text-2xl font-bold">96.4<span class="text-sm">%</span></p>
+        <p class="text-xs up mt-1">▲ 0.6% 較上週</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-xs text-gray-500 mb-1">客戶滿意度</p>
+        <p class="en mono text-2xl font-bold">4.71<span class="text-sm">/5</span></p>
+        <p class="text-xs down mt-1">▼ 0.03 較上週</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="card p-4 md:col-span-2">
+        <p class="text-sm font-semibold mb-3">工單類型分佈</p>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>帳務問題</span><span class="mono">42%</span></div>
+            <div class="bar"><span style="width:42%; background:#4f46e5"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>功能異常</span><span class="mono">27%</span></div>
+            <div class="bar"><span style="width:27%; background:#06b6d4"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>帳號設定</span><span class="mono">18%</span></div>
+            <div class="bar"><span style="width:18%; background:#f59e0b"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span>其他諮詢</span><span class="mono">13%</span></div>
+            <div class="bar"><span style="width:13%; background:#9ca3af"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card p-4">
+        <p class="text-sm font-semibold mb-3">客服狀態</p>
+        <div class="space-y-2.5 text-xs">
+          <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="dot" style="background:#10b981"></span>陳怡安</span><span class="mono text-gray-500">8 件</span></div>
+          <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="dot" style="background:#10b981"></span>林宏哲</span><span class="mono text-gray-500">5 件</span></div>
+          <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="dot" style="background:#f59e0b"></span>黃詩涵</span><span class="mono text-gray-500">12 件</span></div>
+          <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="dot" style="background:#9ca3af"></span>吳建廷</span><span class="mono text-gray-500">離線</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <p class="text-sm font-semibold mb-3">最新工單</p>
+      <table class="w-full text-sm">
+        <thead><tr><th>編號</th><th>客戶</th><th>類型</th><th>狀態</th><th>SLA 剩餘</th></tr></thead>
+        <tbody>
+          <tr><td class="mono text-xs text-gray-500">#TK-8821</td><td>王淑芬</td><td>帳務問題</td><td><span class="dot" style="background:#f59e0b"></span> 處理中</td><td class="mono text-xs down">12 分</td></tr>
+          <tr><td class="mono text-xs text-gray-500">#TK-8820</td><td>游子傑</td><td>功能異常</td><td><span class="dot" style="background:#4f46e5"></span> 新工單</td><td class="mono text-xs">3 時 20 分</td></tr>
+          <tr><td class="mono text-xs text-gray-500">#TK-8819</td><td>蔡佩珍</td><td>帳號設定</td><td><span class="dot" style="background:#10b981"></span> 已解決</td><td class="mono text-xs text-gray-400">—</td></tr>
+          <tr><td class="mono text-xs text-gray-500">#TK-8818</td><td>許家瑋</td><td>其他諮詢</td><td><span class="dot" style="background:#f59e0b"></span> 處理中</td><td class="mono text-xs up">1 時 48 分</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
