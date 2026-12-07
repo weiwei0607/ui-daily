@@ -1,0 +1,129 @@
+<!-- style #17 Inclusive Design -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好找福利 FindAid｜無障礙社福資源查詢平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --navy:#003366; --orange:#e8650a; --ink:#111111; }
+  body{font-family:'Atkinson Hyperlegible','Noto Sans TC',sans-serif; color:var(--ink); font-size:18px; line-height:1.7;}
+  a, button{ outline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline: 4px solid var(--orange); outline-offset: 2px; border-radius: 6px;
+  }
+  .skip-link{position:absolute; left:-9999px; top:0; background:var(--navy); color:#fff; padding:12px 20px; font-weight:700;}
+  .skip-link:focus{left:16px; top:16px; z-index:50;}
+  .btn-primary{background:var(--navy); color:#fff; border:3px solid var(--navy);}
+  .btn-primary:hover{background:#00264d;}
+  .btn-outline{background:#fff; color:var(--navy); border:3px solid var(--navy);}
+  .tag-high{background:#fff4ec; color:var(--orange); border:2px solid var(--orange); font-weight:700;}
+</style>
+</head>
+<body class="antialiased bg-white">
+
+<a href="#main" class="skip-link rounded">跳至主要內容</a>
+
+<header class="border-b-4" style="border-color:var(--navy);">
+  <div class="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-3 font-extrabold text-2xl" style="color:var(--navy);">
+      <span class="w-11 h-11 rounded-full flex items-center justify-center text-white text-xl" style="background:var(--navy);">好</span>
+      好找福利 FindAid
+    </a>
+    <nav aria-label="主選單" class="flex flex-wrap gap-6 text-base font-bold" style="color:var(--navy);">
+      <a href="#main" class="underline">查資源</a>
+      <a href="#how" class="underline">怎麼用</a>
+      <a href="#contact" class="underline">真人協助</a>
+    </nav>
+    <button class="btn-outline px-5 py-2 rounded-lg font-bold text-base">字體大小 A+</button>
+  </div>
+</header>
+
+<main id="main" class="max-w-5xl mx-auto px-6 py-12">
+  <section class="mb-14">
+    <span class="tag-high inline-block px-4 py-1.5 rounded-full text-sm mb-5">政府立案 · 全國資料每週更新</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold leading-snug mb-6" style="color:var(--ink);">
+      找長照、補助、輔具，<br>一次把條件說清楚就好
+    </h1>
+    <p class="text-xl mb-8 max-w-3xl" style="color:#333;">
+      輸入居住地區跟需要的服務，我們用清楚的大字顯示結果，
+      每一筆都標明申請條件、需要的文件、聯絡電話，不用自己猜。
+    </p>
+    <form class="bg-white border-3 rounded-2xl p-6 md:p-8" style="border:3px solid var(--navy);">
+      <div class="grid md:grid-cols-3 gap-5 mb-6">
+        <label class="block">
+          <span class="font-bold text-base block mb-2">居住縣市</span>
+          <select class="w-full border-3 rounded-lg px-4 py-3 text-lg" style="border-color:var(--navy);">
+            <option>台北市</option>
+            <option>新北市</option>
+            <option>台中市</option>
+            <option>高雄市</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="font-bold text-base block mb-2">需要的服務</span>
+          <select class="w-full border-3 rounded-lg px-4 py-3 text-lg" style="border-color:var(--navy);">
+            <option>居家照顧服務</option>
+            <option>輔具租借與補助</option>
+            <option>喘息服務</option>
+            <option>交通接送</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="font-bold text-base block mb-2">申請人身分</span>
+          <select class="w-full border-3 rounded-lg px-4 py-3 text-lg" style="border-color:var(--navy);">
+            <option>長者本人</option>
+            <option>家屬 / 照顧者</option>
+            <option>身心障礙者</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" class="btn-primary px-8 py-4 rounded-xl text-xl font-bold w-full md:w-auto">
+        開始查詢（約需 10 秒）
+      </button>
+    </form>
+  </section>
+
+  <section id="how" class="mb-14">
+    <h2 class="text-3xl font-extrabold mb-6" style="color:var(--navy);">查到的每一筆資源，長這樣</h2>
+    <div class="border-3 rounded-2xl p-6 md:p-8" style="border:3px solid var(--navy);">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+        <div>
+          <h3 class="text-2xl font-extrabold mb-1">居家照顧服務補助</h3>
+          <p class="text-base" style="color:#444;">台北市長期照顧管理中心 · 中低收入戶優先</p>
+        </div>
+        <span class="tag-high px-4 py-1.5 rounded-full text-base">可線上申請</span>
+      </div>
+      <ul class="space-y-2 text-lg mb-6" style="color:#222;">
+        <li>📋 需要文件：身分證、戶籍謄本、診斷證明書</li>
+        <li>💰 最高補助：每月 10 小時居家服務，政府補助 90%</li>
+        <li>📞 申請電話：<strong>02-2345-6789</strong>（週一至週五 08:00–17:00）</li>
+      </ul>
+      <div class="flex flex-wrap gap-4">
+        <button class="btn-primary px-6 py-3 rounded-lg font-bold text-lg">線上開始申請</button>
+        <button class="btn-outline px-6 py-3 rounded-lg font-bold text-lg">下載申請表（PDF）</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="rounded-2xl p-8" style="background:#f4f8fb; border:3px solid var(--navy);">
+    <h2 class="text-2xl font-extrabold mb-3" style="color:var(--navy);">看不懂表單？打一通電話就好</h2>
+    <p class="text-lg mb-5" style="color:#222;">
+      我們有真人客服協助填表，也提供視訊手語翻譯服務，週一至週六 09:00–18:00。
+    </p>
+    <div class="flex flex-wrap gap-6 text-xl font-extrabold" style="color:var(--navy);">
+      <span>☎ 0800-123-456（免付費）</span>
+      <span>💬 線上手語客服</span>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t-4 py-8 text-center text-base" style="border-color:var(--navy); color:#444;">
+  © 2026 好找福利 FindAid · 本站符合 WCAG 2.1 AA 無障礙規範
+</footer>
+
+</body>
+</html>

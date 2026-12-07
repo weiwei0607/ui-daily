@@ -1,0 +1,170 @@
+<!-- style #12 Flat Design 2.0 -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語言夥伴 LinguaMatch｜線上語言交換媒合平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#3498db; --red:#e74c3c; --green:#27ae60; --orange:#f39c12;
+    --ink:#2c3e50; --paper:#fdfdfd;
+  }
+  body{font-family:'Open Sans','Noto Sans TC',sans-serif; background:var(--paper); color:var(--ink);}
+  .flat-card{box-shadow:0 4px 0 rgba(0,0,0,0.06); transition:transform .15s ease, box-shadow .15s ease;}
+  .flat-card:hover{transform:translateY(-4px); box-shadow:0 8px 0 rgba(0,0,0,0.08);}
+  .flat-btn{box-shadow:0 4px 0 rgba(0,0,0,0.15);}
+  .flat-btn:active{transform:translateY(4px); box-shadow:none;}
+  .icon-circle{display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body class="antialiased">
+
+<nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+  <div class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-full icon-circle" style="background:var(--blue);">
+      <span class="text-white font-extrabold">語</span>
+    </div>
+    <span class="font-extrabold text-lg">語言夥伴 LinguaMatch</span>
+  </div>
+  <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+    <a href="#" class="hover:text-slate-900">怎麼運作</a>
+    <a href="#" class="hover:text-slate-900">夥伴案例</a>
+    <a href="#" class="hover:text-slate-900">方案費用</a>
+    <a href="#" class="hover:text-slate-900">常見問題</a>
+  </div>
+  <button class="flat-btn px-5 py-2.5 rounded-xl text-white font-bold text-sm" style="background:var(--blue);">
+    免費開始配對
+  </button>
+</nav>
+
+<header class="max-w-6xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-2 gap-12 items-center">
+  <div>
+    <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-5" style="background:#fdf3e3; color:var(--orange);">
+      已有 48,200 位夥伴在線上交換語言
+    </span>
+    <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+      找到母語是<br>
+      <span style="color:var(--blue);">日文、韓文、西班牙文</span><br>
+      的交換夥伴，每天聊 15 分鐘
+    </h1>
+    <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+      不用補習班、不用教材費。配對到興趣相近、程度相近的夥伴，
+      用視訊互相教對方自己的母語，學得比死背單字快。
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <button class="flat-btn px-7 py-4 rounded-xl text-white font-bold text-base" style="background:var(--blue);">
+        填 3 個問題開始配對
+      </button>
+      <button class="flat-btn px-7 py-4 rounded-xl font-bold text-base" style="background:#eef2f6; color:var(--ink);">
+        看看怎麼運作
+      </button>
+    </div>
+    <div class="flex gap-8 mt-10 text-sm text-slate-500">
+      <div><span class="font-extrabold text-xl" style="color:var(--ink);">4.8</span> / 5 平均滿意度</div>
+      <div><span class="font-extrabold text-xl" style="color:var(--ink);">62</span> 種語言可選</div>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="flat-card rounded-3xl p-6" style="background:#eaf4fc;">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-full icon-circle text-white font-bold" style="background:var(--green);">陳</div>
+        <div>
+          <div class="font-bold">陳柔安</div>
+          <div class="text-xs text-slate-500">母語：中文 · 想學：韓文</div>
+        </div>
+      </div>
+      <div class="rounded-2xl p-4 mb-3" style="background:#fff;">
+        <p class="text-sm text-slate-700">「오늘 날씨가 정말 좋아요！今天天氣真的很好對吧 😄」</p>
+      </div>
+      <div class="flex items-center gap-3 mb-4 justify-end">
+        <div>
+          <div class="font-bold text-right">민지 Minji</div>
+          <div class="text-xs text-slate-500 text-right">母語：韓文 · 想學：中文</div>
+        </div>
+        <div class="w-12 h-12 rounded-full icon-circle text-white font-bold" style="background:var(--red);">민</div>
+      </div>
+      <div class="rounded-2xl p-4" style="background:#fff;">
+        <p class="text-sm text-slate-700 text-right">「對，而且「對吧」這個用法我學會了！謝謝你 🙏」</p>
+      </div>
+    </div>
+    <div class="absolute -bottom-6 -left-6 flat-card rounded-2xl px-5 py-3 font-bold text-sm" style="background:var(--orange); color:#fff;">
+      🔥 連續交換 23 天
+    </div>
+  </div>
+</header>
+
+<section class="py-16" style="background:#f7f9fb;">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-extrabold text-center mb-3">三步驟，找到你的語言夥伴</h2>
+    <p class="text-center text-slate-500 mb-12">沒有演算法黑箱，條件都是你自己設定的</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="flat-card rounded-2xl p-7 bg-white">
+        <div class="w-14 h-14 rounded-2xl icon-circle mb-5 text-2xl" style="background:#eaf4fc;">📝</div>
+        <h3 class="font-bold text-lg mb-2">1. 設定你的語言組合</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">選母語、想學的語言、程度與方便的時段，三分鐘填完。</p>
+      </div>
+      <div class="flat-card rounded-2xl p-7 bg-white">
+        <div class="w-14 h-14 rounded-2xl icon-circle mb-5 text-2xl" style="background:#fdeceb;">🤝</div>
+        <h3 class="font-bold text-lg mb-2">2. 收到 3 位配對建議</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">依照興趣、時區與程度篩選，每次給你 3 個最合適的選擇。</p>
+      </div>
+      <div class="flat-card rounded-2xl p-7 bg-white">
+        <div class="w-14 h-14 rounded-2xl icon-circle mb-5 text-2xl" style="background:#e9f7ef;">📅</div>
+        <h3 class="font-bold text-lg mb-2">3. 排好週期視訊時間</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">內建行事曆同步，一方取消會立刻通知另一方改期。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 max-w-6xl mx-auto px-6">
+  <h2 class="text-3xl font-extrabold text-center mb-12">方案費用</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="flat-card rounded-2xl p-8 bg-white border-2" style="border-color:#e5e9ee;">
+      <h3 class="font-bold text-xl mb-1">輕量體驗</h3>
+      <p class="text-slate-500 text-sm mb-5">適合先試水溫</p>
+      <div class="text-3xl font-extrabold mb-6">免費</div>
+      <ul class="space-y-3 text-sm text-slate-600 mb-8">
+        <li>✓ 每月 2 次配對建議</li>
+        <li>✓ 基本文字聊天室</li>
+        <li>✓ 社群活動公告</li>
+      </ul>
+      <button class="w-full flat-btn py-3 rounded-xl font-bold" style="background:#eef2f6;">立即開始</button>
+    </div>
+    <div class="flat-card rounded-2xl p-8 text-white relative" style="background:var(--blue);">
+      <span class="absolute -top-3 right-6 px-3 py-1 rounded-full text-xs font-bold" style="background:var(--orange);">最多人選</span>
+      <h3 class="font-bold text-xl mb-1">穩定交換</h3>
+      <p class="text-sm mb-5 opacity-90">適合想每週固定練習</p>
+      <div class="text-3xl font-extrabold mb-6">NT$299<span class="text-sm font-normal">/月</span></div>
+      <ul class="space-y-3 text-sm mb-8 opacity-95">
+        <li>✓ 不限次數配對建議</li>
+        <li>✓ 高畫質視訊與錄音複習</li>
+        <li>✓ 行事曆自動同步</li>
+      </ul>
+      <button class="w-full flat-btn py-3 rounded-xl font-bold" style="background:#fff; color:var(--blue);">選擇這個方案</button>
+    </div>
+    <div class="flat-card rounded-2xl p-8 bg-white border-2" style="border-color:#e5e9ee;">
+      <h3 class="font-bold text-xl mb-1">團體班</h3>
+      <p class="text-slate-500 text-sm mb-5">適合公司內訓或社團</p>
+      <div class="text-3xl font-extrabold mb-6">洽談報價</div>
+      <ul class="space-y-3 text-sm text-slate-600 mb-8">
+        <li>✓ 5 人以上團體配對</li>
+        <li>✓ 專屬學習進度報表</li>
+        <li>✓ 專人客服窗口</li>
+      </ul>
+      <button class="w-full flat-btn py-3 rounded-xl font-bold" style="background:#eef2f6;">聯絡我們</button>
+    </div>
+  </div>
+</section>
+
+<footer class="py-8 text-center text-sm text-slate-400 border-t">
+  © 2026 語言夥伴 LinguaMatch · 讓學語言這件事，變成兩個人的約定
+</footer>
+
+</body>
+</html>
