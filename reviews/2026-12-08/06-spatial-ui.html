@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- style #55 Spatial UI -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空間域 SpatialHub｜智慧家居控制中心</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','Plus Jakarta Sans',sans-serif;
+    background: radial-gradient(circle at 30% 20%, #3a3f5c, #121520 70%);
+    color:#eef0f5; min-height:100vh; perspective: 1400px;
+  }
+  .glass{
+    background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 20px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .float-card{ transition: transform .4s ease, box-shadow .4s ease; transform-style: preserve-3d; }
+  .float-card:hover{ transform: translateY(-6px) rotateX(2deg) rotateY(-2deg); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .glow{ box-shadow: 0 0 24px 2px rgba(120,160,255,.45); }
+  .layer-1{ transform: translateZ(0); }
+  .layer-2{ transform: translateZ(20px); }
+  .ring-dial{
+    background: conic-gradient(#8ab4ff 0% 65%, rgba(255,255,255,.1) 65% 100%);
+    border-radius:50%;
+  }
+  .ring-dial::before{
+    content:''; position:absolute; inset:10px; border-radius:50%;
+    background: radial-gradient(circle, #1b1e2c, #121520);
+  }
+  .toggle{ transition: background .25s ease; }
+  .toggle-dot{ transition: transform .25s ease; }
+  .toggle.on{ background:#8ab4ff; }
+  .toggle.on .toggle-dot{ transform: translateX(20px); }
+</style>
+</head>
+<body class="antialiased">
+
+  <div class="max-w-6xl mx-auto px-6 py-8">
+    <header class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-3">
+        <div class="glass w-10 h-10 rounded-2xl flex items-center justify-center font-bold">域</div>
+        <div>
+          <p class="font-bold">空間域 SpatialHub</p>
+          <p class="text-xs text-white/50">你的家，懸浮在掌心</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-6 text-sm text-white/70">
+        <a class="text-white font-semibold">總覽</a>
+        <a>場景</a>
+        <a>裝置</a>
+        <a>能源</a>
+      </nav>
+      <div class="glass rounded-full px-4 py-2 text-sm">07:42 PM・微涼 19°C</div>
+    </header>
+
+    <!-- hero floating layout -->
+    <div class="grid md:grid-cols-3 gap-6 mb-6">
+      <div class="glass float-card layer-2 rounded-3xl p-6 md:col-span-2 relative overflow-hidden">
+        <p class="text-white/60 text-sm mb-1">客廳場景</p>
+        <h2 class="text-2xl font-bold mb-4">晚間放鬆模式</h2>
+        <p class="text-white/70 text-sm max-w-sm mb-6">燈光調至暖黃 40%，窗簾半開，環境音樂播放中。輕觸任意裝置卡片即可單獨調整。</p>
+        <div class="flex gap-3">
+          <button onclick="applyScene('晚間放鬆模式')" class="glass glow rounded-full px-5 py-2.5 text-sm font-semibold">套用此場景</button>
+          <button class="glass rounded-full px-5 py-2.5 text-sm">編輯場景</button>
+        </div>
+      </div>
+      <div class="glass float-card layer-2 rounded-3xl p-6 flex flex-col items-center justify-center relative">
+        <div class="ring-dial w-32 h-32 relative flex items-center justify-center">
+          <span class="relative z-10 text-2xl font-bold">22°C</span>
+        </div>
+        <p class="text-white/60 text-sm mt-4">全室均溫 · 恆溫模式</p>
+      </div>
+    </div>
+
+    <!-- device grid -->
+    <div class="grid md:grid-cols-4 gap-5">
+      <div class="glass float-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-semibold">客廳主燈</span>
+          <div class="toggle on w-10 h-6 rounded-full bg-white/20 relative cursor-pointer" onclick="toggleDevice(this)">
+            <div class="toggle-dot w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5"></div>
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="40" class="w-full accent-[#8ab4ff]">
+        <p class="text-xs text-white/50 mt-2">亮度 40% ・ 暖白光</p>
+      </div>
+      <div class="glass float-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-semibold">智慧窗簾</span>
+          <div class="toggle on w-10 h-6 rounded-full bg-white/20 relative cursor-pointer" onclick="toggleDevice(this)">
+            <div class="toggle-dot w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5"></div>
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="55" class="w-full accent-[#8ab4ff]">
+        <p class="text-xs text-white/50 mt-2">開啟 55% ・ 自動感光</p>
+      </div>
+      <div class="glass float-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-semibold">環境音響</span>
+          <div class="toggle on w-10 h-6 rounded-full bg-white/20 relative cursor-pointer" onclick="toggleDevice(this)">
+            <div class="toggle-dot w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5"></div>
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="28" class="w-full accent-[#8ab4ff]">
+        <p class="text-xs text-white/50 mt-2">音量 28% ・ 雨聲白噪音</p>
+      </div>
+      <div class="glass float-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-semibold">玄關感應燈</span>
+          <div class="toggle w-10 h-6 rounded-full bg-white/20 relative cursor-pointer" onclick="toggleDevice(this)">
+            <div class="toggle-dot w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5"></div>
+          </div>
+        </div>
+        <input type="range" min="0" max="100" value="0" class="w-full accent-[#8ab4ff]">
+        <p class="text-xs text-white/50 mt-2">目前關閉 ・ 待人體感應</p>
+      </div>
+    </div>
+
+    <p id="sceneMsg" class="text-center text-sm text-white/60 mt-6 h-5"></p>
+  </div>
+
+<script>
+function toggleDevice(el){ el.classList.toggle('on'); }
+function applyScene(name){
+  document.getElementById('sceneMsg').textContent = `✓ 已套用「${name}」，裝置正在同步調整中…`;
+}
+</script>
+</body>
+</html>

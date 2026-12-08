@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- style #52 Pixel Art / Retro Gaming -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素公會 PixelGuild｜復古遊戲社群</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','VT323',monospace;
+    background:#0f380f; color:#9bbc0f;
+    image-rendering: pixelated;
+  }
+  .press{ font-family:'Press Start 2P','Noto Sans TC',monospace; letter-spacing:.02em; }
+  .pixel-border{
+    border: 4px solid #0f380f; box-shadow: 0 0 0 4px #9bbc0f, 0 0 0 8px #0f380f;
+  }
+  .screen{ background:#8bac0f; color:#0f380f; }
+  .btn-8bit{
+    background:#306230; color:#9bbc0f; border:4px solid #0f380f; box-shadow: 0 0 0 2px #9bbc0f inset;
+    image-rendering: pixelated; transition: transform .05s;
+  }
+  .btn-8bit:active{ transform: translate(2px,2px); }
+  .scanline{
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.15) 0px, rgba(0,0,0,.15) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+  }
+  .dot-grid{ background-image: radial-gradient(#9bbc0f 1px, transparent 1px); background-size: 8px 8px; opacity:.15; }
+  .hp-bar-bg{ background:#0f380f; border:3px solid #9bbc0f; }
+  .hp-bar-fill{ background:#9bbc0f; }
+  @keyframes blink{ 0%,49%{opacity:1} 50%,100%{opacity:0} }
+  .blinker{ animation: blink 1s steps(1) infinite; }
+</style>
+</head>
+<body class="antialiased relative">
+<div class="scanline fixed inset-0 z-50"></div>
+
+  <header class="pixel-border m-3 screen p-4 flex items-center justify-between">
+    <div class="press text-sm md:text-base">★ PIXEL GUILD ★</div>
+    <nav class="hidden md:flex gap-6 press text-xs">
+      <a href="#quests">任務板</a>
+      <a href="#guild">公會戰</a>
+      <a href="#shop">道具屋</a>
+    </nav>
+    <button class="btn-8bit press text-[10px] px-3 py-2">登入冒險</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="px-3 py-6">
+    <div class="pixel-border screen p-8 relative overflow-hidden text-center">
+      <div class="dot-grid absolute inset-0"></div>
+      <p class="press text-xs mb-4 relative">LEVEL UP YOUR RETRO LIFE</p>
+      <h1 class="press text-xl md:text-4xl leading-relaxed mb-5 relative">像素公會<br>招募新手冒險者</h1>
+      <p class="relative text-lg max-w-lg mx-auto mb-6">集結全台復古遊戲愛好者，一起打王、交換卡帶、辦線下 8-bit 大賽。加入即送新手禮包。</p>
+      <button class="btn-8bit press text-xs px-6 py-3 relative">▶ 開始冒險<span class="blinker">_</span></button>
+    </div>
+  </section>
+
+  <!-- Stats HUD -->
+  <section class="px-3 pb-6">
+    <div class="pixel-border p-5 grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#0f380f]">
+      <div>
+        <p class="press text-[9px] mb-2">公會成員</p>
+        <p class="press text-lg">14,882</p>
+      </div>
+      <div>
+        <p class="press text-[9px] mb-2">進行中任務</p>
+        <p class="press text-lg">327</p>
+      </div>
+      <div>
+        <p class="press text-[9px] mb-2">經驗值</p>
+        <div class="hp-bar-bg h-4 w-full"><div class="hp-bar-fill h-full" style="width:68%"></div></div>
+        <p class="text-xs mt-1">68 / 100 EXP</p>
+      </div>
+      <div>
+        <p class="press text-[9px] mb-2">公會戰倒數</p>
+        <p class="press text-lg" id="countdown">02:14:33</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quests -->
+  <section id="quests" class="px-3 pb-6">
+    <h2 class="press text-sm mb-4">▣ 本週任務板</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="pixel-border screen p-4">
+        <p class="press text-[10px] mb-2">任務 #001</p>
+        <p class="font-bold mb-2">蒐集 10 張經典卷軸</p>
+        <p class="text-sm mb-3">在社群分享你珍藏的卷軸遊戲卡匣，獎勵 500 經驗值。</p>
+        <button class="btn-8bit text-xs px-3 py-1 press" onclick="acceptQuest(this,'蒐集卷軸')">接受任務</button>
+      </div>
+      <div class="pixel-border screen p-4">
+        <p class="press text-[10px] mb-2">任務 #002</p>
+        <p class="font-bold mb-2">線下見面會報名</p>
+        <p class="text-sm mb-3">12/20 台北 8-bit 大賽，報名即送限定像素徽章。</p>
+        <button class="btn-8bit text-xs px-3 py-1 press" onclick="acceptQuest(this,'報名見面會')">接受任務</button>
+      </div>
+      <div class="pixel-border screen p-4">
+        <p class="press text-[10px] mb-2">任務 #003</p>
+        <p class="font-bold mb-2">擊敗公會頭目「電池怪」</p>
+        <p class="text-sm mb-3">三人組隊挑戰每週 BOSS，首殺公會獲得稀有道具。</p>
+        <button class="btn-8bit text-xs px-3 py-1 press" onclick="acceptQuest(this,'擊敗頭目')">接受任務</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="press text-[9px] text-center py-6">© 2026 PIXEL GUILD · PRESS START TO CONTINUE</footer>
+
+<script>
+let sec = 8073;
+setInterval(()=>{
+  sec--; if(sec<0) sec=8073;
+  const h = String(Math.floor(sec/3600)).padStart(2,'0');
+  const m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
+  const s = String(sec%60).padStart(2,'0');
+  document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
+}, 1000);
+function acceptQuest(btn, name){
+  btn.textContent = '已接受 ✓';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>

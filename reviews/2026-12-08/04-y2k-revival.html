@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- style #40 Y2K Revival -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千禧電音祭 Y2K RAVE｜售票平台</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','Orbitron',sans-serif;
+    background: radial-gradient(circle at 20% 10%, #2a0a4a, #0a0520 55%);
+    color:#fff; overflow-x:hidden;
+  }
+  .orbit{ font-family:'Orbitron',sans-serif; }
+  .zcool{ font-family:'ZCOOL QingKe HuangYou','Noto Sans TC',sans-serif; }
+  .chrome{
+    background: linear-gradient(180deg,#fff 0%, #cfd8ff 20%, #8aa0ff 40%, #fff 55%, #d9c8ff 75%, #ff9ff3 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow: 0 2px 10px rgba(255,0,255,.4);
+  }
+  .neon-pink{ color:#ff2ee6; text-shadow:0 0 8px #ff2ee6, 0 0 20px #ff2ee6, 0 0 40px #ff00c8; }
+  .neon-cyan{ color:#00fff2; text-shadow:0 0 8px #00fff2, 0 0 20px #00fff2; }
+  .glass-card{
+    background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(10px);
+  }
+  .starburst{
+    position:absolute; width:140px; height:140px; background: radial-gradient(circle, rgba(255,255,255,.9) 0%, transparent 60%);
+    filter: blur(2px); opacity:.6; animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{opacity:.3; transform:scale(.8)} 50%{opacity:.8; transform:scale(1.1)} }
+  @keyframes shimmer{ 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+  .btn-metal{
+    background: linear-gradient(180deg,#fff,#c6c6ff 30%,#7c7cff 60%,#fff);
+    background-size:200% 200%;
+    animation: shimmer 3s linear infinite;
+    color:#1a0a3a; font-weight:900;
+  }
+  .grid-floor{
+    background-image: linear-gradient(rgba(255,0,255,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to top, black, transparent);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+  <header class="flex items-center justify-between px-6 md:px-12 py-5 relative z-10">
+    <div class="orbit font-black text-xl chrome">Y2K // RAVE</div>
+    <nav class="hidden md:flex gap-8 text-sm font-bold">
+      <a href="#lineup" class="neon-cyan">陣容</a>
+      <a href="#tickets" class="neon-pink">票務</a>
+      <a href="#faq" class="text-white/80">常見問題</a>
+    </nav>
+    <button class="btn-metal px-5 py-2 rounded-full text-sm">立即搶票</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative px-6 md:px-12 py-20 text-center overflow-hidden">
+    <div class="starburst" style="top:10%; left:10%;"></div>
+    <div class="starburst" style="top:30%; right:12%;"></div>
+    <div class="starburst" style="bottom:5%; left:40%;"></div>
+    <p class="zcool neon-pink text-xl mb-3">2027 跨年場・千禧復古限定</p>
+    <h1 class="orbit chrome font-black text-5xl md:text-8xl mb-6 leading-none">千禧電音祭</h1>
+    <p class="text-white/80 max-w-xl mx-auto mb-8 zcool text-lg">
+      金屬、霓虹、千禧蟲都無法打倒的世紀末浪漫。三個舞台、十二位 DJ，一起跳回西元 2000 年。
+    </p>
+    <div class="flex items-center justify-center gap-4">
+      <button class="btn-metal px-8 py-3 rounded-full orbit font-bold">搶購早鳥票</button>
+      <button class="glass-card px-8 py-3 rounded-full font-bold neon-cyan">看完整卡司 ↓</button>
+    </div>
+    <div class="grid-floor h-28 mt-16 absolute left-0 right-0 bottom-0 -z-10"></div>
+  </section>
+
+  <!-- Lineup -->
+  <section id="lineup" class="px-6 md:px-12 py-16 relative">
+    <h2 class="orbit chrome font-black text-3xl text-center mb-10">主舞台卡司</h2>
+    <div class="grid md:grid-cols-4 gap-5 max-w-6xl mx-auto">
+      <div class="glass-card rounded-2xl p-5 text-center">
+        <div class="w-20 h-20 mx-auto rounded-full chrome bg-white/10 flex items-center justify-center orbit font-black text-2xl mb-3">01</div>
+        <p class="font-bold neon-pink">DJ CHROMATICA</p>
+        <p class="text-xs text-white/60 mt-1">22:00・主舞台</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 text-center">
+        <div class="w-20 h-20 mx-auto rounded-full chrome bg-white/10 flex items-center justify-center orbit font-black text-2xl mb-3">02</div>
+        <p class="font-bold neon-cyan">MILLENNIUM BUG</p>
+        <p class="text-xs text-white/60 mt-1">23:30・主舞台</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 text-center">
+        <div class="w-20 h-20 mx-auto rounded-full chrome bg-white/10 flex items-center justify-center orbit font-black text-2xl mb-3">03</div>
+        <p class="font-bold neon-pink">雙魚座 PISCES.exe</p>
+        <p class="text-xs text-white/60 mt-1">01:00・副舞台</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5 text-center">
+        <div class="w-20 h-20 mx-auto rounded-full chrome bg-white/10 flex items-center justify-center orbit font-black text-2xl mb-3">04</div>
+        <p class="font-bold neon-cyan">LUV2000</p>
+        <p class="text-xs text-white/60 mt-1">02:30・倒數舞台</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tickets -->
+  <section id="tickets" class="px-6 md:px-12 py-16">
+    <h2 class="orbit chrome font-black text-3xl text-center mb-10">選擇你的票種</h2>
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="glass-card rounded-2xl p-7 text-center">
+        <p class="zcool neon-cyan text-lg mb-2">早鳥票</p>
+        <p class="orbit chrome font-black text-4xl mb-4">$1,200</p>
+        <p class="text-sm text-white/70 mb-6">限量 500 張・12/20 前</p>
+        <button onclick="buyTicket('早鳥票')" class="btn-metal w-full py-2.5 rounded-full font-bold">加入購物車</button>
+      </div>
+      <div class="glass-card rounded-2xl p-7 text-center ring-2 ring-fuchsia-400">
+        <p class="zcool neon-pink text-lg mb-2">VIP 星光票</p>
+        <p class="orbit chrome font-black text-4xl mb-4">$2,800</p>
+        <p class="text-sm text-white/70 mb-6">專屬休息區＋見面會</p>
+        <button onclick="buyTicket('VIP 星光票')" class="btn-metal w-full py-2.5 rounded-full font-bold">加入購物車</button>
+      </div>
+      <div class="glass-card rounded-2xl p-7 text-center">
+        <p class="zcool neon-cyan text-lg mb-2">現場普通票</p>
+        <p class="orbit chrome font-black text-4xl mb-4">$1,800</p>
+        <p class="text-sm text-white/70 mb-6">活動當日現場購票</p>
+        <button onclick="buyTicket('現場普通票')" class="btn-metal w-full py-2.5 rounded-full font-bold">加入購物車</button>
+      </div>
+    </div>
+    <p id="ticketMsg" class="text-center mt-6 neon-cyan font-bold h-6"></p>
+  </section>
+
+  <footer class="text-center py-8 text-white/50 text-sm">千禧電音祭 © 2026・主辦單位保留活動最終解釋權</footer>
+
+<script>
+function buyTicket(name){
+  document.getElementById('ticketMsg').textContent = `✦ ${name} 已加入購物車，準備跳回 2000 年！`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!-- style #01 Minimalism / Swiss Modernism -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刊閱室 InkRoom｜獨立刊物訂閱平台</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#1a1a1a; --paper:#f5f1e8; --rule:#1a1a1a; --red:#b3261e; }
+  *{box-sizing:border-box;}
+  body{ background:var(--paper); color:var(--ink); font-family:'Noto Serif TC','Playfair Display',serif; }
+  .serif-en{ font-family:'Playfair Display','Noto Serif TC',serif; }
+  .hairline{ border-color:var(--ink); }
+  .grid-col{ border-left:1px solid var(--ink); }
+  .masthead-title{ letter-spacing:.02em; }
+  .drop-cap::first-letter{ font-family:'Playfair Display',serif; font-weight:900; font-size:3.6em; float:left; line-height:.8; padding-right:.1em; padding-top:.03em; }
+  .num-tag{ font-variant-numeric:tabular-nums; }
+  .vert-text{ writing-mode:vertical-rl; letter-spacing:.15em; }
+  a,button{ transition:opacity .15s ease; }
+  a:hover,button:hover{ opacity:.6; }
+</style>
+</head>
+<body class="antialiased">
+
+  <!-- Masthead -->
+  <header class="border-b-[3px] hairline">
+    <div class="max-w-6xl mx-auto px-6 pt-6 pb-4">
+      <div class="flex items-end justify-between border-b hairline pb-3 mb-3 text-xs tracking-widest">
+        <span class="num-tag">第 047 期・2026 年 12 月</span>
+        <span>創刊於 2019 年・給認真寫字的人</span>
+        <span class="num-tag">NT$ 0 起 / 月</span>
+      </div>
+      <div class="flex items-baseline justify-between">
+        <h1 class="masthead-title serif-en text-5xl md:text-7xl font-black">刊閱室</h1>
+        <nav class="hidden md:flex gap-8 text-sm font-medium">
+          <a href="#why">為什麼</a>
+          <a href="#feature">功能</a>
+          <a href="#price">訂閱方案</a>
+          <a href="#start" class="border border-black px-4 py-1.5">開始寫作 →</a>
+        </nav>
+      </div>
+      <p class="text-sm mt-1 tracking-wide">InkRoom — 獨立寫作者的訂閱出版社，一人也能辦一份值得付費的刊物。</p>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="md:col-span-2 md:pr-10 md:border-r hairline">
+      <p class="text-xs tracking-widest mb-3 num-tag">頭版 ・ 創作者專題</p>
+      <h2 class="serif-en text-4xl md:text-6xl font-bold leading-[1.1] mb-6">
+        把你的文字，<br>變成可以訂閱的事業。
+      </h2>
+      <p class="drop-cap text-lg leading-relaxed max-w-xl mb-6">
+        刊閱室是為寫作者打造的訂閱出版工具：你專心寫，我們處理排版、寄送、收費與讀者管理。從一封免費電子報，到一份需要付費訂閱的深度刊物，都在同一個編輯台裡完成。已經有超過 1,200 位作者，用刊閱室養活了自己的文字。
+      </p>
+      <div class="flex gap-4">
+        <a href="#start" class="bg-black text-[var(--paper)] px-6 py-3 text-sm font-semibold">免費建立刊物</a>
+        <a href="#why" class="border-b border-black pb-1 text-sm font-semibold self-center">看看別人怎麼寫的 ↓</a>
+      </div>
+    </div>
+    <div class="space-y-6">
+      <div class="border hairline p-5">
+        <p class="text-xs tracking-widest mb-2">本期數字</p>
+        <p class="serif-en text-4xl font-black">38,204</p>
+        <p class="text-sm mt-1">位讀者，透過刊閱室每週收到一封認真寫的信</p>
+      </div>
+      <div class="border hairline p-5">
+        <p class="text-xs tracking-widest mb-2">訂閱轉換率</p>
+        <p class="serif-en text-4xl font-black">6.8<span class="text-xl">%</span></p>
+        <p class="text-sm mt-1">平均每 100 位讀者，有近 7 位升級為付費訂閱</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section id="why" class="max-w-6xl mx-auto px-6 py-12 border-t-[3px] hairline">
+    <div class="flex items-baseline justify-between mb-8">
+      <h3 class="serif-en text-3xl font-bold">為什麼寫作者選刊閱室</h3>
+      <span class="text-xs tracking-widest num-tag">01 — 03</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border hairline">
+      <div class="p-7 border-b md:border-b-0 md:border-r hairline">
+        <p class="serif-en text-5xl font-black mb-4">01</p>
+        <h4 class="font-bold text-lg mb-2">收入全歸作者</h4>
+        <p class="text-sm leading-relaxed">平台只收 3% 的刊物維運費，不像多數訂閱平台抽走一成以上。寫作是你的事業，不該被平台稀釋。</p>
+      </div>
+      <div class="p-7 border-b md:border-b-0 md:border-r hairline">
+        <p class="serif-en text-5xl font-black mb-4">02</p>
+        <h4 class="font-bold text-lg mb-2">讀者資料屬於你</h4>
+        <p class="text-sm leading-relaxed">訂閱名單可隨時完整匯出，不被鎖在任何平台裡。離開的時候，帶走的是你的讀者，不是空殼帳號。</p>
+      </div>
+      <div class="p-7">
+        <p class="serif-en text-5xl font-black mb-4">03</p>
+        <h4 class="font-bold text-lg mb-2">排版像一份真正的刊物</h4>
+        <p class="text-sm leading-relaxed">內建報紙式分欄、首字放大、引言框線，寄出去的信不是一坨純文字，而是一份讀者想收藏的刊物。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature / testimonial -->
+  <section id="feature" class="max-w-6xl mx-auto px-6 py-12 border-t-[3px] hairline grid grid-cols-1 md:grid-cols-5 gap-10">
+    <div class="md:col-span-2 vert-text hidden md:flex items-start justify-center text-sm font-bold">
+      讀者怎麼說・第二版
+    </div>
+    <div class="md:col-span-3 md:border-l hairline md:pl-10">
+      <blockquote class="serif-en text-2xl md:text-3xl italic leading-snug mb-6">
+        「終於有一個訂閱平台，寄出來的信看起來像『一份刊物』，不是一則推播。我的讀者說，打開信那一刻，有種翻開雜誌的感覺。」
+      </blockquote>
+      <p class="text-sm font-semibold">— 林知彥，《慢讀筆記》主筆，訂閱者 4,100 人</p>
+      <div class="grid grid-cols-3 gap-6 mt-8 text-sm">
+        <div class="border-t hairline pt-3">
+          <p class="serif-en text-2xl font-black">92%</p>
+          <p>讀者開信率</p>
+        </div>
+        <div class="border-t hairline pt-3">
+          <p class="serif-en text-2xl font-black">15 分</p>
+          <p>平均停留時間</p>
+        </div>
+        <div class="border-t hairline pt-3">
+          <p class="serif-en text-2xl font-black">4.9</p>
+          <p>作者滿意度 / 5</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="price" class="max-w-6xl mx-auto px-6 py-12 border-t-[3px] hairline">
+    <div class="flex items-baseline justify-between mb-8">
+      <h3 class="serif-en text-3xl font-bold">訂閱方案</h3>
+      <span class="text-xs tracking-widest num-tag">分類廣告 ・ 第三版</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 border hairline">
+      <div class="p-7 border-b md:border-b-0 md:border-r hairline">
+        <p class="text-xs tracking-widest mb-2">適合剛起步</p>
+        <h4 class="serif-en text-2xl font-bold mb-1">免費版</h4>
+        <p class="serif-en text-4xl font-black mb-4">NT$0</p>
+        <ul class="text-sm space-y-2 mb-6">
+          <li>— 最多 500 位訂閱讀者</li>
+          <li>— 基礎報紙式排版模板</li>
+          <li>— 每月寄送 4 封電子報</li>
+        </ul>
+        <a href="#start" class="block text-center border border-black py-2 text-sm font-semibold">免費開始</a>
+      </div>
+      <div class="p-7 border-b md:border-b-0 md:border-r hairline bg-[var(--ink)] text-[var(--paper)]">
+        <p class="text-xs tracking-widest mb-2 opacity-80">最受歡迎</p>
+        <h4 class="serif-en text-2xl font-bold mb-1">專業版</h4>
+        <p class="serif-en text-4xl font-black mb-4">NT$590<span class="text-base">/月</span></p>
+        <ul class="text-sm space-y-2 mb-6 opacity-90">
+          <li>— 無上限訂閱讀者</li>
+          <li>— 開啟付費訂閱收費</li>
+          <li>— 完整讀者數據與 A/B 標題測試</li>
+        </ul>
+        <a href="#start" class="block text-center bg-[var(--paper)] text-[var(--ink)] py-2 text-sm font-semibold">升級專業版</a>
+      </div>
+      <div class="p-7">
+        <p class="text-xs tracking-widest mb-2">給編輯部與團隊</p>
+        <h4 class="serif-en text-2xl font-bold mb-1">編輯部版</h4>
+        <p class="serif-en text-4xl font-black mb-4">洽談</p>
+        <ul class="text-sm space-y-2 mb-6">
+          <li>— 多作者協作與審稿流程</li>
+          <li>— 自訂網域與品牌識別</li>
+          <li>— 專屬客戶成功顧問</li>
+        </ul>
+        <a href="#start" class="block text-center border border-black py-2 text-sm font-semibold">預約洽談</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="start" class="max-w-6xl mx-auto px-6 py-10 border-t-[3px] hairline flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <p class="serif-en text-2xl font-black mb-1">準備好創刊了嗎？</p>
+      <p class="text-sm">不用寫程式，十分鐘內寄出你的第一封刊物。</p>
+    </div>
+    <button onclick="startFlow()" class="bg-black text-[var(--paper)] px-8 py-3 text-sm font-semibold">免費建立我的刊物 →</button>
+  </footer>
+  <div class="border-t hairline text-center text-xs py-4 tracking-widest">刊閱室 InkRoom ・ 版權所有 © 2026</div>
+
+<script>
+function startFlow(){
+  const btn = event.target;
+  const original = btn.textContent;
+  btn.textContent = '建立中…請稍候';
+  btn.disabled = true;
+  setTimeout(()=>{ btn.textContent = '已送出！請查看您的信箱 ✓'; }, 900);
+  setTimeout(()=>{ btn.textContent = original; btn.disabled = false; }, 2600);
+}
+</script>
+</body>
+</html>
