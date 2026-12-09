@@ -1,0 +1,114 @@
+<!-- style #06 Vibrant Block -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>城市塗鴉藝術節 ColorWalls Fest</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    background:#f4f1ea;
+    color:#141414;
+    font-family:'DM Sans','Noto Sans TC',sans-serif;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bricolage Grotesque','Noto Sans TC',sans-serif;
+    font-weight:800;
+    letter-spacing:-0.02em;
+  }
+  .blk{ border:3px solid #141414; }
+  .cyan{ background:#00e0d8; }
+  .magenta{ background:#ff2fa0; }
+  .yellow{ background:#ffe600; }
+  .lime{ background:#8fff3a; }
+  .violet{ background:#a86bff; }
+  .hard-shadow{ box-shadow: 8px 8px 0 #141414; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- Nav -->
+<nav class="flex items-center justify-between px-6 md:px-12 py-5 blk bg-[#f4f1ea]">
+  <span class="display text-xl">ColorWalls <span class="text-[#ff2fa0]">Fest</span></span>
+  <div class="hidden md:flex items-center gap-6 text-sm font-bold">
+    <a href="#" class="hover:underline">場地地圖</a>
+    <a href="#" class="hover:underline">藝術家陣容</a>
+    <a href="#" class="hover:underline">票種</a>
+  </div>
+  <button class="blk hard-shadow yellow px-4 py-2 font-bold text-sm">立即搶票</button>
+</nav>
+
+<!-- Hero -->
+<section class="px-6 md:px-12 py-14 grid md:grid-cols-2 gap-8 items-center">
+  <div>
+    <span class="blk hard-shadow violet inline-block px-3 py-1 text-xs font-bold mb-5 text-white">2027.03.14–16｜華山&amp;周邊街區</span>
+    <h1 class="display text-5xl md:text-6xl leading-[1.05] mb-6">牆上的<br><span class="magenta blk hard-shadow px-2 inline-block">色彩暴動</span></h1>
+    <p class="text-lg mb-8 max-w-md">三天、六十位塗鴉藝術家、十二面巨型牆面。帶你走進台北最野的街頭藝術節，顏料未乾、現場就是展場。</p>
+    <div class="flex flex-wrap gap-4">
+      <button class="blk hard-shadow lime px-7 py-4 font-extrabold text-lg">買早鳥票 $880</button>
+      <button class="blk cyan px-7 py-4 font-extrabold text-lg">看活動時刻表</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-4">
+    <div class="blk hard-shadow cyan aspect-square flex items-center justify-center display text-3xl">60+<br></div>
+    <div class="blk hard-shadow yellow aspect-square flex flex-col items-center justify-center text-center">
+      <span class="display text-3xl">12</span><span class="text-xs font-bold">座巨牆</span>
+    </div>
+    <div class="blk hard-shadow lime aspect-square flex flex-col items-center justify-center text-center">
+      <span class="display text-3xl">3</span><span class="text-xs font-bold">天不打烊</span>
+    </div>
+    <div class="blk hard-shadow violet aspect-square flex flex-col items-center justify-center text-center text-white">
+      <span class="display text-3xl">8萬</span><span class="text-xs font-bold">去年參與人次</span>
+    </div>
+  </div>
+</section>
+
+<!-- 票種 -->
+<section class="px-6 md:px-12 py-14 bg-[#141414] text-[#f4f1ea]">
+  <h2 class="display text-3xl md:text-4xl mb-8">選一種看秀方式</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="blk hard-shadow bg-[#f4f1ea] text-[#141414] p-6">
+      <p class="text-xs font-bold mb-2">單日票</p>
+      <p class="display text-4xl mb-4">$880</p>
+      <ul class="text-sm space-y-2 mb-6">
+        <li>・任選一天入場</li>
+        <li>・現場塗鴉示範區</li>
+        <li>・街頭美食攤位折扣</li>
+      </ul>
+      <button class="blk yellow w-full py-3 font-bold">選這張</button>
+    </div>
+    <div class="blk hard-shadow magenta text-white p-6 md:-translate-y-3">
+      <p class="text-xs font-bold mb-2">三日全通行</p>
+      <p class="display text-4xl mb-4">$2,200</p>
+      <ul class="text-sm space-y-2 mb-6">
+        <li>・三天無限進出</li>
+        <li>・限量藝術家簽名海報</li>
+        <li>・VIP 觀景台一次</li>
+      </ul>
+      <button class="blk bg-white text-[#141414] w-full py-3 font-bold">最多人選這張</button>
+    </div>
+    <div class="blk hard-shadow lime p-6">
+      <p class="text-xs font-bold mb-2">創作工作坊票</p>
+      <p class="display text-4xl mb-4">$1,500</p>
+      <ul class="text-sm space-y-2 mb-6">
+        <li>・跟藝術家學噴罐基礎</li>
+        <li>・材料與畫布全包</li>
+        <li>・含單日入場票</li>
+      </ul>
+      <button class="blk yellow w-full py-3 font-bold">選這張</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer CTA -->
+<section class="px-6 md:px-12 py-16 text-center">
+  <h2 class="display text-4xl md:text-5xl mb-6">別等顏料乾了才來</h2>
+  <button class="blk hard-shadow cyan px-10 py-5 font-extrabold text-xl">搶最後一波早鳥票</button>
+  <p class="text-xs font-bold mt-6 opacity-60">早鳥票僅剩 320 張・售完即恢復原價</p>
+</section>
+
+</body>
+</html>

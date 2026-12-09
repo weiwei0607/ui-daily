@@ -1,0 +1,115 @@
+<!-- style #11 Retro-Futurism -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新浪潮 SYNTH-2077 類比合成器</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  body{
+    background:#1a1a2e;
+    color:#e9f6ff;
+    font-family:'Share Tech Mono','Noto Sans TC',monospace;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Orbitron','Noto Sans TC',sans-serif;
+  }
+  .neon-cyan{ color:#00ffff; text-shadow:0 0 6px #00ffff, 0 0 18px rgba(0,255,255,.6); }
+  .neon-magenta{ color:#ff006e; text-shadow:0 0 6px #ff006e, 0 0 18px rgba(255,0,110,.6); }
+  .border-cyan{ border-color:#00ffff; box-shadow:0 0 12px rgba(0,255,255,.4); }
+  .border-magenta{ border-color:#ff006e; box-shadow:0 0 12px rgba(255,0,110,.4); }
+
+  .grid-horizon{
+    position:relative;
+    height:260px;
+    background:linear-gradient(to bottom, #1a1a2e 0%, #2d1b4e 60%, #ff006e 100%);
+    overflow:hidden;
+  }
+  .grid-horizon::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,255,0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(200px) rotateX(60deg) scale(2) translateY(20%);
+    transform-origin: bottom;
+    animation: gridmove 2.4s linear infinite;
+  }
+  .sun{
+    position:absolute; left:50%; bottom:40%; transform:translateX(-50%);
+    width:140px; height:140px; border-radius:50%;
+    background: repeating-linear-gradient(to bottom, #ffe600 0 6px, transparent 6px 12px), radial-gradient(circle, #ff8a00, #ff006e);
+  }
+  @keyframes gridmove{ from{background-position-y:0;} to{background-position-y:40px;} }
+
+  .scanline{
+    position:fixed; left:0; right:0; height:2px; background:rgba(0,255,255,0.5);
+    animation: scan 4s linear infinite; pointer-events:none; z-index:30;
+  }
+  @keyframes scan{ 0%{top:0%} 100%{top:100%} }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="scanline"></div>
+
+<!-- Nav -->
+<nav class="flex items-center justify-between px-6 md:px-12 py-5 border-b border-cyan/30">
+  <span class="display text-lg neon-cyan">SYNTH<span class="neon-magenta">-2077</span></span>
+  <div class="hidden md:flex gap-6 text-sm tracking-widest uppercase">
+    <a href="#" class="hover:neon-cyan">規格</a>
+    <a href="#" class="hover:neon-cyan">音色庫</a>
+    <a href="#" class="hover:neon-cyan">開發者評價</a>
+  </div>
+  <button class="border border-magenta px-4 py-2 text-sm neon-magenta">預購</button>
+</nav>
+
+<!-- Hero with grid horizon -->
+<section class="grid-horizon flex items-end justify-center">
+  <div class="sun"></div>
+  <h1 class="relative z-10 display text-4xl md:text-6xl text-center mb-6 neon-cyan">RE-ENTER<br>THE WAVE</h1>
+</section>
+
+<section class="px-6 md:px-12 py-14 text-center">
+  <p class="uppercase text-xs tracking-[0.3em] neon-magenta mb-4">ANALOG WARMTH / DIGITAL CONTROL</p>
+  <h2 class="display text-3xl md:text-4xl mb-6">一台把 80 年代音牆<br>裝進桌面的合成器</h2>
+  <p class="max-w-xl mx-auto text-sm md:text-base opacity-80 mb-10">三顆真類比振盪器、八軌音序器、內建磷光顯示幕。SYNTH-2077 不是復刻情懷，是把那個年代的聲音重新接上電。</p>
+  <button class="border-2 border-cyan px-10 py-4 display text-lg neon-cyan">立即預購 NT$ 28,800</button>
+</section>
+
+<!-- 規格卡 -->
+<section class="px-6 md:px-12 py-12 grid md:grid-cols-3 gap-6">
+  <div class="border border-cyan/50 p-6">
+    <p class="display neon-cyan text-2xl mb-3">VCO × 3</p>
+    <p class="text-sm opacity-80">真類比振盪器電路，每顆獨立調音，疊出最厚的低頻牆。</p>
+  </div>
+  <div class="border border-magenta/50 p-6">
+    <p class="display neon-magenta text-2xl mb-3">8-STEP SEQ</p>
+    <p class="text-sm opacity-80">八軌音序器搭配磷光綠顯示幕，現場即興也能一鍵記下。</p>
+  </div>
+  <div class="border border-cyan/50 p-6">
+    <p class="display neon-cyan text-2xl mb-3">256 PATCH</p>
+    <p class="text-sm opacity-80">256 組出廠音色，從霓虹 Synthwave 到工業 EBM 全部內建。</p>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section class="px-6 md:px-12 py-14 border-t border-cyan/20">
+  <div class="max-w-2xl mx-auto text-center">
+    <p class="text-lg md:text-xl mb-4">「插上電的那一秒，整個錄音室都回到了 1986 年。」</p>
+    <p class="text-sm neon-magenta">— 陳柏宇，電子音樂製作人</p>
+  </div>
+</section>
+
+<section class="px-6 md:px-12 py-14 text-center border-t border-cyan/20">
+  <h2 class="display text-2xl md:text-3xl mb-6 neon-cyan">限量首批 500 台</h2>
+  <button class="border-2 border-magenta px-10 py-4 display text-lg neon-magenta">鎖定你的 SYNTH-2077</button>
+</section>
+
+</body>
+</html>

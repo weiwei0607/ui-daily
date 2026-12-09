@@ -1,0 +1,101 @@
+<!-- style #53 Bento Grids -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>光影誌 Studio｜攝影作品集</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{
+    background:#f3f1ec;
+    color:#1f1d1a;
+    font-family:'Albert Sans','Noto Sans TC',sans-serif;
+  }
+  .card{
+    background:#fff;
+    border-radius:26px;
+    border:1px solid #e7e3da;
+  }
+  .accent{ background:#ff6b3d; }
+  .ph{
+    background: repeating-linear-gradient(135deg, #e7e3da 0 2px, #f3f1ec 2px 14px);
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="max-w-6xl mx-auto px-6 py-10">
+
+  <nav class="flex items-center justify-between mb-10">
+    <span class="text-lg font-bold">光影誌 <span style="color:#ff6b3d">Studio</span></span>
+    <div class="hidden md:flex gap-8 text-sm text-black/60">
+      <a href="#" class="hover:text-black">作品</a>
+      <a href="#" class="hover:text-black">關於</a>
+      <a href="#" class="hover:text-black">服務項目</a>
+    </div>
+    <button class="accent text-white rounded-full px-5 py-2 text-sm font-semibold">預約拍攝</button>
+  </nav>
+
+  <!-- Bento grid -->
+  <div class="grid grid-cols-4 md:grid-cols-6 gap-4 auto-rows-[110px]">
+
+    <div class="card col-span-4 md:col-span-4 row-span-3 p-8 flex flex-col justify-between">
+      <div>
+        <p class="text-sm text-black/50 mb-3">人像 × 城市紀實攝影師</p>
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">用光，<br>把日常留成故事</h1>
+      </div>
+      <p class="text-sm text-black/60 max-w-sm">八年接案經驗，拍過婚禮、品牌形象、街頭紀實。鏡頭底下，你的樣子比你想像的更好看。</p>
+    </div>
+
+    <div class="card col-span-2 md:col-span-2 row-span-3 ph flex items-end p-4">
+      <span class="text-xs bg-white/90 rounded-full px-3 py-1">晨霧・陽明山</span>
+    </div>
+
+    <div class="card col-span-2 row-span-2 p-5 flex flex-col justify-center accent text-white">
+      <p class="text-3xl font-extrabold">320+</p>
+      <p class="text-sm opacity-90">場拍攝紀錄</p>
+    </div>
+
+    <div class="card col-span-2 row-span-2 ph"></div>
+
+    <div class="card col-span-2 row-span-2 p-5 flex flex-col justify-center">
+      <p class="text-3xl font-extrabold">4.9</p>
+      <p class="text-sm text-black/60">／5 客戶評分（126 則）</p>
+    </div>
+
+    <div class="card col-span-3 md:col-span-3 row-span-2 ph"></div>
+
+    <div class="card col-span-3 md:col-span-3 row-span-2 p-6 flex flex-col justify-center">
+      <h3 class="font-bold mb-2">拍攝服務</h3>
+      <ul class="text-sm text-black/60 space-y-1">
+        <li>・個人形象照・婚紗側拍</li>
+        <li>・品牌商品與空間攝影</li>
+        <li>・城市街拍體驗課</li>
+      </ul>
+    </div>
+
+    <div class="card col-span-2 row-span-3 ph"></div>
+    <div class="card col-span-2 row-span-3 ph"></div>
+
+    <div class="card col-span-2 row-span-3 p-6 flex flex-col justify-between">
+      <div>
+        <p class="text-sm text-black/50 mb-2">客戶怎麼說</p>
+        <p class="text-sm leading-relaxed">「原本很怕拍照，攝影師幾句話就讓我放鬆下來，照片比我想的更自然。」</p>
+      </div>
+      <p class="text-xs text-black/50">— 林小姐，個人形象照客戶</p>
+    </div>
+
+  </div>
+
+  <section class="mt-10 text-center">
+    <h2 class="text-2xl font-extrabold mb-5">想留下屬於你的畫面？</h2>
+    <button class="accent text-white rounded-full px-8 py-3.5 font-semibold">查看拍攝檔期</button>
+  </section>
+
+</div>
+
+</body>
+</html>

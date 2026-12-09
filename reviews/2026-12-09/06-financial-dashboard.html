@@ -1,0 +1,172 @@
+<!-- style #36 Financial Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鏈動資本｜量化交易戰情室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{
+    background:#0f172a;
+    color:#e2e8f0;
+    font-family:'Hanken Grotesk','Noto Sans TC',sans-serif;
+  }
+  .mono{ font-family:'IBM Plex Mono','Noto Sans TC',monospace; }
+  .panel{ background:#1e293b; border:1px solid #334155; border-radius:16px; }
+  .up{ color:#10b981; }
+  .down{ color:#f87171; }
+  .bar-up{ background:linear-gradient(to top,#064e3b,#10b981); }
+  .bar-down{ background:linear-gradient(to top,#5b1d1d,#f87171); }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="max-w-7xl mx-auto px-6 py-6">
+
+  <!-- Top bar -->
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-3">
+      <span class="font-bold text-lg">鏈動資本</span>
+      <span class="text-xs text-slate-400 mono">QUANT DESK</span>
+    </div>
+    <div class="flex items-center gap-4 text-sm text-slate-400">
+      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>行情串流中</span>
+      <span class="mono">2026-12-09 14:32:08</span>
+    </div>
+  </div>
+
+  <!-- KPI row -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="panel p-5">
+      <p class="text-xs text-slate-400 mb-2">今日淨值</p>
+      <p class="mono text-2xl font-semibold">NT$ 48,206,310</p>
+      <p class="text-xs up mono mt-1">▲ +2.14%</p>
+    </div>
+    <div class="panel p-5">
+      <p class="text-xs text-slate-400 mb-2">今日損益</p>
+      <p class="mono text-2xl font-semibold up">+1,012,480</p>
+      <p class="text-xs text-slate-400 mt-1">較昨日</p>
+    </div>
+    <div class="panel p-5">
+      <p class="text-xs text-slate-400 mb-2">持倉檔數</p>
+      <p class="mono text-2xl font-semibold">28</p>
+      <p class="text-xs text-slate-400 mt-1">6 個策略執行中</p>
+    </div>
+    <div class="panel p-5">
+      <p class="text-xs text-slate-400 mb-2">風險曝險率</p>
+      <p class="mono text-2xl font-semibold text-amber-400">62.4%</p>
+      <p class="text-xs text-slate-400 mt-1">上限 75%</p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <!-- 損益柱狀圖 -->
+    <div class="panel p-5 md:col-span-2">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-sm font-semibold">近 10 交易日損益</h2>
+        <span class="text-xs text-slate-400 mono">單位：萬元</span>
+      </div>
+      <div class="flex items-end justify-between h-40 gap-3">
+        <div class="flex-1 bar-up rounded-t" style="height:35%"></div>
+        <div class="flex-1 bar-down rounded-t" style="height:20%"></div>
+        <div class="flex-1 bar-up rounded-t" style="height:60%"></div>
+        <div class="flex-1 bar-up rounded-t" style="height:48%"></div>
+        <div class="flex-1 bar-down rounded-t" style="height:15%"></div>
+        <div class="flex-1 bar-up rounded-t" style="height:70%"></div>
+        <div class="flex-1 bar-up rounded-t" style="height:55%"></div>
+        <div class="flex-1 bar-down rounded-t" style="height:10%"></div>
+        <div class="flex-1 bar-up rounded-t" style="height:82%"></div>
+        <div class="flex-1 bar-up rounded-t" style="height:92%"></div>
+      </div>
+      <div class="flex justify-between mt-2 text-[10px] text-slate-500 mono">
+        <span>11/26</span><span>11/27</span><span>11/28</span><span>12/01</span><span>12/02</span>
+        <span>12/03</span><span>12/04</span><span>12/05</span><span>12/08</span><span>12/09</span>
+      </div>
+    </div>
+
+    <!-- 策略清單 -->
+    <div class="panel p-5">
+      <h2 class="text-sm font-semibold mb-4">策略表現</h2>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm">動能突破 Alpha</span>
+          <span class="mono text-sm up">+4.8%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm">均值回歸 MR-2</span>
+          <span class="mono text-sm down">-1.2%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm">跨市場套利</span>
+          <span class="mono text-sm up">+0.9%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm">波動率對沖</span>
+          <span class="mono text-sm up">+2.3%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm">期現價差 Carry</span>
+          <span class="mono text-sm down">-0.4%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm">事件驅動</span>
+          <span class="mono text-sm up">+1.6%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 持倉表 -->
+  <div class="panel p-5 mt-6">
+    <h2 class="text-sm font-semibold mb-4">主要持倉</h2>
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-slate-400 text-xs border-b border-slate-700">
+          <th class="py-2 font-normal">商品</th>
+          <th class="py-2 font-normal text-right">持倉量</th>
+          <th class="py-2 font-normal text-right mono">成本價</th>
+          <th class="py-2 font-normal text-right mono">市價</th>
+          <th class="py-2 font-normal text-right">損益</th>
+        </tr>
+      </thead>
+      <tbody class="mono">
+        <tr class="border-b border-slate-800">
+          <td class="py-3">台積電期貨</td>
+          <td class="py-3 text-right">12 口</td>
+          <td class="py-3 text-right">1,082.0</td>
+          <td class="py-3 text-right">1,106.5</td>
+          <td class="py-3 text-right up">+2.26%</td>
+        </tr>
+        <tr class="border-b border-slate-800">
+          <td class="py-3">BTC/USDT 永續</td>
+          <td class="py-3 text-right">0.85</td>
+          <td class="py-3 text-right">61,420</td>
+          <td class="py-3 text-right">59,880</td>
+          <td class="py-3 text-right down">-2.51%</td>
+        </tr>
+        <tr class="border-b border-slate-800">
+          <td class="py-3">美債 10 年期 ETF</td>
+          <td class="py-3 text-right">3,200 股</td>
+          <td class="py-3 text-right">88.40</td>
+          <td class="py-3 text-right">89.75</td>
+          <td class="py-3 text-right up">+1.53%</td>
+        </tr>
+        <tr>
+          <td class="py-3">USD/JPY 遠期</td>
+          <td class="py-3 text-right">200 萬</td>
+          <td class="py-3 text-right">151.20</td>
+          <td class="py-3 text-right">153.08</td>
+          <td class="py-3 text-right up">+1.24%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>
