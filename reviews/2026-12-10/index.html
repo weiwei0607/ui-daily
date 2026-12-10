@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韡寧的 UI 待審 · 2026-12-10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Noto Sans TC',sans-serif; background:#f3f4f6;}
+  .frame{ width:200%; height:200%; transform:scale(.5); transform-origin:top left; border:0; }
+  .frame-wrap{ width:100%; aspect-ratio:16/10; overflow:hidden; position:relative; background:#fff; }
+  .heart{ transition:transform .15s ease; }
+  .heart:active{ transform:scale(1.3); }
+  .heart.liked{ color:#ef4444; }
+</style>
+</head>
+<body class="antialiased">
+<div data-daily-ui-nav-back="1" style="background:#111827;color:#fff;padding:10px 16px;font-family:-apple-system,'Noto Sans TC',system-ui,sans-serif;font-size:14px;text-align:center;"><a href="../index.html" style="color:#7dd3fc;text-decoration:underline;font-weight:600;">← 回所有日期總覽</a></div>
+
+
+<header class="max-w-5xl mx-auto px-5 pt-10 pb-6">
+  <h1 class="text-2xl md:text-3xl font-black mb-1">韡寧的 UI 待審 · 2026-12-10</h1>
+  <p class="text-sm text-gray-500">今天 6 個方向，點卡片開啟預覽，喜歡就按 ❤️</p>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 pb-20 grid grid-cols-1 md:grid-cols-2 gap-6" id="gallery">
+
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden" data-id="01">
+    <a href="01-brutalism.html" target="_blank" class="block frame-wrap">
+      <iframe class="frame" src="01-brutalism.html" tabindex="-1"></iframe>
+    </a>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs text-gray-400 mb-0.5">#04 · Brutalism（野蠻粗野、高衝擊）</div>
+        <div class="font-bold">噪域祭 NOISE DOMAIN</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="01-brutalism.html" target="_blank" class="text-sm text-blue-600 font-semibold">開啟 ↗</a>
+        <button class="heart text-2xl text-gray-300" onclick="toggleLike('01', this)">♥</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden" data-id="02">
+    <a href="02-liquid-glass.html" target="_blank" class="block frame-wrap">
+      <iframe class="frame" src="02-liquid-glass.html" tabindex="-1"></iframe>
+    </a>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs text-gray-400 mb-0.5">#14 · Liquid Glass（流動毛玻璃）</div>
+        <div class="font-bold">心流 Flow</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="02-liquid-glass.html" target="_blank" class="text-sm text-blue-600 font-semibold">開啟 ↗</a>
+        <button class="heart text-2xl text-gray-300" onclick="toggleLike('02', this)">♥</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden" data-id="03">
+    <a href="03-trust-authority.html" target="_blank" class="block frame-wrap">
+      <iframe class="frame" src="03-trust-authority.html" tabindex="-1"></iframe>
+    </a>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs text-gray-400 mb-0.5">#26 · Trust & Authority（權威排版、報紙襯線）</div>
+        <div class="font-bold">恒信聯合律師事務所</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="03-trust-authority.html" target="_blank" class="text-sm text-blue-600 font-semibold">開啟 ↗</a>
+        <button class="heart text-2xl text-gray-300" onclick="toggleLike('03', this)">♥</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden" data-id="04">
+    <a href="04-user-behavior-dashboard.html" target="_blank" class="block frame-wrap">
+      <iframe class="frame" src="04-user-behavior-dashboard.html" tabindex="-1"></iframe>
+    </a>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs text-gray-400 mb-0.5">#35 · User Behavior Dashboard（行為分析後台）</div>
+        <div class="font-bold">行為雷達 BehaviorRadar</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="04-user-behavior-dashboard.html" target="_blank" class="text-sm text-blue-600 font-semibold">開啟 ↗</a>
+        <button class="heart text-2xl text-gray-300" onclick="toggleLike('04', this)">♥</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden" data-id="05">
+    <a href="05-exaggerated-minimalism.html" target="_blank" class="block frame-wrap">
+      <iframe class="frame" src="05-exaggerated-minimalism.html" tabindex="-1"></iframe>
+    </a>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs text-gray-400 mb-0.5">#47 · Exaggerated Minimalism（巨型字極簡）</div>
+        <div class="font-bold">黑體工作室</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="05-exaggerated-minimalism.html" target="_blank" class="text-sm text-blue-600 font-semibold">開啟 ↗</a>
+        <button class="heart text-2xl text-gray-300" onclick="toggleLike('05', this)">♥</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm overflow-hidden" data-id="06">
+    <a href="06-neubrutalism-v2.html" target="_blank" class="block frame-wrap">
+      <iframe class="frame" src="06-neubrutalism-v2.html" tabindex="-1"></iframe>
+    </a>
+    <div class="p-4 flex items-center justify-between">
+      <div>
+        <div class="text-xs text-gray-400 mb-0.5">#54 · Neubrutalism v2（新野獸派精緻化）</div>
+        <div class="font-bold">打怪清單 TaskQuest</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="06-neubrutalism-v2.html" target="_blank" class="text-sm text-blue-600 font-semibold">開啟 ↗</a>
+        <button class="heart text-2xl text-gray-300" onclick="toggleLike('06', this)">♥</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const DATE = "2026-12-10";
+const DB_BASE = "https://b-battle-580b5-default-rtdb.firebaseio.com/uigallery";
+
+function keyFor(id){ return DATE + "_" + id; }
+
+function setHeartState(btn, liked){
+  if(liked){ btn.classList.add('liked'); btn.textContent = '♥'; }
+  else { btn.classList.remove('liked'); btn.textContent = '♥'; }
+}
+
+function toggleLike(id, btn){
+  const liked = !btn.classList.contains('liked');
+  setHeartState(btn, liked);
+  fetch(DB_BASE + "/" + keyFor(id) + ".json", {
+    method: "PUT",
+    body: JSON.stringify(liked)
+  }).catch(()=>{});
+}
+
+fetch(DB_BASE + ".json")
+  .then(r => r.json())
+  .then(data => {
+    if(!data) return;
+    document.querySelectorAll('[data-id]').forEach(card => {
+      const id = card.getAttribute('data-id');
+      if(data[keyFor(id)] === true){
+        setHeartState(card.querySelector('.heart'), true);
+      }
+    });
+  })
+  .catch(()=>{});
+</script>
+
+</body>
+</html>

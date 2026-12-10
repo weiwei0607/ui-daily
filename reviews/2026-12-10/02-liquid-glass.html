@@ -1,0 +1,99 @@
+<!-- style #14 Liquid Glass -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心流 Flow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Quicksand', sans-serif; color:#2b2342;
+    background: radial-gradient(circle at 15% 10%, #a8c0ff 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, #f093fb 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, #764ba2 0%, transparent 55%),
+                linear-gradient(135deg, #667eea, #764ba2);
+    min-height:100vh;
+  }
+  .disp{ font-family:'Zen Maru Gothic', sans-serif; font-weight:700; }
+  .glass{ background:rgba(255,255,255,0.22); backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%); border:1px solid rgba(255,255,255,0.45); border-radius:28px; }
+  .glass-deep{ background:rgba(255,255,255,0.14); backdrop-filter:blur(26px) saturate(160%); -webkit-backdrop-filter:blur(26px) saturate(160%); border:1px solid rgba(255,255,255,0.35); border-radius:28px; }
+  .blob{ position:absolute; border-radius:50%; filter:blur(50px); opacity:.55; animation:float 10s ease-in-out infinite; }
+  @keyframes float{ 0%,100%{ transform:translateY(0) translateX(0); } 50%{ transform:translateY(-18px) translateX(12px); } }
+  .ring{ stroke-dasharray: 251; stroke-linecap:round; transition:stroke-dashoffset 1s ease; }
+  .pill{ background:rgba(255,255,255,0.3); border:1px solid rgba(255,255,255,0.5); border-radius:999px; }
+</style>
+</head>
+<body class="antialiased px-5 md:px-0">
+
+<div class="blob w-40 h-40 bg-pink-300" style="top:8%; left:70%;"></div>
+<div class="blob w-56 h-56 bg-indigo-200" style="top:60%; left:5%;"></div>
+
+<div class="max-w-md mx-auto pt-10 pb-16 relative">
+
+  <div class="flex items-center justify-between mb-6">
+    <div class="disp text-white text-xl drop-shadow">心流 Flow</div>
+    <div class="glass w-10 h-10 flex items-center justify-center text-white">⚙︎</div>
+  </div>
+
+  <div class="glass p-6 mb-5 text-white shadow-xl">
+    <p class="text-sm opacity-80 mb-1">早安，Vivi ☀️</p>
+    <div class="disp text-2xl mb-4">今天的身心狀態很穩定</div>
+    <div class="flex items-center gap-5">
+      <svg width="96" height="96" viewBox="0 0 96 96" class="-rotate-90">
+        <circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.25)" stroke-width="10" fill="none"/>
+        <circle cx="48" cy="48" r="40" stroke="white" stroke-width="10" fill="none" class="ring" style="stroke-dashoffset:50;"/>
+      </svg>
+      <div>
+        <div class="disp text-3xl">82<span class="text-base font-normal">分</span></div>
+        <div class="text-xs opacity-80">恢復力指數 ・ 比昨天 +6</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-3 mb-5">
+    <div class="glass p-4 text-white text-center">
+      <div class="text-xs opacity-80 mb-1">睡眠</div>
+      <div class="disp text-lg">7.2h</div>
+    </div>
+    <div class="glass p-4 text-white text-center">
+      <div class="text-xs opacity-80 mb-1">呼吸</div>
+      <div class="disp text-lg">16/分</div>
+    </div>
+    <div class="glass p-4 text-white text-center">
+      <div class="text-xs opacity-80 mb-1">專注</div>
+      <div class="disp text-lg">3 次</div>
+    </div>
+  </div>
+
+  <div class="glass-deep p-5 mb-5 text-white">
+    <div class="flex items-center justify-between mb-3">
+      <div class="disp">今日練習</div>
+      <div class="pill text-xs px-3 py-1">3 / 4 已完成</div>
+    </div>
+    <div class="space-y-3">
+      <div class="flex items-center gap-3 pill px-4 py-3">
+        <div class="w-7 h-7 rounded-full bg-emerald-300/80 flex items-center justify-center text-xs">✓</div>
+        <div class="text-sm flex-1">晨間 4-7-8 呼吸法</div>
+        <div class="text-xs opacity-70">5 分鐘</div>
+      </div>
+      <div class="flex items-center gap-3 pill px-4 py-3">
+        <div class="w-7 h-7 rounded-full bg-emerald-300/80 flex items-center justify-center text-xs">✓</div>
+        <div class="text-sm flex-1">午間身體掃描</div>
+        <div class="text-xs opacity-70">8 分鐘</div>
+      </div>
+      <div class="flex items-center gap-3 pill px-4 py-3 ring-2 ring-white/60">
+        <div class="w-7 h-7 rounded-full border-2 border-white/60"></div>
+        <div class="text-sm flex-1 font-semibold">睡前放鬆冥想</div>
+        <div class="text-xs opacity-70">10 分鐘</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="w-full glass py-4 disp text-white text-lg shadow-lg">開始今天的練習 ✦</button>
+
+</div>
+
+</body>
+</html>

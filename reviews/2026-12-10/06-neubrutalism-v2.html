@@ -1,0 +1,98 @@
+<!-- style #54 Neubrutalism v2 -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打怪清單 TaskQuest</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --yellow:#ffe156; --pink:#ff6b6b; --teal:#4ecdc4; --purple:#a388ee; }
+  body{ font-family:'Space Grotesk', sans-serif; background:#fbf8f1; color:#1a1a1a; }
+  .card{ border:3px solid #1a1a1a; border-radius:18px; box-shadow:5px 5px 0 #1a1a1a; }
+  .card:hover{ transform:translate(-2px,-2px); box-shadow:7px 7px 0 #1a1a1a; }
+  .btn{ border:3px solid #1a1a1a; border-radius:14px; box-shadow:4px 4px 0 #1a1a1a; transition:transform .1s, box-shadow .1s; }
+  .btn:active{ transform:translate(4px,4px); box-shadow:0 0 0 #1a1a1a; }
+  .chip{ border:2px solid #1a1a1a; border-radius:999px; }
+  .prog{ height:14px; border:2px solid #1a1a1a; border-radius:999px; overflow:hidden; background:#fff; }
+  .prog > span{ display:block; height:100%; }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-md mx-auto px-5 py-8">
+
+  <div class="flex items-center justify-between mb-6">
+    <div class="text-xl font-bold">打怪清單 <span style="color:var(--pink)">⚔</span></div>
+    <div class="chip bg-[var(--yellow)] px-3 py-1 text-sm font-bold">Lv.12</div>
+  </div>
+
+  <div class="card bg-[var(--purple)] text-white p-5 mb-6">
+    <div class="flex justify-between items-center mb-2">
+      <div class="font-bold">今日經驗值</div>
+      <div class="font-bold">340 / 500 XP</div>
+    </div>
+    <div class="prog"><span style="width:68%; background:var(--yellow)"></span></div>
+    <div class="text-xs mt-2 opacity-90">再 160 XP 就升到 Lv.13 了，衝！</div>
+  </div>
+
+  <div class="flex items-center justify-between mb-3">
+    <div class="font-bold">今日任務</div>
+    <div class="chip bg-white px-3 py-1 text-xs font-bold">3/5 完成</div>
+  </div>
+
+  <div class="space-y-3 mb-6">
+    <div class="card bg-white p-4 flex items-center gap-3">
+      <div class="chip w-8 h-8 flex items-center justify-center bg-[var(--teal)] font-bold text-sm">✓</div>
+      <div class="flex-1">
+        <div class="font-bold line-through text-gray-400">早上 7 點前起床</div>
+      </div>
+      <div class="chip bg-[var(--yellow)] px-2 py-0.5 text-xs font-bold">+20 XP</div>
+    </div>
+    <div class="card bg-white p-4 flex items-center gap-3">
+      <div class="chip w-8 h-8 flex items-center justify-center bg-[var(--teal)] font-bold text-sm">✓</div>
+      <div class="flex-1">
+        <div class="font-bold line-through text-gray-400">讀完 20 頁小說</div>
+      </div>
+      <div class="chip bg-[var(--yellow)] px-2 py-0.5 text-xs font-bold">+30 XP</div>
+    </div>
+    <div class="card bg-[var(--yellow)] p-4 flex items-center gap-3 border-4">
+      <div class="chip w-8 h-8 flex items-center justify-center bg-white font-bold text-sm">!</div>
+      <div class="flex-1">
+        <div class="font-bold">完成健身房深蹲訓練</div>
+        <div class="text-xs opacity-70">Boss 任務 ・ 剩 2 小時</div>
+      </div>
+      <div class="chip bg-[var(--pink)] text-white px-2 py-0.5 text-xs font-bold">+80 XP</div>
+    </div>
+    <div class="card bg-white p-4 flex items-center gap-3">
+      <div class="chip w-8 h-8 flex items-center justify-center bg-white font-bold text-sm">○</div>
+      <div class="flex-1">
+        <div class="font-bold">回覆 3 封工作信件</div>
+      </div>
+      <div class="chip bg-[var(--yellow)] px-2 py-0.5 text-xs font-bold">+15 XP</div>
+    </div>
+    <div class="card bg-white p-4 flex items-center gap-3">
+      <div class="chip w-8 h-8 flex items-center justify-center bg-white font-bold text-sm">○</div>
+      <div class="flex-1">
+        <div class="font-bold">睡前冥想 10 分鐘</div>
+      </div>
+      <div class="chip bg-[var(--yellow)] px-2 py-0.5 text-xs font-bold">+15 XP</div>
+    </div>
+  </div>
+
+  <div class="card bg-[var(--pink)] text-white p-4 mb-6 flex items-center justify-between">
+    <div>
+      <div class="font-bold">連續達成 9 天 🔥</div>
+      <div class="text-xs opacity-90">再撐 1 天解鎖「不屈勇者」徽章</div>
+    </div>
+    <div class="text-3xl">🛡️</div>
+  </div>
+
+  <button class="btn bg-[var(--teal)] w-full py-4 font-bold text-lg">+ 新增任務</button>
+
+</div>
+
+</body>
+</html>

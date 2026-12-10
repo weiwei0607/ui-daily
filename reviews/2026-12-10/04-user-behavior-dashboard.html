@@ -1,0 +1,124 @@
+<!-- style #35 User Behavior Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行為雷達 BehaviorRadar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Manrope', sans-serif; background:#0f1420; color:#e6e9f2; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .card{ background:#161c2c; border:1px solid #232b40; border-radius:14px; }
+  .up{ color:#34d399; } .down{ color:#f87171; }
+  .bar{ height:8px; border-radius:4px; background:#232b40; overflow:hidden; }
+  .bar > span{ display:block; height:100%; border-radius:4px; }
+  .funnel-step{ height:56px; display:flex; align-items:center; border-radius:10px; }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-6xl mx-auto px-5 py-8">
+
+  <div class="flex items-center justify-between mb-7">
+    <div>
+      <div class="text-xl font-extrabold">行為雷達 <span class="mono text-indigo-400 text-base">BehaviorRadar</span></div>
+      <div class="text-xs text-slate-500 mt-1">產品：「輕記帳」App ・ 資料區間 近 28 天</div>
+    </div>
+    <div class="flex gap-3 text-xs">
+      <div class="card px-3 py-2 mono">2026-11-13 → 2026-12-10</div>
+      <div class="card px-3 py-2 bg-indigo-500/10 border-indigo-500/40 text-indigo-300">匯出報表</div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">活躍使用者 DAU</div>
+      <div class="text-2xl font-extrabold mono">48,210</div>
+      <div class="text-xs up mt-1 mono">▲ 4.8%</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">新用戶轉換率</div>
+      <div class="text-2xl font-extrabold mono">31.4%</div>
+      <div class="text-xs up mt-1 mono">▲ 1.2pt</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">次日留存率</div>
+      <div class="text-2xl font-extrabold mono">52.6%</div>
+      <div class="text-xs down mt-1 mono">▼ 0.6pt</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs text-slate-500 mb-2">平均工作階段</div>
+      <div class="text-2xl font-extrabold mono">6m 42s</div>
+      <div class="text-xs up mt-1 mono">▲ 18s</div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-5 mb-6">
+    <div class="card p-6 md:col-span-3">
+      <div class="flex items-center justify-between mb-5">
+        <div class="font-bold">轉換漏斗 ・ 註冊 → 首次記帳</div>
+        <div class="text-xs text-slate-500 mono">N = 12,480</div>
+      </div>
+      <div class="space-y-2.5">
+        <div class="funnel-step bg-indigo-500/90 text-white px-4 justify-between" style="width:100%;">
+          <span class="text-sm font-semibold">開啟 App</span><span class="mono text-sm">12,480</span>
+        </div>
+        <div class="funnel-step bg-indigo-500/70 text-white px-4 justify-between" style="width:84%;">
+          <span class="text-sm font-semibold">完成註冊</span><span class="mono text-sm">10,483</span>
+        </div>
+        <div class="funnel-step bg-indigo-500/50 text-white px-4 justify-between" style="width:61%;">
+          <span class="text-sm font-semibold">連結銀行帳戶</span><span class="mono text-sm">7,613</span>
+        </div>
+        <div class="funnel-step bg-indigo-500/30 text-slate-200 px-4 justify-between" style="width:39%;">
+          <span class="text-sm font-semibold">首次手動記帳</span><span class="mono text-sm">4,868</span>
+        </div>
+      </div>
+      <div class="text-xs text-rose-300 mt-4">⚠ 「連結銀行帳戶」流失最高（25.8%），建議優化驗證流程</div>
+    </div>
+
+    <div class="card p-6 md:col-span-2">
+      <div class="font-bold mb-5">留存曲線（週）</div>
+      <div class="space-y-3">
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>第 1 週</span><span class="mono">68%</span></div>
+          <div class="bar"><span style="width:68%; background:#6366f1"></span></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>第 2 週</span><span class="mono">47%</span></div>
+          <div class="bar"><span style="width:47%; background:#6366f1"></span></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>第 4 週</span><span class="mono">33%</span></div>
+          <div class="bar"><span style="width:33%; background:#6366f1"></span></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>第 8 週</span><span class="mono">24%</span></div>
+          <div class="bar"><span style="width:24%; background:#818cf8"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-6">
+    <div class="font-bold mb-4">熱門使用路徑 Top 5</div>
+    <table class="w-full text-sm">
+      <thead class="text-slate-500 text-xs">
+        <tr><th class="text-left py-2">路徑</th><th class="text-right py-2">使用者數</th><th class="text-right py-2">轉換率</th></tr>
+      </thead>
+      <tbody class="mono">
+        <tr class="border-t border-[#232b40]"><td class="py-2.5 font-sans">首頁 → 新增支出 → 選擇類別 → 儲存</td><td class="text-right">18,204</td><td class="text-right up">71.2%</td></tr>
+        <tr class="border-t border-[#232b40]"><td class="py-2.5 font-sans">首頁 → 月報表 → 分類明細</td><td class="text-right">9,871</td><td class="text-right up">58.0%</td></tr>
+        <tr class="border-t border-[#232b40]"><td class="py-2.5 font-sans">首頁 → 設定 → 連結銀行帳戶</td><td class="text-right">6,340</td><td class="text-right down">42.3%</td></tr>
+        <tr class="border-t border-[#232b40]"><td class="py-2.5 font-sans">首頁 → 預算設定 → 調整上限</td><td class="text-right">4,120</td><td class="text-right up">63.9%</td></tr>
+        <tr class="border-t border-[#232b40]"><td class="py-2.5 font-sans">首頁 → 分享月報 → 社群分享</td><td class="text-right">1,982</td><td class="text-right down">21.5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

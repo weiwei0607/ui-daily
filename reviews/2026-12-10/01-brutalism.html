@@ -1,0 +1,94 @@
+<!-- style #04 Brutalism -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>噪域祭 NOISE DOMAIN</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --red:#ff0000; --blue:#0000ff; --yellow:#ffff00; }
+  body{ font-family:'Space Mono', monospace; background:#fff; color:#000; }
+  .disp{ font-family:'Archivo Black', sans-serif; letter-spacing:-0.02em; }
+  .hard{ border:4px solid #000; box-shadow:8px 8px 0 #000; }
+  .hard:hover{ transform:translate(-2px,-2px); box-shadow:10px 10px 0 #000; }
+  .hard-sm{ border:3px solid #000; box-shadow:5px 5px 0 #000; }
+  .btn-smash{ border:4px solid #000; box-shadow:6px 6px 0 #000; transition:transform .1s, box-shadow .1s; }
+  .btn-smash:active{ transform:translate(6px,6px); box-shadow:0 0 0 #000; }
+  .tilt{ transform:rotate(-1.5deg); }
+  .tilt2{ transform:rotate(1deg); }
+  .marquee{ overflow:hidden; white-space:nowrap; }
+  .marquee span{ display:inline-block; animation:scroll 14s linear infinite; }
+  @keyframes scroll{ 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="bg-black text-yellow-300 marquee py-2 border-b-4 border-black">
+  <span class="disp text-sm md:text-base">★ 2027.03.14 高雄駁二大勇倉庫 ★ 只有一夜 ★ 售完不補 ★ 禁止錄影 ★ 2027.03.14 高雄駁二大勇倉庫 ★ 只有一夜 ★ 售完不補 ★ 禁止錄影 ★</span>
+</div>
+
+<header class="relative px-5 md:px-10 pt-10 pb-16 bg-[var(--yellow)] border-b-4 border-black overflow-hidden">
+  <div class="absolute top-6 right-6 bg-[var(--red)] text-white disp text-xs px-3 py-2 hard-sm rotate-6">第三屆</div>
+  <h1 class="disp text-[16vw] md:text-[9vw] leading-[0.85] tilt">噪域祭</h1>
+  <p class="disp text-2xl md:text-4xl mt-2 tilt2 text-[var(--blue)]">NOISE DOMAIN 2027</p>
+  <p class="mt-6 max-w-md text-sm md:text-base font-bold border-l-4 border-black pl-3">地下實驗噪音、工業節拍、破壞性現場。一個晚上，三個舞台，零修飾。</p>
+  <div class="mt-8 flex flex-wrap gap-4">
+    <button class="disp bg-[var(--red)] text-white px-8 py-4 btn-smash text-lg">立刻搶票 →</button>
+    <button class="disp bg-white px-8 py-4 btn-smash text-lg">看卡司</button>
+  </div>
+</header>
+
+<section class="px-5 md:px-10 py-14 bg-white border-b-4 border-black">
+  <h2 class="disp text-3xl md:text-5xl mb-8 inline-block bg-black text-white px-3 -rotate-1">卡司陣容 LINEUP</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="hard bg-[var(--blue)] text-white p-6">
+      <div class="disp text-xs mb-2 bg-white text-black inline-block px-2">headliner</div>
+      <div class="disp text-2xl">鏽蝕引擎</div>
+      <p class="text-xs mt-2 font-bold">工業噪音 / 現場改裝機械</p>
+    </div>
+    <div class="hard bg-white p-6 tilt2">
+      <div class="disp text-xs mb-2 bg-black text-[var(--yellow)] inline-block px-2">特別來賓</div>
+      <div class="disp text-2xl">斷層 FAULT LINE</div>
+      <p class="text-xs mt-2 font-bold">破碎節拍 / 失真人聲</p>
+    </div>
+    <div class="hard bg-[var(--red)] text-white p-6 tilt">
+      <div class="disp text-xs mb-2 bg-white text-black inline-block px-2">開場</div>
+      <div class="disp text-2xl">混凝土心臟</div>
+      <p class="text-xs mt-2 font-bold">實驗電子 / 低頻轟炸</p>
+    </div>
+  </div>
+</section>
+
+<section class="px-5 md:px-10 py-14 bg-black text-white">
+  <h2 class="disp text-3xl md:text-5xl mb-8">票價 TICKETS</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="hard bg-white text-black p-6">
+      <div class="disp text-xl mb-1">早鳥</div>
+      <div class="disp text-4xl mb-3">$880</div>
+      <p class="text-xs font-bold mb-4">限量 100 張 ・ 剩 23 張</p>
+      <button class="btn-smash disp bg-[var(--yellow)] w-full py-3">搶</button>
+    </div>
+    <div class="hard bg-[var(--yellow)] text-black p-6 tilt2">
+      <div class="disp text-xl mb-1">一般</div>
+      <div class="disp text-4xl mb-3">$1200</div>
+      <p class="text-xs font-bold mb-4">含一杯特調 ・ 現場領取</p>
+      <button class="btn-smash disp bg-[var(--red)] text-white w-full py-3">搶</button>
+    </div>
+    <div class="hard bg-white text-black p-6 tilt">
+      <div class="disp text-xl mb-1">VIP 前台</div>
+      <div class="disp text-4xl mb-3">$2200</div>
+      <p class="text-xs font-bold mb-4">舞台前三排 ・ 送限定海報</p>
+      <button class="btn-smash disp bg-[var(--blue)] text-white w-full py-3">搶</button>
+    </div>
+  </div>
+</section>
+
+<footer class="px-5 md:px-10 py-8 bg-[var(--yellow)] border-t-4 border-black disp text-sm">
+  噪域祭 NOISE DOMAIN ・ 高雄駁二大勇倉庫 ・ 進場請攜帶身分證件
+</footer>
+
+</body>
+</html>
