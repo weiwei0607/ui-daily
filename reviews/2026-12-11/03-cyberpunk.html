@@ -1,0 +1,113 @@
+<!-- style #41 Cyberpunk -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜城競技場｜即時電競直播與賽事平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --cyan:#00ffff; --magenta:#ff006e; --bg:#0a0a14; --panel:#13121f; }
+  body{
+    font-family:'Share Tech Mono','Noto Sans TC',monospace;
+    background: var(--bg);
+    color:#e8e8f5;
+    overflow-x:hidden;
+  }
+  .orbi{ font-family:'Orbitron','Noto Sans TC',sans-serif; }
+  .neon-cyan{ color:var(--cyan); text-shadow: 0 0 6px var(--cyan), 0 0 16px rgba(0,255,255,.6); }
+  .neon-magenta{ color:var(--magenta); text-shadow: 0 0 6px var(--magenta), 0 0 16px rgba(255,0,110,.6); }
+  .grid-floor{
+    position:absolute; inset:0; top:auto; height:260px;
+    background-image:
+      linear-gradient(rgba(0,255,255,.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,255,.35) 1px, transparent 1px);
+    background-size: 44px 44px;
+    transform: perspective(300px) rotateX(60deg);
+    mask-image: linear-gradient(to top, black, transparent);
+  }
+  .scanline{
+    position:absolute; inset:0; pointer-events:none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 2px, transparent 2px 4px);
+  }
+  .panel{
+    background: var(--panel);
+    border: 1px solid rgba(0,255,255,.3);
+    box-shadow: 0 0 20px rgba(0,255,255,.08), inset 0 0 20px rgba(255,0,110,.04);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .btn-neon{
+    background: transparent; border:2px solid var(--magenta); color:var(--magenta);
+    text-shadow: 0 0 6px var(--magenta);
+    transition: all .2s;
+  }
+  .btn-neon:hover{ background: var(--magenta); color:#0a0a14; box-shadow: 0 0 24px var(--magenta); }
+  @keyframes glitch{
+    0%,100%{ clip-path: inset(0 0 0 0); transform:translate(0,0); }
+    20%{ clip-path: inset(10% 0 60% 0); transform:translate(-2px,0); }
+    40%{ clip-path: inset(60% 0 10% 0); transform:translate(2px,0); }
+    60%{ clip-path: inset(30% 0 40% 0); transform:translate(-1px,0); }
+  }
+  .glitch-text{ position:relative; }
+  .glitch-text::before{
+    content: attr(data-text); position:absolute; left:0; top:0; color:var(--cyan);
+    animation: glitch 2.5s infinite linear; opacity:.7;
+  }
+  .live-dot{ box-shadow: 0 0 10px var(--magenta); animation: pulse 1.4s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.3} }
+</style>
+</head>
+<body class="relative">
+  <div class="scanline"></div>
+
+  <nav class="relative z-10 max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between">
+    <div class="orbi font-black text-xl neon-cyan">夜城 <span class="text-sm opacity-80">NIGHTCITY</span></div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-bold">
+      <a href="#" class="hover:text-[var(--cyan)]">即時賽事</a>
+      <a href="#" class="hover:text-[var(--cyan)]">排行榜</a>
+      <a href="#" class="hover:text-[var(--cyan)]">戰隊基地</a>
+    </div>
+    <button class="btn-neon px-5 py-2 text-sm font-bold">登入 ▸</button>
+  </nav>
+
+  <header class="relative z-10 max-w-6xl mx-auto px-6 pt-16 pb-24 text-center">
+    <div class="inline-flex items-center gap-2 panel px-4 py-1.5 text-xs font-bold mb-8 neon-magenta">
+      <span class="w-2 h-2 rounded-full bg-[var(--magenta)] live-dot"></span> LIVE．全球 48,201 人同時觀戰
+    </div>
+    <h1 class="orbi text-4xl md:text-6xl font-black mb-6 leading-tight">
+      <span class="glitch-text neon-cyan" data-text="霓虹不滅，戰場不眠">霓虹不滅，戰場不眠</span>
+    </h1>
+    <p class="max-w-xl mx-auto text-sm md:text-base text-white/70 mb-10 leading-relaxed">
+      夜城競技場串流全球電競賽事，零延遲直播、即時戰況數據、下注與預測一次到位。登入，進入下一場戰鬥。
+    </p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <button class="btn-neon px-8 py-3.5 font-bold orbi">進入直播間</button>
+      <button class="panel px-8 py-3.5 font-bold neon-cyan">查看賽程表</button>
+    </div>
+  </header>
+
+  <section class="relative z-10 max-w-6xl mx-auto px-6 pb-24 grid md:grid-cols-3 gap-6">
+    <div class="panel p-6">
+      <div class="orbi neon-cyan text-3xl font-black mb-1">128</div>
+      <div class="text-xs text-white/60">今日進行中賽事</div>
+    </div>
+    <div class="panel p-6">
+      <div class="orbi neon-magenta text-3xl font-black mb-1">2.4M</div>
+      <div class="text-xs text-white/60">本週累積觀看次數</div>
+    </div>
+    <div class="panel p-6">
+      <div class="orbi neon-cyan text-3xl font-black mb-1">0.08s</div>
+      <div class="text-xs text-white/60">平均直播延遲</div>
+    </div>
+  </section>
+
+  <div class="grid-floor"></div>
+
+  <footer class="relative z-10 max-w-6xl mx-auto px-6 pb-10 pt-6 text-center text-xs text-white/40">
+    © 2026 夜城競技場 NIGHTCITY ARENA
+  </footer>
+
+</body>
+</html>

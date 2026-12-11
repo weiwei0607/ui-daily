@@ -1,0 +1,107 @@
+<!-- style #42 Organic Biophilic -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>森語 Terra｜你的植物與自己，一起慢慢長大</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=LXGW+WenKai+TC:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#3e4a32; --sage:#8fbc8f; --paper:#f5f1e8; --clay:#c9a27a; --deep:#2d3524;
+  }
+  body{
+    font-family:'LXGW WenKai TC','Nunito',serif;
+    background: var(--paper);
+    color: var(--deep);
+  }
+  .serif-en{ font-family:'Cormorant Garamond','LXGW WenKai TC',serif; }
+  .nunito{ font-family:'Nunito','LXGW WenKai TC',sans-serif; }
+  .blob-img{
+    border-radius: 62% 38% 55% 45% / 45% 55% 42% 58%;
+  }
+  .leaf-divider{
+    width:1px; height:28px; background: var(--sage);
+  }
+  .organic-card{
+    border-radius: 2.5rem 1rem 2.5rem 1rem;
+    background: #fff;
+    border: 1px solid rgba(62,74,50,.12);
+  }
+  .texture-bg{
+    background-image: radial-gradient(circle at 1px 1px, rgba(62,74,50,.06) 1px, transparent 0);
+    background-size: 18px 18px;
+  }
+  .grow-hover{ transition: transform .4s ease; }
+  .grow-hover:hover{ transform: scale(1.03) rotate(-1deg); }
+</style>
+</head>
+<body class="texture-bg">
+
+  <nav class="max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🌿</span>
+      <span class="serif-en text-2xl font-semibold" style="color:var(--forest)">森語 <span class="text-base opacity-70">Terra</span></span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium" style="color:var(--forest)">
+      <a href="#" class="hover:opacity-70">照護指南</a>
+      <a href="#" class="hover:opacity-70">植物圖鑑</a>
+      <a href="#" class="hover:opacity-70">社群花園</a>
+    </div>
+    <button class="nunito rounded-full px-5 py-2.5 text-sm font-bold text-white" style="background:var(--forest)">開始種植</button>
+  </nav>
+
+  <header class="max-w-6xl mx-auto px-6 pt-16 pb-16 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="nunito inline-block px-4 py-1.5 rounded-full text-xs font-bold mb-6" style="background:var(--sage);color:#1f2a16">🌱 超過 12,000 位綠手指使用中</span>
+      <h1 class="serif-en text-5xl md:text-6xl font-semibold leading-tight mb-6" style="color:var(--forest)">
+        每一盆植物，<br>都在教你慢下來
+      </h1>
+      <p class="text-base md:text-lg leading-loose mb-9 opacity-80 max-w-md">
+        森語用拍照辨識、澆水提醒與節氣建議，陪你把陽台、窗邊，養成一座真正會呼吸的小花園。
+      </p>
+      <div class="flex gap-4">
+        <button class="nunito rounded-full px-7 py-3.5 font-bold text-white" style="background:var(--clay)">免費下載 App</button>
+        <button class="nunito rounded-full px-7 py-3.5 font-bold border-2" style="border-color:var(--forest); color:var(--forest)">看看圖鑑</button>
+      </div>
+    </div>
+    <div class="relative h-96">
+      <div class="absolute top-4 left-6 w-52 h-64 blob-img grow-hover flex items-center justify-center text-7xl" style="background:var(--sage)">🪴</div>
+      <div class="absolute bottom-0 right-2 w-40 h-40 blob-img grow-hover flex items-center justify-center text-5xl" style="background:var(--clay)">🍃</div>
+      <div class="absolute top-0 right-10 w-24 h-24 blob-img flex items-center justify-center text-3xl" style="background:#e8e0c8">☘️</div>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 pb-16">
+    <div class="flex items-center gap-4 mb-10 justify-center">
+      <div class="leaf-divider"></div>
+      <span class="serif-en text-xl italic" style="color:var(--forest)">Grow Slowly, Grow Well</span>
+      <div class="leaf-divider"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="organic-card p-8 grow-hover">
+        <div class="text-3xl mb-4">📸</div>
+        <h3 class="font-bold text-lg mb-2" style="color:var(--forest)">拍照辨識品種</h3>
+        <p class="text-sm opacity-75 leading-relaxed">不知道買的是什麼？拍一張照片，三秒告訴你名字與習性。</p>
+      </div>
+      <div class="organic-card p-8 grow-hover">
+        <div class="text-3xl mb-4">💧</div>
+        <h3 class="font-bold text-lg mb-2" style="color:var(--forest)">節氣澆水提醒</h3>
+        <p class="text-sm opacity-75 leading-relaxed">依據季節與日照自動調整頻率，不怕澆太多也不怕忘記。</p>
+      </div>
+      <div class="organic-card p-8 grow-hover">
+        <div class="text-3xl mb-4">🌼</div>
+        <h3 class="font-bold text-lg mb-2" style="color:var(--forest)">社群花園交流</h3>
+        <p class="text-sm opacity-75 leading-relaxed">和其他綠手指分享成長紀錄，遇到問題也有人一起解。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-6 pb-14 text-center text-sm opacity-60" style="color:var(--forest)">
+    © 2026 森語 Terra．願你和你的植物，都被溫柔對待
+  </footer>
+
+</body>
+</html>

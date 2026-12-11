@@ -1,0 +1,129 @@
+<!-- style #30 Executive Summary Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北辰 Northstar｜經營摘要儀表板</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0f1115; --panel:#171a21; --line:#262b35; --up:#22c55e; --down:#ef4444; --accent:#3b82f6; }
+  body{
+    font-family:'Noto Sans TC','Sora',sans-serif;
+    background: var(--bg);
+    color:#e8eaf0;
+  }
+  .sora{ font-family:'Sora','Noto Sans TC',sans-serif; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .panel{ background: var(--panel); border:1px solid var(--line); border-radius: 1rem; }
+  .up{ color:var(--up); } .down{ color:var(--down); }
+  .bar{ background: linear-gradient(180deg, var(--accent), #1d4ed8); border-radius: 3px 3px 0 0; }
+  .sparkline{ stroke: var(--accent); stroke-width:2; fill:none; }
+  .divider{ border-color: var(--line); }
+  .pill{ border:1px solid var(--line); }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <nav class="flex items-center justify-between py-6">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🧭</span>
+        <span class="sora font-bold text-lg">北辰 <span class="opacity-50 text-sm">Northstar</span></span>
+      </div>
+      <div class="flex items-center gap-5 text-sm opacity-70">
+        <span class="pill rounded-full px-3 py-1 mono text-xs">Q4 · 2026</span>
+        <span>總經理摘要視圖</span>
+        <div class="w-8 h-8 rounded-full bg-[var(--accent)] flex items-center justify-center text-xs font-bold">CY</div>
+      </div>
+    </nav>
+
+    <header class="pb-6 flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="sora text-2xl md:text-3xl font-bold mb-1">本週經營摘要</h1>
+        <p class="text-sm opacity-50">更新時間：2026-12-11 09:00 · 資料涵蓋全部事業線</p>
+      </div>
+      <button class="sora text-sm font-semibold bg-[var(--accent)] px-5 py-2.5 rounded-lg">匯出董事會報告</button>
+    </header>
+
+    <section class="grid md:grid-cols-4 gap-4 pb-8">
+      <div class="panel p-6">
+        <div class="text-xs opacity-50 mb-3">本月營收</div>
+        <div class="mono text-3xl font-bold">$8.42M</div>
+        <div class="mono text-xs up mt-2">▲ 12.4% 較上月</div>
+      </div>
+      <div class="panel p-6">
+        <div class="text-xs opacity-50 mb-3">毛利率</div>
+        <div class="mono text-3xl font-bold">61.3%</div>
+        <div class="mono text-xs up mt-2">▲ 2.1 pt</div>
+      </div>
+      <div class="panel p-6">
+        <div class="text-xs opacity-50 mb-3">客戶流失率</div>
+        <div class="mono text-3xl font-bold">1.8%</div>
+        <div class="mono text-xs down mt-2">▼ 0.3 pt 惡化</div>
+      </div>
+      <div class="panel p-6">
+        <div class="text-xs opacity-50 mb-3">現金儲備</div>
+        <div class="mono text-3xl font-bold">$21.6M</div>
+        <div class="mono text-xs opacity-60 mt-2">可支撐 14 個月</div>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-[1.3fr_1fr] gap-4 pb-8">
+      <div class="panel p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div class="sora font-semibold">營收趨勢（近 12 週）</div>
+          <span class="mono text-xs up">年化成長 34%</span>
+        </div>
+        <div class="flex items-end gap-2 h-32">
+          <div class="bar w-full" style="height:40%"></div>
+          <div class="bar w-full" style="height:52%"></div>
+          <div class="bar w-full" style="height:46%"></div>
+          <div class="bar w-full" style="height:60%"></div>
+          <div class="bar w-full" style="height:55%"></div>
+          <div class="bar w-full" style="height:68%"></div>
+          <div class="bar w-full" style="height:64%"></div>
+          <div class="bar w-full" style="height:74%"></div>
+          <div class="bar w-full" style="height:70%"></div>
+          <div class="bar w-full" style="height:82%"></div>
+          <div class="bar w-full" style="height:88%"></div>
+          <div class="bar w-full" style="height:100%; background:linear-gradient(180deg,#60a5fa,#1d4ed8)"></div>
+        </div>
+      </div>
+      <div class="panel p-6">
+        <div class="sora font-semibold mb-5">三大風險警示</div>
+        <ul class="space-y-4 text-sm">
+          <li class="flex justify-between border-b divider pb-3"><span>北區倉儲延遲</span><span class="down mono text-xs">高</span></li>
+          <li class="flex justify-between border-b divider pb-3"><span>關鍵供應商合約到期</span><span class="mono text-xs" style="color:#eab308">中</span></li>
+          <li class="flex justify-between pb-1"><span>海外匯率波動</span><span class="mono text-xs" style="color:#eab308">中</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel p-6 mb-12 overflow-x-auto">
+      <div class="sora font-semibold mb-4">事業線表現</div>
+      <table class="w-full text-sm min-w-[560px]">
+        <thead>
+          <tr class="text-left opacity-50 text-xs border-b divider">
+            <th class="pb-3">事業線</th>
+            <th class="pb-3 text-right">本月營收</th>
+            <th class="pb-3 text-right">目標達成率</th>
+            <th class="pb-3 text-right">年增率</th>
+          </tr>
+        </thead>
+        <tbody class="mono">
+          <tr class="border-b divider"><td class="py-3">企業雲端服務</td><td class="text-right">$3.12M</td><td class="text-right">104%</td><td class="text-right up">+22%</td></tr>
+          <tr class="border-b divider"><td class="py-3">零售通路</td><td class="text-right">$2.08M</td><td class="text-right">91%</td><td class="text-right up">+8%</td></tr>
+          <tr class="border-b divider"><td class="py-3">海外事業部</td><td class="text-right">$1.74M</td><td class="text-right">78%</td><td class="text-right down">-4%</td></tr>
+          <tr><td class="py-3">顧問服務</td><td class="text-right">$1.48M</td><td class="text-right">112%</td><td class="text-right up">+31%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+</body>
+</html>

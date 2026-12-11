@@ -22,6 +22,11 @@
 
 ## 紀錄（每輪追加，最新在上）
 
+### 2026-12-11（6 個，#01–06）
+- 本輪開工前用 `curl -s -m 10` 測試三個 host：Firebase（`b-battle-580b5-default-rtdb.firebaseio.com/uigallery.json`）回 HTTP code `000`（連線失敗，agent-proxy 回報 `connect_rejected` HTTP 403，此 session 網路設定不允許該 host）；Telegram（`api.telegram.org/bot.../getMe`）同樣 `connect_rejected` HTTP 403；GitHub（`api.github.com/repos/weiwei0607/ui-daily`）回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致，非暫時性問題，無法讀取上一批（12-10）按讚結果，沿用「已確認偏好」規則生成本輪；Telegram 改走系統 PushNotification 管道補發通知。畫廊頁內的 ❤️ fetch 邏輯仍完整保留，僅本容器對外連線被擋，不影響韡寧瀏覽器端實際點讚。
+- 發布方式：沿用 2026-12-09/12-10 的結論，`publish.py` 的 urllib 直打 GitHub Git Data API 在本環境會被 egress proxy 擋下，故本輪直接用容器內已設定好憑證的 `git add && git commit && git push -u origin master` 完成發布，未再嘗試 `publish.py`。
+- 本輪選的 6 個風格刻意避開最近 3 天（12-08、12-09、12-10）用過的方向，跨 A/C/D 組選取：#03 Glassmorphism（雲隙 Nebula，Zen Maru Gothic+Quicksand 圓體）、#42 Organic Biophilic（森語 Terra，Cormorant Garamond+LXGW WenKai TC 毛筆楷體營造自然手寫感）、#41 Cyberpunk（夜城競技場，Orbitron+Share Tech Mono 霓虹）、#56 E-Ink/Paper（紙隙 Paperly，Newsreader+Noto Serif TC 報紙襯線，呼應她明講 Swiss/編輯風要報紙體的偏好）、#30 Executive Summary Dashboard（北辰 Northstar，改用 Sora+JetBrains Mono 取代慣用的 Inter，避免「每個都 Inter」）、#44 Memphis Revival（怪奇工作室，Archivo Black+Poppins 粗展示字）。六個字體組合全不重複、全避開 Inter/Helvetica 當主字體。
+
 ### 2026-12-10（6 個，#01–06）
 - 本輪開工前用 `curl -s -m 10` 測試三個 host：Firebase（`b-battle-580b5-default-rtdb.firebaseio.com/uigallery.json`）回 HTTP code `000`（連線失敗，agent-proxy 回報 `connect_rejected` HTTP 403，此 session 網路設定不允許該 host）；Telegram（`api.telegram.org/bot.../getMe`）同樣 `connect_rejected` HTTP 403；GitHub（`api.github.com/repos/weiwei0607/ui-daily`）回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致，非暫時性問題，無法讀取上一批（12-09）按讚結果，沿用「已確認偏好」規則生成本輪；Telegram 改走系統 PushNotification 管道補發通知。畫廊頁內的 ❤️ fetch 邏輯仍完整保留，僅本容器對外連線被擋，不影響韡寧瀏覽器端實際點讚。
 - 發布方式：沿用 2026-12-09 的結論，`publish.py` 的 urllib 直打 GitHub Git Data API 在本環境會被 egress proxy 擋下，故本輪直接用容器內已設定好憑證的 `git add && git commit && git push -u origin master` 完成發布，未再嘗試 `publish.py`。
