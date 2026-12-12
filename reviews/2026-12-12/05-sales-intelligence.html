@@ -1,0 +1,164 @@
+<!-- style #37 Sales Intelligence -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>業績羅盤 SalesCompass</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Lexend','Noto Sans TC',sans-serif; background:#f4f5f7; color:#1a1d29; }
+  .mono{ font-family:'Space Mono',monospace; }
+  .card{ background:#fff; border:1px solid #e4e6ec; border-radius:14px; box-shadow: 0 1px 2px rgba(20,20,40,0.04); }
+  .bar-fill{ transition: width 1s ease; }
+  .avatar{ width:34px; height:34px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; font-size:13px; }
+</style>
+</head>
+<body class="min-h-screen">
+<div class="max-w-6xl mx-auto px-5 py-8">
+
+  <header class="flex flex-wrap items-center justify-between gap-4 mb-7">
+    <div>
+      <p class="font-extrabold text-2xl">業績羅盤 <span class="text-indigo-600">SalesCompass</span></p>
+      <p class="text-sm text-gray-500 mt-1">2026 年第四季 · 企業方案銷售團隊</p>
+    </div>
+    <div class="flex gap-2">
+      <span class="card px-4 py-2 text-sm font-semibold">Q4 目標 <span class="mono text-indigo-600">NT$ 48,000,000</span></span>
+      <button class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">匯出週報</button>
+    </div>
+  </header>
+
+  <section class="grid md:grid-cols-4 gap-4 mb-7">
+    <div class="card p-5">
+      <p class="text-sm text-gray-500 mb-2">本季已成交</p>
+      <p class="mono text-2xl font-bold">NT$ 31.6M</p>
+      <div class="w-full h-2 bg-gray-100 rounded-full mt-3 overflow-hidden">
+        <div class="bar-fill h-full bg-indigo-500 rounded-full" style="width:0%" data-target="66"></div>
+      </div>
+      <p class="text-xs text-gray-500 mt-2">達標 66%</p>
+    </div>
+    <div class="card p-5">
+      <p class="text-sm text-gray-500 mb-2">進行中商機</p>
+      <p class="mono text-2xl font-bold">87 <span class="text-base font-normal text-gray-500">筆</span></p>
+      <p class="text-xs text-emerald-600 mt-3">▲ 12 筆 較上週新增</p>
+    </div>
+    <div class="card p-5">
+      <p class="text-sm text-gray-500 mb-2">平均成交週期</p>
+      <p class="mono text-2xl font-bold">24 <span class="text-base font-normal text-gray-500">天</span></p>
+      <p class="text-xs text-rose-500 mt-3">▼ 比目標慢 3 天</p>
+    </div>
+    <div class="card p-5">
+      <p class="text-sm text-gray-500 mb-2">本月新客戶</p>
+      <p class="mono text-2xl font-bold">19</p>
+      <p class="text-xs text-emerald-600 mt-3">▲ 21% 較上月</p>
+    </div>
+  </section>
+
+  <section class="grid lg:grid-cols-3 gap-5 mb-7">
+    <div class="card p-6 lg:col-span-2">
+      <p class="font-semibold mb-5">銷售管線 · 各階段商機金額</p>
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-sm mb-1.5"><span>初步接觸</span><span class="mono text-gray-500">NT$ 18.2M · 41 筆</span></div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden"><div class="bar-fill h-full bg-sky-400 rounded-full" style="width:0%" data-target="100"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1.5"><span>需求確認</span><span class="mono text-gray-500">NT$ 12.4M · 23 筆</span></div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden"><div class="bar-fill h-full bg-indigo-400 rounded-full" style="width:0%" data-target="68"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1.5"><span>提案報價</span><span class="mono text-gray-500">NT$ 7.9M · 14 筆</span></div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden"><div class="bar-fill h-full bg-violet-400 rounded-full" style="width:0%" data-target="43"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1.5"><span>最終議約</span><span class="mono text-gray-500">NT$ 4.1M · 9 筆</span></div>
+          <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden"><div class="bar-fill h-full bg-amber-400 rounded-full" style="width:0%" data-target="22"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6">
+      <p class="font-semibold mb-5">本月業績排行榜</p>
+      <ul class="space-y-4">
+        <li class="flex items-center gap-3">
+          <span class="mono text-sm text-gray-400 w-4">1</span>
+          <div class="avatar bg-indigo-500">何</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium">何柏翰</p>
+            <p class="text-xs text-gray-500">達成率 142%</p>
+          </div>
+          <span class="mono text-sm font-semibold">NT$ 6.8M</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="mono text-sm text-gray-400 w-4">2</span>
+          <div class="avatar bg-emerald-500">蔡</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium">蔡詠晴</p>
+            <p class="text-xs text-gray-500">達成率 128%</p>
+          </div>
+          <span class="mono text-sm font-semibold">NT$ 5.9M</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="mono text-sm text-gray-400 w-4">3</span>
+          <div class="avatar bg-amber-500">周</div>
+          <div class="flex-1">
+            <p class="text-sm font-medium">周立德</p>
+            <p class="text-xs text-gray-500">達成率 101%</p>
+          </div>
+          <span class="mono text-sm font-semibold">NT$ 4.7M</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card p-6">
+    <p class="font-semibold mb-5">即將到期的商機</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm min-w-[560px]">
+        <thead>
+          <tr class="text-left text-gray-500 border-b">
+            <th class="py-2 pr-4 font-medium">客戶</th>
+            <th class="py-2 pr-4 font-medium">負責業務</th>
+            <th class="py-2 pr-4 font-medium">預估金額</th>
+            <th class="py-2 pr-4 font-medium">預計結案</th>
+            <th class="py-2 pr-4 font-medium">成交機率</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-gray-100">
+            <td class="py-3 pr-4 font-medium">晨耘生技股份有限公司</td>
+            <td class="py-3 pr-4">何柏翰</td>
+            <td class="mono py-3 pr-4">NT$ 2,400,000</td>
+            <td class="py-3 pr-4">12/18</td>
+            <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-xs font-medium">高 · 80%</span></td>
+          </tr>
+          <tr class="border-b border-gray-100">
+            <td class="py-3 pr-4 font-medium">星圖物流有限公司</td>
+            <td class="py-3 pr-4">蔡詠晴</td>
+            <td class="mono py-3 pr-4">NT$ 1,150,000</td>
+            <td class="py-3 pr-4">12/22</td>
+            <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-xs font-medium">中 · 55%</span></td>
+          </tr>
+          <tr>
+            <td class="py-3 pr-4 font-medium">穩健會計師事務所</td>
+            <td class="py-3 pr-4">周立德</td>
+            <td class="mono py-3 pr-4">NT$ 680,000</td>
+            <td class="py-3 pr-4">12/30</td>
+            <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-xs font-medium">低 · 30%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  document.querySelectorAll('.bar-fill').forEach(el => {
+    requestAnimationFrame(() => { el.style.width = el.dataset.target + '%'; });
+  });
+</script>
+</body>
+</html>

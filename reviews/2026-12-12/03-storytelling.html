@@ -1,0 +1,115 @@
+<!-- style #27 Storytelling -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山里的燈 · 一盞燈，一間教室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Newsreader','Noto Serif TC',serif;
+    background:#f7f3ec; color:#2c2620;
+  }
+  .chapter{
+    min-height: 92vh;
+    display:flex; align-items:center;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .chapter::before{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(20,16,12,.55), rgba(20,16,12,.75));
+  }
+  .chapter .inner{ position:relative; z-index:2; }
+  .ch1{ background-image: linear-gradient(160deg,#2b2420,#4a3b2d); }
+  .ch2{ background-image: linear-gradient(160deg,#1f2b28,#3a4a3f); }
+  .ch3{ background-image: linear-gradient(160deg,#241f2b,#3d3448); }
+  .serif-num{
+    font-family:'Newsreader',serif; font-style:italic; opacity:.5;
+  }
+  .drop::first-letter{
+    font-size: 3.4em; float:left; line-height:.8; padding-right:.1em;
+    font-family:'Noto Serif TC',serif; font-weight:700;
+  }
+  .lamp{ animation: flicker 4s ease-in-out infinite; }
+  @keyframes flicker{ 0%,100%{opacity:1;} 50%{opacity:.75;} }
+  .fade-up{ opacity:0; transform: translateY(24px); transition: all .8s ease; }
+  .fade-up.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<section class="chapter ch1">
+  <div class="inner max-w-3xl mx-auto px-6 text-center text-[#f3ecdf]">
+    <p class="serif-num text-xl mb-4">第一章</p>
+    <h1 class="text-4xl md:text-6xl font-semibold mb-6 leading-tight">山里的燈</h1>
+    <p class="text-lg md:text-xl opacity-90 leading-relaxed">
+      在海拔一千二百公尺的那所小學，天黑以後，只有一間教室的燈還亮著。
+    </p>
+    <p class="mt-10 text-sm tracking-widest opacity-70">向下捲動，開始這段路</p>
+    <p class="lamp text-3xl mt-2">💡</p>
+  </div>
+</section>
+
+<section class="chapter ch2">
+  <div class="inner max-w-3xl mx-auto px-6 text-[#eef3ec]">
+    <p class="serif-num text-xl mb-4 fade-up">第二章</p>
+    <h2 class="text-3xl md:text-5xl font-semibold mb-8 fade-up">走三小時山路，只為了交作業</h2>
+    <p class="drop text-lg md:text-xl leading-relaxed mb-6 fade-up">
+      翠妹每天放學後要走三個小時山路才能回到家，沒有路燈，沒有訊號，
+      作業本是在手電筒下完成的。她的夢想很小，只是想要一盞不會沒電的燈。
+      教師林老師說，班上十一個孩子裡，有七個和翠妹一樣。
+    </p>
+    <p class="text-lg leading-relaxed opacity-90 fade-up">
+      去年冬天，我們在這所小學裝設了第一套太陽能照明系統。
+      今年，還有六所山區小學在等待同樣的光。
+    </p>
+  </div>
+</section>
+
+<section class="chapter ch3">
+  <div class="inner max-w-3xl mx-auto px-6 text-[#efe9f2]">
+    <p class="serif-num text-xl mb-4 fade-up">第三章</p>
+    <h2 class="text-3xl md:text-5xl font-semibold mb-8 fade-up">你的一份支持，是山里的一盞燈</h2>
+    <p class="drop text-lg leading-relaxed mb-10 fade-up">
+      每新台幣 1,200 元，可以為一間教室裝設一盞太陽能閱讀燈，供電超過六年。
+      我們不募一次性的感動，我們募長期的光。
+    </p>
+    <div class="grid sm:grid-cols-3 gap-4 mb-10 fade-up">
+      <div class="border border-[#d8c9b0]/40 rounded-lg p-5 text-center">
+        <p class="text-3xl font-semibold mb-1">1,200</p>
+        <p class="text-sm opacity-70">一盞燈</p>
+      </div>
+      <div class="border border-[#d8c9b0]/40 rounded-lg p-5 text-center">
+        <p class="text-3xl font-semibold mb-1">6,000</p>
+        <p class="text-sm opacity-70">一間教室全照明</p>
+      </div>
+      <div class="border border-[#d8c9b0]/40 rounded-lg p-5 text-center">
+        <p class="text-3xl font-semibold mb-1">36,000</p>
+        <p class="text-sm opacity-70">一所學校全年供電</p>
+      </div>
+    </div>
+    <div class="text-center fade-up">
+      <a href="#" class="inline-block border-b-2 border-[#efe9f2] pb-1 text-xl hover:opacity-70">成為山里的一盞燈 →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[#f7f3ec] py-10 text-center text-sm text-[#7a6f5f]">
+  山里的燈 MountainLight 教育關懷協會 · 立案字號 108 字第 00231 號
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.2 });
+  items.forEach(i => obs.observe(i));
+</script>
+</body>
+</html>

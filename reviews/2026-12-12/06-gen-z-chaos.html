@@ -1,0 +1,120 @@
+<!-- style #57 Gen Z Chaos -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>迷因罐 MemeJar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','Space Mono',monospace;
+    background:#fef9ec;
+    background-image: radial-gradient(circle at 10% 10%, #ffe08a33 0, transparent 40%),
+                       radial-gradient(circle at 90% 20%, #7ee8d833 0, transparent 40%);
+    color:#1a1a1a;
+    overflow-x:hidden;
+  }
+  .display{ font-family:'Archivo Black',sans-serif; }
+  .mono{ font-family:'Space Mono',monospace; }
+  .sticker{
+    border:3px solid #111; border-radius:16px;
+    box-shadow: 6px 6px 0 #111;
+    background:#fff;
+  }
+  .tilt-1{ transform: rotate(-3deg); }
+  .tilt-2{ transform: rotate(2deg); }
+  .tilt-3{ transform: rotate(-1.5deg); }
+  .dashed-border{ border: 3px dashed #111; }
+  .marquee-wrap{ overflow:hidden; white-space:nowrap; }
+  .marquee{ display:inline-block; animation: scroll 14s linear infinite; }
+  @keyframes scroll{ 0%{ transform: translateX(0); } 100%{ transform: translateX(-50%); } }
+  .wiggle:hover{ animation: wiggle .3s ease-in-out; }
+  @keyframes wiggle{ 0%,100%{transform:rotate(0);} 25%{transform:rotate(-4deg);} 75%{transform:rotate(4deg);} }
+  .blob{ clip-path: polygon(20% 0%, 80% 0%, 100% 30%, 100% 70%, 80% 100%, 20% 100%, 0% 70%, 0% 30%); }
+  .chip{ border:2px solid #111; border-radius:999px; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="bg-black text-white py-2 marquee-wrap">
+  <div class="marquee display text-sm tracking-wide">
+    🔥 今日熱門迷因 +328% ・ 罐子已滿貨 97% ・ 新梗來囉別眨眼 ・ 🔥 今日熱門迷因 +328% ・ 罐子已滿貨 97% ・ 新梗來囉別眨眼 ・ &nbsp;
+  </div>
+</div>
+
+<header class="max-w-5xl mx-auto px-5 py-6 flex items-center justify-between">
+  <p class="display text-2xl tilt-1">迷因罐<span class="mono text-sm align-top">™</span></p>
+  <button class="sticker px-4 py-2 display text-xs tilt-2 wiggle bg-[#ffe066]">貼一個梗 +</button>
+</header>
+
+<main class="max-w-5xl mx-auto px-5">
+
+  <section class="relative mb-14 py-10">
+    <div class="sticker tilt-1 chip absolute -top-4 left-6 px-3 py-1 display text-[10px] bg-[#7ee8d8] hidden md:block">#已失控</div>
+    <h1 class="display text-4xl md:text-6xl leading-[1.05] mb-5">
+      梗圖是這樣<br>
+      <span class="bg-[#ff6b6b] px-2 tilt-2 inline-block">長出來的</span>
+    </h1>
+    <p class="mono text-sm md:text-base max-w-md mb-6 bg-white dashed-border p-3 tilt-1 inline-block">
+      把你今天最廢的瞬間丟進罐子，讓全世界一起笑到缺氧。零審核、零修圖、純粹亂來。
+    </p>
+    <div class="flex gap-3 flex-wrap">
+      <button class="sticker display text-sm px-5 py-3 bg-[#4ecdc4] wiggle">立刻加入罐子</button>
+      <button class="sticker display text-sm px-5 py-3 bg-white wiggle">先看看再說</button>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-3 gap-6 mb-14">
+    <article class="sticker p-4 tilt-2">
+      <div class="blob h-32 bg-[#ffe066] mb-3 flex items-center justify-center display text-3xl">😭</div>
+      <p class="display text-sm mb-1">週一早上九點</p>
+      <p class="mono text-xs text-gray-600">按讚 2.1k ・ 已被截圖 4 次</p>
+    </article>
+    <article class="sticker p-4 tilt-1" style="transform:rotate(1deg)">
+      <div class="blob h-32 bg-[#7ee8d8] mb-3 flex items-center justify-center display text-3xl">🫠</div>
+      <p class="display text-sm mb-1">老闆說「開個會就好」</p>
+      <p class="mono text-xs text-gray-600">按讚 5.6k ・ 本週冠軍</p>
+    </article>
+    <article class="sticker p-4 tilt-3">
+      <div class="blob h-32 bg-[#ff9ec4] mb-3 flex items-center justify-center display text-3xl">💀</div>
+      <p class="display text-sm mb-1">看到帳單的瞬間</p>
+      <p class="mono text-xs text-gray-600">按讚 1.8k ・ 持續發酵中</p>
+    </article>
+  </section>
+
+  <section class="sticker p-6 md:p-8 mb-14 tilt-1" style="transform:rotate(-0.6deg)">
+    <p class="display text-xl mb-5">罐子裝了多少？</p>
+    <div class="grid grid-cols-3 gap-4 text-center">
+      <div>
+        <p class="display text-3xl md:text-4xl">48.2K</p>
+        <p class="mono text-xs text-gray-600">梗圖總數</p>
+      </div>
+      <div>
+        <p class="display text-3xl md:text-4xl">912</p>
+        <p class="mono text-xs text-gray-600">今天新增</p>
+      </div>
+      <div>
+        <p class="display text-3xl md:text-4xl">97%</p>
+        <p class="mono text-xs text-gray-600">罐子容量</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="text-center mb-14">
+    <h2 class="display text-2xl md:text-3xl mb-4 tilt-2 inline-block">別想太多，丟進去就對了</h2>
+    <div>
+      <button class="sticker display text-base px-8 py-4 bg-[#ff6b6b] wiggle">貼上我的梗</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dashed-border border-b-0 border-x-0 py-6 text-center mono text-xs text-gray-500">
+  迷因罐 MemeJar ・ 本罐內容純屬亂來，不負任何責任
+</footer>
+
+</body>
+</html>

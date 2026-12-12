@@ -1,0 +1,174 @@
+<!-- style #08 Accessible / Ethical -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>康橋電子報 · 高齡友善閱讀</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#ffffff; --blue:#0052a3; --red:#b00020; --line:#0a0a0a;
+  }
+  * { font-family: 'Atkinson Hyperlegible', 'Noto Sans TC', sans-serif; }
+  body{ background:var(--paper); color:var(--ink); }
+  .big-mode{ font-size:1.25em; line-height:1.9; }
+  a, button{ text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline: 4px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .skip-link{
+    position:absolute; left:-9999px; top:0; background:var(--blue); color:#fff;
+    padding:12px 20px; z-index:100; font-weight:700;
+  }
+  .skip-link:focus{ left:12px; top:12px; }
+  .hi-card{ border:3px solid var(--ink); }
+  .btn-primary{
+    background:var(--blue); color:#fff; border:3px solid var(--blue);
+  }
+  .btn-primary:hover{ background:#003d7a; }
+  .btn-outline{
+    background:#fff; color:var(--ink); border:3px solid var(--ink);
+  }
+  .btn-outline:hover{ background:#f0f0f0; }
+  .tag-urgent{ background:var(--red); color:#fff; }
+  .underline-link{ text-decoration: underline; text-decoration-thickness: 2px; }
+</style>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="skip-link">跳到主要內容</a>
+
+<header class="border-b-[3px] border-black bg-white sticky top-0 z-40">
+  <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center font-black text-lg">康</div>
+      <div>
+        <p class="font-black text-xl leading-none">康橋電子報</p>
+        <p class="text-sm font-bold text-[--blue]">高齡友善 · 無障礙閱讀</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="toggleSize" aria-pressed="false"
+        class="btn-outline font-bold px-4 py-2 rounded-lg text-base">
+        <span aria-hidden="true">🔎</span> 放大文字
+      </button>
+      <button id="toggleContrast" aria-pressed="false"
+        class="btn-outline font-bold px-4 py-2 rounded-lg text-base hidden sm:inline-flex">
+        <span aria-hidden="true">◐</span> 反白模式
+      </button>
+    </div>
+  </div>
+  <nav aria-label="主要導覽" class="max-w-5xl mx-auto px-5 pb-3 flex gap-6 text-base font-bold overflow-x-auto">
+    <a href="#main" class="underline-link">今日要聞</a>
+    <a href="#health" class="underline-link">健康資訊</a>
+    <a href="#service" class="underline-link">福利補助</a>
+    <a href="#contact" class="underline-link">聯絡客服</a>
+  </nav>
+</header>
+
+<main id="main" class="max-w-5xl mx-auto px-5 py-10" tabindex="-1">
+
+  <section class="hi-card rounded-2xl p-6 md:p-8 mb-8 bg-white" aria-labelledby="hero-title">
+    <p class="tag-urgent inline-block px-3 py-1 rounded font-bold text-sm mb-4">今日公告</p>
+    <h1 id="hero-title" class="text-3xl md:text-4xl font-black mb-4 leading-snug">
+      流感疫苗已到貨，65 歲以上長者免費接種
+    </h1>
+    <p class="text-lg leading-relaxed mb-6">
+      自 12 月 15 日起，全市 42 間合約診所皆可免掛號費接種。建議攜帶健保卡與身分證，
+      並於接種後在現場休息 15 分鐘，確認無不適反應再離開。
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="#service" class="btn-primary font-bold px-6 py-3 rounded-lg text-lg inline-block">
+        查詢附近接種診所 →
+      </a>
+      <a href="#contact" class="btn-outline font-bold px-6 py-3 rounded-lg text-lg inline-block">
+        聽語音版說明
+      </a>
+    </div>
+  </section>
+
+  <section id="health" class="mb-10" aria-labelledby="health-title">
+    <h2 id="health-title" class="text-2xl font-black mb-5 border-b-[3px] border-black pb-2">健康資訊</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <article class="hi-card rounded-xl p-5 bg-white">
+        <h3 class="text-xl font-bold mb-2">冬天血壓容易波動，三件事要記住</h3>
+        <p class="text-base leading-relaxed mb-3">
+          氣溫下降時血管會收縮，量血壓前請先靜坐 5 分鐘，並固定在早上起床後、睡前各量一次，
+          數值記錄下來，回診時交給醫師參考。
+        </p>
+        <a href="#" class="underline-link font-bold text-[--blue] text-base">閱讀完整文章 →</a>
+      </article>
+      <article class="hi-card rounded-xl p-5 bg-white">
+        <h3 class="text-xl font-bold mb-2">在家防跌倒：浴室可以怎麼改</h3>
+        <p class="text-base leading-relaxed mb-3">
+          加裝扶手、鋪設防滑墊、保持地面乾燥，是三個最有效也最便宜的方法。
+          部分縣市補助最高 3000 元，申請方式請看下方福利補助。
+        </p>
+        <a href="#" class="underline-link font-bold text-[--blue] text-base">閱讀完整文章 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="service" class="mb-10" aria-labelledby="service-title">
+    <h2 id="service-title" class="text-2xl font-black mb-5 border-b-[3px] border-black pb-2">福利補助申請</h2>
+    <ul class="space-y-4">
+      <li class="hi-card rounded-xl p-5 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="font-bold text-lg">居家無障礙設施改善補助</p>
+          <p class="text-base">最高補助 3 萬元，申請期限至 2027 年 1 月 31 日</p>
+        </div>
+        <a href="#" class="btn-primary font-bold px-5 py-2.5 rounded-lg text-base text-center whitespace-nowrap">我要申請</a>
+      </li>
+      <li class="hi-card rounded-xl p-5 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="font-bold text-lg">老年共餐與送餐服務</p>
+          <p class="text-base">每週一至五供餐，長期請假可提前取消</p>
+        </div>
+        <a href="#" class="btn-primary font-bold px-5 py-2.5 rounded-lg text-base text-center whitespace-nowrap">我要申請</a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" class="hi-card rounded-2xl p-6 md:p-8 bg-white" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="text-2xl font-black mb-4">需要協助？</h2>
+    <p class="text-lg leading-relaxed mb-5">
+      客服專線每日上午 8 點至晚上 8 點提供真人服務，也可以請家人協助線上申請。
+    </p>
+    <div class="flex flex-wrap gap-4 items-center">
+      <p class="text-3xl font-black text-[--blue]">0800-123-456</p>
+      <button class="btn-outline font-bold px-5 py-2.5 rounded-lg text-base">播放服務說明語音</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t-[3px] border-black mt-10">
+  <div class="max-w-5xl mx-auto px-5 py-6 text-base font-bold">
+    康橋電子報 · 本頁通過 AAA 對比度檢核 · 支援螢幕閱讀器與鍵盤導覽
+  </div>
+</footer>
+
+<script>
+  const sizeBtn = document.getElementById('toggleSize');
+  sizeBtn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('big-mode');
+    sizeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    sizeBtn.innerHTML = on ? '<span aria-hidden="true">🔎</span> 恢復原大小' : '<span aria-hidden="true">🔎</span> 放大文字';
+  });
+  const contrastBtn = document.getElementById('toggleContrast');
+  contrastBtn.addEventListener('click', () => {
+    const on = document.documentElement.classList.toggle('invert-mode');
+    contrastBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) {
+      document.body.style.filter = 'invert(1) hue-rotate(180deg)';
+    } else {
+      document.body.style.filter = 'none';
+    }
+  });
+</script>
+</body>
+</html>

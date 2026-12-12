@@ -1,0 +1,153 @@
+<!-- style #28 Data-Dense Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倉動 WareFlow · 倉儲營運戰情室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Figtree','Noto Sans TC',sans-serif; background:#0f1115; color:#e6e8ec; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .panel{ background:#161922; border:1px solid #262b36; border-radius:12px; }
+  .up{ color:#34d399; } .down{ color:#f87171; }
+  .divider{ border-color:#262b36; }
+  .scrollbar-thin::-webkit-scrollbar{ height:6px; width:6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb{ background:#2a2f3b; border-radius:3px; }
+  .heat-0{background:#1a2332;} .heat-1{background:#1e3a52;} .heat-2{background:#1b5276;}
+  .heat-3{background:#1f7aab;} .heat-4{background:#29b6d8;}
+  .pulse-dot{ animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1;} 50%{ opacity:.35;} }
+</style>
+</head>
+<body class="min-h-screen">
+<div class="flex">
+
+  <aside class="w-56 shrink-0 border-r divider p-5 hidden md:block">
+    <p class="font-extrabold text-lg mb-8">倉動 <span class="text-[#38bdf8]">WareFlow</span></p>
+    <nav class="space-y-1 text-sm">
+      <a href="#" class="block px-3 py-2 rounded bg-[#1c2230] text-white font-semibold">營運總覽</a>
+      <a href="#" class="block px-3 py-2 rounded text-[#9aa2b1] hover:bg-[#1c2230]">庫位監控</a>
+      <a href="#" class="block px-3 py-2 rounded text-[#9aa2b1] hover:bg-[#1c2230]">揀貨效率</a>
+      <a href="#" class="block px-3 py-2 rounded text-[#9aa2b1] hover:bg-[#1c2230]">異常事件</a>
+      <a href="#" class="block px-3 py-2 rounded text-[#9aa2b1] hover:bg-[#1c2230]">報表中心</a>
+    </nav>
+    <div class="mt-10 panel p-4">
+      <p class="mono text-xs text-[#9aa2b1] mb-1">系統狀態</p>
+      <p class="flex items-center gap-2 text-sm font-semibold text-[#34d399]">
+        <span class="w-2 h-2 rounded-full bg-[#34d399] pulse-dot"></span> 全倉正常運作
+      </p>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-5 md:p-7">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-xl font-extrabold">桃園三號倉 · 即時營運總覽</h1>
+        <p class="mono text-xs text-[#9aa2b1] mt-1">最後更新 2026-12-12 14:32:08 · 每 30 秒自動刷新</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="panel px-3 py-1.5 text-xs font-semibold text-[#9aa2b1]">今日</button>
+        <button class="px-3 py-1.5 text-xs font-semibold bg-[#1c2230] rounded-[12px] border border-[#38bdf8] text-[#38bdf8]">本週</button>
+        <button class="panel px-3 py-1.5 text-xs font-semibold text-[#9aa2b1]">本月</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="panel p-4">
+        <p class="text-xs text-[#9aa2b1] mb-2">今日出貨訂單</p>
+        <p class="mono text-2xl font-bold">4,821</p>
+        <p class="text-xs up mt-1">▲ 6.2% 較昨日</p>
+      </div>
+      <div class="panel p-4">
+        <p class="text-xs text-[#9aa2b1] mb-2">揀貨正確率</p>
+        <p class="mono text-2xl font-bold">99.41<span class="text-base">%</span></p>
+        <p class="text-xs up mt-1">▲ 0.08pt</p>
+      </div>
+      <div class="panel p-4">
+        <p class="text-xs text-[#9aa2b1] mb-2">平均出貨時效</p>
+        <p class="mono text-2xl font-bold">38<span class="text-base">分</span></p>
+        <p class="text-xs down mt-1">▼ 3 分 較昨日</p>
+      </div>
+      <div class="panel p-4">
+        <p class="text-xs text-[#9aa2b1] mb-2">異常庫位</p>
+        <p class="mono text-2xl font-bold text-[#f87171]">7</p>
+        <p class="text-xs text-[#9aa2b1] mt-1">待人工覆核</p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-5 mb-6">
+      <div class="panel p-5 lg:col-span-2">
+        <p class="text-sm font-semibold mb-4">24 小時出貨量趨勢</p>
+        <svg viewBox="0 0 560 160" class="w-full h-40">
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2"
+            points="0,120 40,110 80,100 120,105 160,80 200,70 240,55 280,60 320,40 360,45 400,30 440,35 480,20 520,25 560,15"/>
+          <polyline fill="none" stroke="#2a2f3b" stroke-width="1" stroke-dasharray="4 4"
+            points="0,140 560,140"/>
+        </svg>
+        <div class="mono flex justify-between text-[11px] text-[#9aa2b1] mt-2">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:59</span>
+        </div>
+      </div>
+      <div class="panel p-5">
+        <p class="text-sm font-semibold mb-4">區域熱力：揀貨密集度</p>
+        <div class="grid grid-cols-6 gap-1">
+          <div id="heatmap" class="grid grid-cols-6 gap-1 col-span-6"></div>
+        </div>
+        <p class="text-[11px] text-[#9aa2b1] mt-3">A 區走道壅塞度最高，建議調派支援人力</p>
+      </div>
+    </div>
+
+    <div class="panel p-5 overflow-x-auto scrollbar-thin">
+      <p class="text-sm font-semibold mb-4">異常事件紀錄</p>
+      <table class="w-full text-sm min-w-[640px]">
+        <thead>
+          <tr class="text-left text-[#9aa2b1] border-b divider">
+            <th class="py-2 pr-4 font-medium">時間</th>
+            <th class="py-2 pr-4 font-medium">庫位</th>
+            <th class="py-2 pr-4 font-medium">類型</th>
+            <th class="py-2 pr-4 font-medium">狀態</th>
+            <th class="py-2 pr-4 font-medium text-right">處理人員</th>
+          </tr>
+        </thead>
+        <tbody class="mono">
+          <tr class="border-b divider/50">
+            <td class="py-2.5 pr-4 text-[#9aa2b1]">14:12:03</td>
+            <td class="py-2.5 pr-4">A-07-R3</td>
+            <td class="py-2.5 pr-4">庫存數量不符</td>
+            <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded bg-[#3b1f1f] text-[#f87171] text-xs">未處理</span></td>
+            <td class="py-2.5 pr-4 text-right">—</td>
+          </tr>
+          <tr class="border-b divider/50">
+            <td class="py-2.5 pr-4 text-[#9aa2b1]">13:58:41</td>
+            <td class="py-2.5 pr-4">B-02-R1</td>
+            <td class="py-2.5 pr-4">揀貨機異常停機</td>
+            <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded bg-[#1f3b2a] text-[#34d399] text-xs">已排除</span></td>
+            <td class="py-2.5 pr-4 text-right">陳昱辰</td>
+          </tr>
+          <tr class="border-b divider/50">
+            <td class="py-2.5 pr-4 text-[#9aa2b1]">13:40:17</td>
+            <td class="py-2.5 pr-4">A-11-R5</td>
+            <td class="py-2.5 pr-4">溫控感測偏差</td>
+            <td class="py-2.5 pr-4"><span class="px-2 py-0.5 rounded bg-[#3b331f] text-[#fbbf24] text-xs">處理中</span></td>
+            <td class="py-2.5 pr-4 text-right">林美慧</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+  const hm = document.getElementById('heatmap');
+  const levels = [0,1,2,3,4,1,0,2,3,4,4,3,1,2,3,4,4,3,0,1,2,3,2,1];
+  levels.forEach(l => {
+    const cell = document.createElement('div');
+    cell.className = `heat-${l} h-6 rounded`;
+    hm.appendChild(cell);
+  });
+</script>
+</body>
+</html>
