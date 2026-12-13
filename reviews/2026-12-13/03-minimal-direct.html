@@ -1,0 +1,73 @@
+<!-- style #23 Minimal & Direct -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>速記 QuickNote｜一秒捕捉念頭</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Instrument Sans','Noto Sans TC', sans-serif; background:#efece4; color:#1a1a1a; }
+  .noise{ position:fixed; inset:0; pointer-events:none; opacity:.35; mix-blend-mode:multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+  .hairline{ border-bottom: 1px solid rgba(0,0,0,.12); }
+  input::placeholder{ color: rgba(0,0,0,.35); }
+  .underline-btn{ position:relative; }
+  .underline-btn::after{ content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:#1a1a1a; transition: width .25s ease; }
+  .underline-btn:hover::after{ width:100%; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="noise"></div>
+
+  <header class="hairline flex items-center justify-between px-8 py-6">
+    <span class="font-bold tracking-tight text-lg">速記 QuickNote</span>
+    <span class="text-sm text-black/50">Beta · 限量測試席次</span>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-6">
+    <div class="max-w-xl w-full text-center py-16">
+      <p class="text-sm text-black/45 mb-5 tracking-wide">不用開 App，不用找筆</p>
+      <h1 class="text-[2.6rem] md:text-6xl font-bold leading-[1.08] tracking-tight mb-6">
+        念頭浮現的<br>那一秒，記下來。
+      </h1>
+      <p class="text-black/55 text-base md:text-lg leading-relaxed mb-10 max-w-md mx-auto">
+        速記只做一件事：讓你在三秒內寫下一個念頭，然後自動依時間與語意分類。
+        沒有資料夾、沒有標籤系統、沒有待辦清單的壓力。
+      </p>
+
+      <form class="hairline flex items-center gap-3 pb-3 mb-8 max-w-md mx-auto text-left">
+        <input type="email" placeholder="輸入 email 搶先使用" class="flex-1 bg-transparent outline-none text-base py-2">
+        <button type="submit" class="underline-btn font-semibold text-base whitespace-nowrap">加入候補 →</button>
+      </form>
+
+      <p class="text-xs text-black/40 mb-20">已有 3,214 人加入候補・每週邀請 200 位</p>
+
+      <div class="grid grid-cols-3 gap-8 max-w-md mx-auto text-left">
+        <div>
+          <p class="font-bold text-2xl mb-1">0.3秒</p>
+          <p class="text-xs text-black/50">開啟到可輸入</p>
+        </div>
+        <div>
+          <p class="font-bold text-2xl mb-1">無分類</p>
+          <p class="text-xs text-black/50">自動依語意歸檔</p>
+        </div>
+        <div>
+          <p class="font-bold text-2xl mb-1">一人團隊</p>
+          <p class="text-xs text-black/50">純粹，不做多餘功能</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hairline px-8 py-5 text-xs text-black/40 flex justify-between">
+    <span>© 2026 速記 QuickNote</span>
+    <span>由一位前筆記軟體工程師獨立開發</span>
+  </footer>
+
+</body>
+</html>

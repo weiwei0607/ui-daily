@@ -1,0 +1,159 @@
+<!-- style #16 Micro-interactions -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打卡趣 CheckFun｜讓習慣變好玩</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Plus Jakarta Sans','Noto Sans TC', sans-serif; background:#f6f7fb; color:#1c2030; }
+  .font-display{ font-family:'Plus Jakarta Sans','Noto Sans TC', sans-serif; }
+  .btn-pop{ transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease; }
+  .btn-pop:active{ transform: scale(.92); }
+  .btn-pop:hover{ transform: translateY(-2px); box-shadow: 0 10px 20px -6px rgba(99,102,241,.35); }
+  .chip{ transition: all .2s ease; }
+  .chip:hover{ transform: scale(1.06) rotate(-1deg); }
+  .task-row{ transition: background .2s ease, transform .15s ease; }
+  .task-row:hover{ transform: translateX(4px); }
+  .checkbox{
+    width: 26px; height: 26px; border-radius: 999px; border: 2.5px solid #c7cbe0;
+    position: relative; cursor: pointer; transition: all .25s cubic-bezier(.34,1.56,.64,1);
+    flex-shrink: 0;
+  }
+  .checkbox.done{ background:#6366f1; border-color:#6366f1; transform: scale(1.1); }
+  .checkbox.done::after{
+    content:'✓'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:white; font-size:14px; font-weight:800;
+  }
+  .ripple{ position:relative; overflow:hidden; }
+  .ripple::after{
+    content:''; position:absolute; width:0; height:0; border-radius:50%;
+    background: rgba(99,102,241,.3); top:50%; left:50%; transform: translate(-50%,-50%);
+    transition: width .5s ease, height .5s ease;
+  }
+  .ripple:active::after{ width: 220px; height: 220px; }
+  .streak-dot{ transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
+  .streak-dot:hover{ transform: scale(1.3) translateY(-3px); }
+  .wobble:hover{ animation: wobble .5s ease; }
+  @keyframes wobble{ 0%,100%{transform:rotate(0)} 25%{transform:rotate(-4deg)} 75%{transform:rotate(4deg)} }
+  .progress-fill{ transition: width 1s cubic-bezier(.22,1,.36,1); }
+  .toast{
+    animation: slideUp .4s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes slideUp{ from{ opacity:0; transform: translateY(20px);} to{ opacity:1; transform: translateY(0);} }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="max-w-md mx-auto px-5 py-8">
+
+    <header class="flex items-center justify-between mb-8">
+      <div>
+        <p class="text-sm text-gray-400">早安，小羽 👋</p>
+        <h1 class="font-display text-2xl font-extrabold text-[#1c2030]">打卡趣</h1>
+      </div>
+      <div class="wobble w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-xl cursor-pointer shadow-lg shadow-indigo-200">
+        🔥
+      </div>
+    </header>
+
+    <div class="bg-white rounded-3xl p-6 mb-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <p class="font-display font-bold text-lg">本週連續紀錄</p>
+        <span class="chip bg-orange-100 text-orange-600 text-xs font-bold px-3 py-1 rounded-full cursor-default">12 天連勝</span>
+      </div>
+      <div class="flex justify-between gap-2">
+        <div class="text-center flex-1" id="d0"><div class="streak-dot w-9 h-9 rounded-full bg-indigo-500 mx-auto mb-1 flex items-center justify-center text-white text-xs font-bold cursor-pointer">✓</div><p class="text-[11px] text-gray-400">一</p></div>
+        <div class="text-center flex-1"><div class="streak-dot w-9 h-9 rounded-full bg-indigo-500 mx-auto mb-1 flex items-center justify-center text-white text-xs font-bold cursor-pointer">✓</div><p class="text-[11px] text-gray-400">二</p></div>
+        <div class="text-center flex-1"><div class="streak-dot w-9 h-9 rounded-full bg-indigo-500 mx-auto mb-1 flex items-center justify-center text-white text-xs font-bold cursor-pointer">✓</div><p class="text-[11px] text-gray-400">三</p></div>
+        <div class="text-center flex-1"><div class="streak-dot w-9 h-9 rounded-full bg-indigo-500 mx-auto mb-1 flex items-center justify-center text-white text-xs font-bold cursor-pointer">✓</div><p class="text-[11px] text-gray-400">四</p></div>
+        <div class="text-center flex-1"><div class="streak-dot w-9 h-9 rounded-full bg-indigo-100 mx-auto mb-1 flex items-center justify-center text-indigo-400 text-xs font-bold cursor-pointer">今</div><p class="text-[11px] text-gray-400">五</p></div>
+        <div class="text-center flex-1"><div class="streak-dot w-9 h-9 rounded-full bg-gray-100 mx-auto mb-1 cursor-pointer"></div><p class="text-[11px] text-gray-400">六</p></div>
+        <div class="text-center flex-1"><div class="streak-dot w-9 h-9 rounded-full bg-gray-100 mx-auto mb-1 cursor-pointer"></div><p class="text-[11px] text-gray-400">日</p></div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl p-6 mb-6 shadow-sm">
+      <div class="flex justify-between items-center mb-1">
+        <p class="font-display font-bold">今日目標</p>
+        <p id="progressLabel" class="text-sm text-indigo-500 font-semibold">2 / 4 完成</p>
+      </div>
+      <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden mb-5">
+        <div id="progressBar" class="progress-fill h-full bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full" style="width:50%"></div>
+      </div>
+
+      <div class="space-y-3" id="taskList">
+        <div class="task-row flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50" data-task>
+          <div class="checkbox done"></div>
+          <div class="flex-1">
+            <p class="font-medium line-through text-gray-400">喝 2000ml 水</p>
+          </div>
+          <span class="text-sm">💧</span>
+        </div>
+        <div class="task-row flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50" data-task>
+          <div class="checkbox done"></div>
+          <div class="flex-1">
+            <p class="font-medium line-through text-gray-400">閱讀 20 分鐘</p>
+          </div>
+          <span class="text-sm">📖</span>
+        </div>
+        <div class="task-row flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50" data-task>
+          <div class="checkbox"></div>
+          <div class="flex-1">
+            <p class="font-medium">做 15 分鐘拉筋</p>
+          </div>
+          <span class="text-sm">🧘</span>
+        </div>
+        <div class="task-row flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50" data-task>
+          <div class="checkbox"></div>
+          <div class="flex-1">
+            <p class="font-medium">寫下三件感謝的事</p>
+          </div>
+          <span class="text-sm">✍️</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="ripple btn-pop w-full bg-[#1c2030] text-white font-display font-bold py-4 rounded-2xl">
+      + 新增今日任務
+    </button>
+
+    <div id="toastArea" class="fixed bottom-6 left-1/2 -translate-x-1/2"></div>
+  </div>
+
+<script>
+  const boxes = document.querySelectorAll('[data-task] .checkbox');
+  const progressBar = document.getElementById('progressBar');
+  const progressLabel = document.getElementById('progressLabel');
+  const toastArea = document.getElementById('toastArea');
+
+  function update(){
+    const done = document.querySelectorAll('.checkbox.done').length;
+    const total = boxes.length;
+    progressBar.style.width = (done/total*100) + '%';
+    progressLabel.textContent = done + ' / ' + total + ' 完成';
+  }
+
+  boxes.forEach(box => {
+    box.addEventListener('click', () => {
+      box.classList.toggle('done');
+      const label = box.parentElement.querySelector('p');
+      label.classList.toggle('line-through');
+      label.classList.toggle('text-gray-400');
+      update();
+      if(box.classList.contains('done')){
+        const toast = document.createElement('div');
+        toast.className = 'toast bg-[#1c2030] text-white text-sm px-5 py-2.5 rounded-full shadow-xl whitespace-nowrap mb-2';
+        toast.textContent = '太棒了！再接再厲 ✨';
+        toastArea.appendChild(toast);
+        setTimeout(()=> toast.remove(), 1600);
+      }
+    });
+  });
+</script>
+</body>
+</html>

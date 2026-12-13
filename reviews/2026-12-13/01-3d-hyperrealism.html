@@ -1,0 +1,158 @@
+<!-- style #05 3D / Hyperrealism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>焰曜 FlameJewel｜高級珠寶</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold-1:#f4e5c3; --gold-2:#d4af37; --gold-3:#8a6d1f;
+    --ink:#1c1812; --plum:#2a1a2e;
+  }
+  body{ background: radial-gradient(ellipse at top, #2a1a2e 0%, #140d16 60%, #0a0608 100%); color:#f4e5c3; font-family:'Noto Serif TC', serif; }
+  .font-display{ font-family:'Fraunces', 'Noto Serif TC', serif; }
+  .gold-text{
+    background: linear-gradient(180deg, #fff6d9 0%, #e9c565 25%, #a87a1e 50%, #e9c565 75%, #fff6d9 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.5));
+  }
+  .gem{
+    width: 180px; height: 180px; margin: 0 auto;
+    background: conic-gradient(from 210deg, #ff7eb3, #8a2be2, #4169e1, #00c2d1, #ff7eb3);
+    border-radius: 42% 58% 60% 40% / 48% 42% 58% 52%;
+    box-shadow:
+      inset -20px -20px 40px rgba(255,255,255,.55),
+      inset 20px 20px 50px rgba(0,0,0,.45),
+      0 30px 60px rgba(138,43,226,.35),
+      0 0 80px rgba(212,175,55,.25);
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+  }
+  .gem::after{
+    content:''; position:absolute; top:12%; left:18%; width:30%; height:18%;
+    background: rgba(255,255,255,.85); border-radius:50%; filter: blur(4px);
+  }
+  @keyframes float{ 0%,100%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-14px) rotate(3deg);} }
+  .card3d{
+    background: linear-gradient(160deg, #241a12 0%, #140f0a 100%);
+    border: 1px solid rgba(212,175,55,.35);
+    border-radius: 18px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.08),
+      0 25px 50px -12px rgba(0,0,0,.7),
+      0 0 0 1px rgba(0,0,0,.4);
+    position: relative; overflow: hidden;
+  }
+  .card3d::before{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(120deg, rgba(255,255,255,.06), transparent 40%);
+    pointer-events:none;
+  }
+  .btn-gold{
+    background: linear-gradient(180deg, #f6e3a3 0%, #d4af37 45%, #9c7a1f 100%);
+    box-shadow: 0 10px 25px -8px rgba(212,175,55,.6), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 4px rgba(0,0,0,.25);
+    color:#1c1812; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-gold:hover{ transform: translateY(-3px); box-shadow: 0 16px 32px -8px rgba(212,175,55,.75), inset 0 1px 0 rgba(255,255,255,.7); }
+  .ring-metal{
+    width: 56px; height:56px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff6d9, #d4af37 45%, #6b5213 100%);
+    box-shadow: 0 6px 14px rgba(0,0,0,.5), inset 0 2px 3px rgba(255,255,255,.6);
+  }
+  .divider-gold{ height:2px; background: linear-gradient(90deg, transparent, #d4af37, transparent); }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <header class="flex items-center justify-between px-6 md:px-16 py-6">
+    <div class="font-display text-2xl md:text-3xl gold-text font-semibold tracking-wide">焰曜 FlameJewel</div>
+    <nav class="hidden md:flex gap-8 text-sm text-[#e9c565]/80">
+      <a href="#" class="hover:text-[#f4e5c3]">典藏系列</a>
+      <a href="#" class="hover:text-[#f4e5c3]">訂製服務</a>
+      <a href="#" class="hover:text-[#f4e5c3]">品牌故事</a>
+      <a href="#" class="hover:text-[#f4e5c3]">預約鑑賞</a>
+    </nav>
+    <button class="btn-gold text-sm font-medium px-5 py-2 rounded-full">預約鑑賞</button>
+  </header>
+
+  <section class="px-6 md:px-16 pt-10 md:pt-16 pb-20 grid md:grid-cols-2 gap-14 items-center">
+    <div>
+      <p class="text-[#d4af37] text-sm tracking-[0.3em] mb-4">LIMITED CRAFTSMANSHIP · 限量工藝</p>
+      <h1 class="font-display text-5xl md:text-6xl leading-[1.1] gold-text font-bold mb-6">
+        光，<br>是寶石說的話
+      </h1>
+      <p class="text-[#f4e5c3]/70 text-lg leading-relaxed mb-8 max-w-md">
+        每一顆主石皆經過三十道手工打磨，由焰曜工坊的匠人以傳統鑲嵌技藝封存光線的軌跡，
+        讓珠寶在指尖呼吸、在燭光下流轉成焰。
+      </p>
+      <div class="flex gap-4">
+        <button class="btn-gold px-8 py-3.5 rounded-full font-medium">探索典藏系列</button>
+        <button class="px-8 py-3.5 rounded-full font-medium border border-[#d4af37]/50 text-[#f4e5c3] hover:bg-[#d4af37]/10 transition">預約私人鑑賞</button>
+      </div>
+      <div class="divider-gold mt-12 mb-6"></div>
+      <div class="flex gap-10 text-sm text-[#f4e5c3]/60">
+        <div><p class="font-display text-2xl text-[#f4e5c3]">42</p><p>年工藝傳承</p></div>
+        <div><p class="font-display text-2xl text-[#f4e5c3]">100%</p><p>手工鑲嵌</p></div>
+        <div><p class="font-display text-2xl text-[#f4e5c3]">GIA</p><p>裸石鑑定</p></div>
+      </div>
+    </div>
+
+    <div class="relative flex items-center justify-center">
+      <div class="absolute w-72 h-72 rounded-full bg-[#8a2be2]/20 blur-3xl"></div>
+      <div class="gem"></div>
+    </div>
+  </section>
+
+  <section class="px-6 md:px-16 py-16">
+    <h2 class="font-display text-3xl md:text-4xl gold-text font-semibold text-center mb-3">本季典藏</h2>
+    <p class="text-center text-[#f4e5c3]/50 mb-12">每一件皆為孤品，附贈鑑定證書與終身保養</p>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card3d p-8">
+        <div class="ring-metal mb-6"></div>
+        <h3 class="font-display text-xl mb-2 text-[#f4e5c3]">緋燼戒 · Ember</h3>
+        <p class="text-[#f4e5c3]/55 text-sm leading-relaxed mb-6">1.8 克拉斯里蘭卡紅寶石，18K 玫瑰金爪鑲，搭配焰形切割工藝。</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display text-lg gold-text">NT$ 428,000</span>
+          <button class="text-xs px-4 py-2 rounded-full border border-[#d4af37]/40 hover:bg-[#d4af37]/10">查看細節</button>
+        </div>
+      </div>
+      <div class="card3d p-8">
+        <div class="ring-metal mb-6"></div>
+        <h3 class="font-display text-xl mb-2 text-[#f4e5c3]">夜澄墜 · Nocturne</h3>
+        <p class="text-[#f4e5c3]/55 text-sm leading-relaxed mb-6">斯里蘭卡藍寶石主石，環繞 48 顆鑽石，白金底座手工雕花。</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display text-lg gold-text">NT$ 612,000</span>
+          <button class="text-xs px-4 py-2 rounded-full border border-[#d4af37]/40 hover:bg-[#d4af37]/10">查看細節</button>
+        </div>
+      </div>
+      <div class="card3d p-8">
+        <div class="ring-metal mb-6"></div>
+        <h3 class="font-display text-xl mb-2 text-[#f4e5c3]">晨曦鍊 · Aurelia</h3>
+        <p class="text-[#f4e5c3]/55 text-sm leading-relaxed mb-6">南洋珍珠與黃金編織項鍊，每顆珍珠皆經手工分級挑選。</p>
+        <div class="flex items-center justify-between">
+          <span class="font-display text-lg gold-text">NT$ 356,000</span>
+          <button class="text-xs px-4 py-2 rounded-full border border-[#d4af37]/40 hover:bg-[#d4af37]/10">查看細節</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 md:px-16 py-16 text-center">
+    <div class="card3d max-w-2xl mx-auto p-12">
+      <h3 class="font-display text-2xl gold-text mb-4">預約一對一私人鑑賞</h3>
+      <p class="text-[#f4e5c3]/60 mb-8">於焰曜旗艦沙龍，由首席珠寶顧問陪同鑑賞典藏系列與訂製服務。</p>
+      <button class="btn-gold px-10 py-3.5 rounded-full font-medium">立即預約</button>
+    </div>
+  </section>
+
+  <footer class="px-6 md:px-16 py-10 text-center text-[#f4e5c3]/40 text-sm border-t border-[#d4af37]/15">
+    © 2026 焰曜珠寶工坊 FlameJewel. 台北・台中旗艦沙龍預約制.
+  </footer>
+
+</body>
+</html>

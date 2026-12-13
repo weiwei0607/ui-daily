@@ -1,0 +1,92 @@
+<!-- style #39 Bento Box -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>學習便當 StudyBento｜一格一進度</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Sora','Noto Sans TC', sans-serif; background:#f3f1ec; color:#1e1b16; }
+  .box{ border-radius: 24px; padding: 24px; position:relative; overflow:hidden; }
+  .box-shadow{ box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.08); }
+</style>
+</head>
+<body class="min-h-screen px-5 md:px-10 py-10">
+
+  <header class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-bold">學習便當</h1>
+    <div class="flex items-center gap-3">
+      <span class="text-sm text-black/50">12 月 13 日・週日</span>
+      <div class="w-10 h-10 rounded-full bg-amber-300 flex items-center justify-center font-bold">羽</div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-4 md:grid-cols-6 gap-4 auto-rows-[110px]">
+
+    <div class="box box-shadow bg-[#2b2622] text-white col-span-4 md:col-span-3 row-span-2">
+      <p class="text-white/50 text-sm mb-2">本週累積學習</p>
+      <p class="text-5xl font-extrabold mb-1">18.5<span class="text-xl font-medium text-white/60"> 小時</span></p>
+      <p class="text-sm text-emerald-300">▲ 比上週多 2.3 小時</p>
+      <div class="flex gap-1.5 mt-5">
+        <div class="flex-1 h-10 bg-amber-300 rounded-lg"></div>
+        <div class="flex-1 h-7 bg-white/20 rounded-lg self-end"></div>
+        <div class="flex-1 h-9 bg-white/20 rounded-lg self-end"></div>
+        <div class="flex-1 h-6 bg-white/20 rounded-lg self-end"></div>
+        <div class="flex-1 h-8 bg-white/20 rounded-lg self-end"></div>
+        <div class="flex-1 h-5 bg-white/20 rounded-lg self-end"></div>
+        <div class="flex-1 h-4 bg-white/10 rounded-lg self-end"></div>
+      </div>
+    </div>
+
+    <div class="box box-shadow bg-amber-300 col-span-2 md:col-span-3 row-span-1 flex flex-col justify-between">
+      <p class="font-semibold">今日目標</p>
+      <div class="flex items-end justify-between">
+        <p class="text-3xl font-extrabold">2 / 3</p>
+        <p class="text-sm">課程單元</p>
+      </div>
+    </div>
+
+    <div class="box box-shadow bg-white col-span-2 md:col-span-3 row-span-1 flex flex-col justify-between">
+      <p class="font-semibold text-sm text-black/60">連續打卡</p>
+      <p class="text-3xl font-extrabold">27 <span class="text-base font-medium text-black/50">天</span></p>
+    </div>
+
+    <div class="box box-shadow bg-[#dcd4e8] col-span-4 md:col-span-2 row-span-2 flex flex-col justify-between">
+      <p class="font-semibold">正在進行</p>
+      <div>
+        <p class="text-lg font-bold leading-tight mb-1">UI 設計實戰班</p>
+        <p class="text-sm text-black/50 mb-3">第 6 單元 · 原型互動</p>
+        <div class="w-full h-2.5 bg-white/60 rounded-full overflow-hidden">
+          <div class="h-full bg-[#5b3fa3] rounded-full" style="width:68%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box-shadow bg-[#c9e4d8] col-span-2 md:col-span-1 row-span-2 flex flex-col justify-between items-center text-center">
+      <p class="font-semibold text-sm">本月證書</p>
+      <p class="text-4xl">🏆</p>
+      <p class="text-2xl font-extrabold">3</p>
+    </div>
+
+    <div class="box box-shadow bg-white col-span-2 md:col-span-1 row-span-2 flex flex-col items-center justify-center text-center">
+      <p class="text-3xl mb-1">🔥</p>
+      <p class="text-xs text-black/50">專注模式</p>
+      <p class="font-bold">啟動</p>
+    </div>
+
+    <div class="box box-shadow bg-[#f0dcc5] col-span-4 md:col-span-6 row-span-1 flex items-center justify-between">
+      <div>
+        <p class="font-semibold">下一堂課</p>
+        <p class="text-sm text-black/60">資料視覺化入門 · 明天 20:00</p>
+      </div>
+      <button class="bg-[#1e1b16] text-white text-sm font-semibold px-5 py-2.5 rounded-full">加入提醒</button>
+    </div>
+
+  </div>
+
+</body>
+</html>
