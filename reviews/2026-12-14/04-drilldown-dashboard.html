@@ -1,0 +1,158 @@
+<!-- style #32 Drill-Down Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>門市透視 StoreLens</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'IBM Plex Sans','Noto Sans TC',sans-serif; background:#0f1521; color:#e5e9f0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .panel{background:#151c2c; border:1px solid #232c40;}
+  .crumb{cursor:pointer; transition:color .15s;}
+  .crumb:hover{color:#60a5fa;}
+  .bar{transition:width .5s ease;}
+  tr.drill:hover{background:#1b2436; cursor:pointer;}
+</style>
+</head>
+<body class="min-h-screen p-5 md:p-8">
+
+<div class="max-w-6xl mx-auto">
+  <header class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-xl font-bold">門市透視 <span class="text-slate-500 font-normal mono text-sm">StoreLens</span></h1>
+      <div class="text-xs text-slate-500 mt-1 mono">更新於 2026-12-14 09:30</div>
+    </div>
+    <div class="flex gap-2 items-center text-xs mono text-slate-400">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> 即時連線中
+    </div>
+  </header>
+
+  <div class="flex items-center gap-2 text-sm text-slate-400 mb-5" id="breadcrumb">
+    <span class="crumb text-blue-400 font-semibold" data-level="0">全台門市</span>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="panel rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">今日營業額</div>
+      <div class="text-2xl font-bold mono" id="kpiRevenue">$2,418,600</div>
+      <div class="text-xs text-emerald-400 mt-1 mono">▲ 6.2%</div>
+    </div>
+    <div class="panel rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">來客數</div>
+      <div class="text-2xl font-bold mono" id="kpiTraffic">18,204</div>
+      <div class="text-xs text-emerald-400 mt-1 mono">▲ 2.1%</div>
+    </div>
+    <div class="panel rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">客單價</div>
+      <div class="text-2xl font-bold mono" id="kpiAov">$132.8</div>
+      <div class="text-xs text-rose-400 mt-1 mono">▼ 0.8%</div>
+    </div>
+    <div class="panel rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">缺貨警示</div>
+      <div class="text-2xl font-bold mono text-amber-400" id="kpiAlert">7 項</div>
+      <div class="text-xs text-slate-500 mt-1 mono">需補貨</div>
+    </div>
+  </div>
+
+  <div class="panel rounded-xl p-5">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-semibold text-sm" id="tableTitle">依「區域」營運表現</h2>
+      <span class="text-xs text-slate-500 mono">點一列繼續下鑽</span>
+    </div>
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-slate-500 text-xs border-b border-slate-700">
+          <th class="py-2 font-normal">名稱</th>
+          <th class="py-2 font-normal text-right">營業額</th>
+          <th class="py-2 font-normal text-right">年增率</th>
+          <th class="py-2 font-normal w-40">佔比</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const DATA = {
+    regions: [
+      { name:'北區', revenue:982400, yoy:7.4, share:41, children:'north' },
+      { name:'中區', revenue:614200, yoy:3.1, share:25, children:'central' },
+      { name:'南區', revenue:528800, yoy:-1.2, share:22, children:'south' },
+      { name:'東區', revenue:293200, yoy:5.6, share:12, children:'east' },
+    ],
+    north: [
+      { name:'台北信義門市', revenue:312600, yoy:9.1, share:32 },
+      { name:'台北大安門市', revenue:245100, yoy:6.5, share:25 },
+      { name:'新北板橋門市', revenue:218700, yoy:4.2, share:22 },
+      { name:'桃園中壢門市', revenue:206000, yoy:5.8, share:21 },
+    ],
+    central: [
+      { name:'台中西屯門市', revenue:298400, yoy:4.0, share:49 },
+      { name:'彰化員林門市', revenue:171800, yoy:1.9, share:28 },
+      { name:'南投草屯門市', revenue:144000, yoy:2.8, share:23 },
+    ],
+    south: [
+      { name:'台南永康門市', revenue:215600, yoy:-0.4, share:41 },
+      { name:'高雄左營門市', revenue:198300, yoy:-2.8, share:37 },
+      { name:'屏東市門市', revenue:114900, yoy:1.1, share:22 },
+    ],
+    east: [
+      { name:'宜蘭羅東門市', revenue:168200, yoy:8.0, share:57 },
+      { name:'花蓮市門市', revenue:125000, yoy:2.2, share:43 },
+    ],
+  };
+
+  const path = [{ label:'全台門市', key:'regions' }];
+
+  function fmt(n){ return '$' + n.toLocaleString(); }
+
+  function render(){
+    const current = DATA[path[path.length-1].key];
+    document.getElementById('tableTitle').textContent =
+      path.length === 1 ? '依「區域」營運表現' : `「${path[path.length-1].label}」底下的門市`;
+
+    document.getElementById('breadcrumb').innerHTML = path.map((p,i)=>
+      `<span class="crumb ${i===path.length-1?'text-blue-400 font-semibold':''}" data-idx="${i}">${p.label}</span>` +
+      (i<path.length-1 ? '<span class="text-slate-600">／</span>' : '')
+    ).join('');
+
+    document.getElementById('tableBody').innerHTML = current.map(row => `
+      <tr class="drill border-b border-slate-800/60" data-child="${row.children || ''}" data-label="${row.name}">
+        <td class="py-3 font-medium">${row.name}</td>
+        <td class="py-3 text-right mono">${fmt(row.revenue)}</td>
+        <td class="py-3 text-right mono ${row.yoy>=0?'text-emerald-400':'text-rose-400'}">${row.yoy>=0?'▲':'▼'} ${Math.abs(row.yoy)}%</td>
+        <td class="py-3">
+          <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="bar h-full bg-blue-500 rounded-full" style="width:${row.share}%"></div>
+          </div>
+        </td>
+      </tr>`).join('');
+
+    document.querySelectorAll('#tableBody tr.drill').forEach(tr=>{
+      tr.addEventListener('click', ()=>{
+        const childKey = tr.dataset.child;
+        if(!childKey || !DATA[childKey]) return;
+        path.push({ label: tr.dataset.label, key: childKey });
+        render();
+      });
+    });
+
+    document.querySelectorAll('#breadcrumb .crumb').forEach(c=>{
+      c.addEventListener('click', ()=>{
+        const idx = parseInt(c.dataset.idx);
+        path.length = idx + 1;
+        render();
+      });
+    });
+  }
+
+  render();
+</script>
+
+</body>
+</html>
