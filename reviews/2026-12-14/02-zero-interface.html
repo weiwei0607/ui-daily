@@ -1,0 +1,79 @@
+<!-- style #18 Zero Interface -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靜白 Quietude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; background:#fafaf8; color:#2a2a28;
+    font-family:'Newsreader','Noto Serif TC',serif;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .wrap{width:100%; max-width:620px; padding:14vh 28px 10vh;}
+  .mark{font-size:14px; letter-spacing:.3em; color:#b9b6ad; text-transform:uppercase; margin-bottom:60px; opacity:0; animation:fade 1.2s ease forwards .2s;}
+  .entry{opacity:0; animation:fade 1.2s ease forwards .5s;}
+  h1{font-weight:500; font-size:28px; line-height:1.6; margin:0 0 50px; color:#1f1f1d;}
+  textarea{
+    width:100%; min-height:38vh; border:none; outline:none; background:transparent; resize:none;
+    font-family:inherit; font-size:19px; line-height:2; color:#2a2a28; caret-color:#9a7b5a;
+  }
+  textarea::placeholder{color:#c6c2b7; font-style:italic;}
+  .foot{display:flex; justify-content:space-between; align-items:center; margin-top:50px; opacity:0; animation:fade 1.2s ease forwards .9s;}
+  .count{font-size:13px; color:#b9b6ad; letter-spacing:.05em;}
+  .save{
+    font-size:13px; color:#9a7b5a; border:none; background:none; cursor:pointer;
+    border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .3s;
+  }
+  .save:hover{border-color:#9a7b5a;}
+  .toast{
+    position:fixed; bottom:40px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#2a2a28; color:#fafaf8; font-size:13px; padding:10px 22px; border-radius:999px;
+    opacity:0; transition:all .4s ease; letter-spacing:.05em; pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  @keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+  @media (max-width:640px){ .wrap{padding:10vh 22px 8vh;} h1{font-size:23px;} textarea{font-size:17px;} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="mark">2026 年 12 月 14 日・靜白</div>
+  <div class="entry">
+    <h1>今天，有什麼想留下來的？</h1>
+    <textarea id="editor" placeholder="開始寫，不會有人打斷你……"></textarea>
+    <div class="foot">
+      <span class="count" id="count">0 字</span>
+      <button class="save" id="saveBtn">完成今天的紀錄</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已經靜靜地留下了</div>
+
+<script>
+  const editor = document.getElementById('editor');
+  const count = document.getElementById('count');
+  const saveBtn = document.getElementById('saveBtn');
+  const toast = document.getElementById('toast');
+
+  editor.addEventListener('input', () => {
+    count.textContent = editor.value.length + ' 字';
+  });
+
+  saveBtn.addEventListener('click', () => {
+    if(!editor.value.trim()) return;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  });
+
+  editor.focus();
+</script>
+
+</body>
+</html>
