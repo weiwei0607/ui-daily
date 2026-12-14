@@ -1,0 +1,104 @@
+<!-- style #46 Dimensional Layering -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>疊境設計所 LayerScape</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Manrope','Noto Sans TC',sans-serif; background:#eef0f3;}
+  .stack{position:relative;}
+  .layer{
+    position:absolute; inset:0; border-radius:1.25rem; background:#fff;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease;
+  }
+  .stack:hover .layer-1{ transform:translate(-14px,-14px) rotate(-2deg); }
+  .stack:hover .layer-2{ transform:translate(14px,-8px) rotate(2deg); }
+  .stack:hover .layer-3{ transform:translate(0,14px); }
+  .layer-1{ z-index:1; box-shadow:0 10px 30px rgba(20,20,30,.08); }
+  .layer-2{ z-index:2; box-shadow:0 14px 36px rgba(20,20,30,.10); }
+  .layer-3{ z-index:3; box-shadow:0 20px 44px rgba(20,20,30,.14); }
+  .depth-card{ box-shadow:0 1px 2px rgba(0,0,0,.04), 0 18px 34px -12px rgba(20,20,30,.15); }
+</style>
+</head>
+<body class="min-h-screen text-slate-800">
+
+<nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+  <div class="font-extrabold text-lg">疊境設計所 <span class="font-normal text-slate-400 text-sm">LayerScape</span></div>
+  <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-500">
+    <a href="#work" class="hover:text-slate-900">作品</a>
+    <a href="#about" class="hover:text-slate-900">關於我們</a>
+    <a href="#" class="hover:text-slate-900">聯絡</a>
+  </div>
+</nav>
+
+<header class="max-w-5xl mx-auto px-6 pt-10 pb-24 text-center">
+  <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">把空間的層次，<br>一層一層疊出來</h1>
+  <p class="text-slate-500 max-w-xl mx-auto">疊境設計所專注於室內空間的景深與層次設計，讓每個房間都有被看見的角落。</p>
+</header>
+
+<section id="work" class="max-w-6xl mx-auto px-6 pb-24">
+  <div class="grid md:grid-cols-3 gap-10">
+    <div class="stack h-64" style="margin-bottom:28px">
+      <div class="layer layer-1" style="background:#dbe4ee"></div>
+      <div class="layer layer-2" style="background:#eef1f5"></div>
+      <div class="layer layer-3 flex flex-col justify-end p-6">
+        <h3 class="font-bold text-lg">信義景深公寓</h3>
+        <p class="text-sm text-slate-500 mt-1">32 坪・住宅</p>
+      </div>
+    </div>
+    <div class="stack h-64" style="margin-bottom:28px">
+      <div class="layer layer-1" style="background:#e9e1d4"></div>
+      <div class="layer layer-2" style="background:#f3efe6"></div>
+      <div class="layer layer-3 flex flex-col justify-end p-6">
+        <h3 class="font-bold text-lg">大安複層書屋</h3>
+        <p class="text-sm text-slate-500 mt-1">夾層・工作室</p>
+      </div>
+    </div>
+    <div class="stack h-64" style="margin-bottom:28px">
+      <div class="layer layer-1" style="background:#dce9e2"></div>
+      <div class="layer layer-2" style="background:#eef5f1"></div>
+      <div class="layer layer-3 flex flex-col justify-end p-6">
+        <h3 class="font-bold text-lg">內湖光影辦公室</h3>
+        <p class="text-sm text-slate-500 mt-1">180 坪・商辦</p>
+      </div>
+    </div>
+  </div>
+  <p class="text-center text-sm text-slate-400 mt-2">滑鼠移到作品卡片上，看見每一層被攤開</p>
+</section>
+
+<section id="about" class="max-w-6xl mx-auto px-6 pb-24">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <div class="relative h-80">
+      <div class="depth-card absolute left-0 top-10 w-56 h-40 rounded-2xl bg-white p-5" style="z-index:3">
+        <div class="text-xs text-slate-400 mb-1">設計階段</div>
+        <div class="font-bold">空間層次規劃</div>
+      </div>
+      <div class="depth-card absolute left-20 top-28 w-56 h-40 rounded-2xl p-5" style="z-index:2; background:#e2e8f0">
+        <div class="text-xs text-slate-500 mb-1">材質階段</div>
+        <div class="font-bold">光影與材質搭配</div>
+      </div>
+      <div class="depth-card absolute left-40 top-44 w-56 h-40 rounded-2xl p-5" style="z-index:1; background:#cbd5e1">
+        <div class="text-xs text-slate-600 mb-1">完工階段</div>
+        <div class="font-bold">現場監造與驗收</div>
+      </div>
+    </div>
+    <div>
+      <h2 class="text-3xl font-extrabold mb-5">我們不只設計表面，<br>更設計你會走進去的深度</h2>
+      <p class="text-slate-500 leading-relaxed mb-6">成立於 2016 年，疊境設計所相信好的空間不是一次攤平的畫面，而是走進去之後，一層一層被發現的驚喜。我們擅長在有限的坪數裡，用高低差、材質與光影堆疊出景深感。</p>
+      <div class="flex gap-10">
+        <div><div class="text-2xl font-extrabold">86</div><div class="text-sm text-slate-400">完成案場</div></div>
+        <div><div class="text-2xl font-extrabold">9 年</div><div class="text-sm text-slate-400">設計經驗</div></div>
+        <div><div class="text-2xl font-extrabold">4.8</div><div class="text-sm text-slate-400">客戶評價</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-400">© 2026 疊境設計所 LayerScape．台北市大安區</footer>
+
+</body>
+</html>
