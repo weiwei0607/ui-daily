@@ -1,0 +1,133 @@
+<!-- style #12 Flat Design 2.0 -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鮮採市集 FreshPick</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#3498db; --red:#e74c3c; --green:#27ae60; --orange:#f39c12;
+    --ink:#1f2430; --paper:#fbfbf9;
+  }
+  body{font-family:'DM Sans','Noto Sans TC',sans-serif; background:var(--paper); color:var(--ink);}
+  .flat-card{box-shadow:0 2px 0 rgba(0,0,0,.06); transition:transform .15s ease, box-shadow .15s ease;}
+  .flat-card:hover{transform:translateY(-4px); box-shadow:0 10px 0 rgba(0,0,0,.05);}
+  .btn-flat{box-shadow:0 4px 0 rgba(0,0,0,.15); transition:all .12s ease;}
+  .btn-flat:active{transform:translateY(4px); box-shadow:0 0 0 rgba(0,0,0,.15);}
+  .dot{width:10px;height:10px;border-radius:9999px;display:inline-block;}
+</style>
+</head>
+<body class="min-h-screen">
+
+<nav class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-black/5">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-black" style="background:var(--green)">鮮</div>
+      <span class="font-black text-lg">鮮採市集 <span class="font-normal text-sm text-black/40">FreshPick</span></span>
+    </div>
+    <div class="hidden md:flex gap-8 text-sm font-medium text-black/60">
+      <a href="#" class="hover:text-black">今日到貨</a>
+      <a href="#" class="hover:text-black">在地小農</a>
+      <a href="#" class="hover:text-black">訂閱箱</a>
+      <a href="#" class="hover:text-black">常見問題</a>
+    </div>
+    <button class="btn-flat rounded-xl px-5 py-2.5 text-white font-bold text-sm" style="background:var(--blue)">立即訂購</button>
+  </div>
+</nav>
+
+<header class="max-w-6xl mx-auto px-6 pt-16 pb-12 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-5" style="background:var(--orange)">凌晨採收・中午送達</span>
+    <h1 class="text-5xl md:text-6xl font-black leading-tight mb-6">菜市場的新鮮，<br>直接送到你家門口</h1>
+    <p class="text-lg text-black/60 mb-8 leading-relaxed">我們串連全台 128 位在地小農，當日現採、不經盤商，讓你用市場價吃到最新鮮的蔬果。</p>
+    <div class="flex flex-wrap gap-4">
+      <button class="btn-flat rounded-xl px-7 py-4 text-white font-bold" style="background:var(--green)">開始訂購 →</button>
+      <button class="rounded-xl px-7 py-4 font-bold border-2 border-black/10 hover:border-black/30">看看今日菜單</button>
+    </div>
+    <div class="flex gap-8 mt-10 text-sm">
+      <div><div class="font-black text-2xl">128</div><div class="text-black/50">合作小農</div></div>
+      <div><div class="font-black text-2xl">4.9</div><div class="text-black/50">顧客評分</div></div>
+      <div><div class="font-black text-2xl">98%</div><div class="text-black/50">隔日到貨率</div></div>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-4">
+    <div class="flat-card rounded-2xl p-6" style="background:#fdebd0">
+      <div class="text-3xl mb-3">🥬</div>
+      <div class="font-bold">高麗菜</div>
+      <div class="text-sm text-black/50">埔里產地</div>
+      <div class="font-black mt-2" style="color:var(--orange)">NT$ 45</div>
+    </div>
+    <div class="flat-card rounded-2xl p-6 mt-8" style="background:#d6eaf8">
+      <div class="text-3xl mb-3">🍅</div>
+      <div class="font-bold">玉女番茄</div>
+      <div class="text-sm text-black/50">彰化溫室</div>
+      <div class="font-black mt-2" style="color:var(--blue)">NT$ 89</div>
+    </div>
+    <div class="flat-card rounded-2xl p-6" style="background:#d5f5e3">
+      <div class="text-3xl mb-3">🥦</div>
+      <div class="font-bold">青花菜</div>
+      <div class="text-sm text-black/50">雲林直送</div>
+      <div class="font-black mt-2" style="color:var(--green)">NT$ 55</div>
+    </div>
+    <div class="flat-card rounded-2xl p-6 mt-8" style="background:#fadbd8">
+      <div class="text-3xl mb-3">🍓</div>
+      <div class="font-bold">大湖草莓</div>
+      <div class="text-sm text-black/50">季節限定</div>
+      <div class="font-black mt-2" style="color:var(--red)">NT$ 180</div>
+    </div>
+  </div>
+</header>
+
+<section class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-black mb-2">今天誰在採收</h2>
+  <p class="text-black/50 mb-8">每一份都附上農夫的名字，吃得安心也吃得明白。</p>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="flat-card rounded-2xl p-7 bg-white border border-black/5">
+      <div class="flex items-center gap-2 mb-4"><span class="dot" style="background:var(--green)"></span><span class="text-sm font-bold text-black/50">今日已採收</span></div>
+      <h3 class="font-black text-xl mb-2">陳爸爸的番茄園</h3>
+      <p class="text-sm text-black/60 mb-4">彰化二林，無農藥栽培第 12 年。今天上午 5 點採收玉女番茄共 86 公斤。</p>
+      <div class="flex justify-between items-center">
+        <span class="text-xs text-black/40">更新於 06:40</span>
+        <button class="text-sm font-bold" style="color:var(--blue)">查看農場 →</button>
+      </div>
+    </div>
+    <div class="flat-card rounded-2xl p-7 bg-white border border-black/5">
+      <div class="flex items-center gap-2 mb-4"><span class="dot" style="background:var(--orange)"></span><span class="text-sm font-bold text-black/50">即將上架</span></div>
+      <h3 class="font-black text-xl mb-2">林姐的高麗菜田</h3>
+      <p class="text-sm text-black/60 mb-4">南投埔里，海拔 600 公尺高冷菜園，預計上午 10 點完成採收。</p>
+      <div class="flex justify-between items-center">
+        <span class="text-xs text-black/40">更新於 07:15</span>
+        <button class="text-sm font-bold" style="color:var(--blue)">查看農場 →</button>
+      </div>
+    </div>
+    <div class="flat-card rounded-2xl p-7 bg-white border border-black/5">
+      <div class="flex items-center gap-2 mb-4"><span class="dot" style="background:var(--blue)"></span><span class="text-sm font-bold text-black/50">本週熱賣</span></div>
+      <h3 class="font-black text-xl mb-2">阿成的草莓園</h3>
+      <p class="text-sm text-black/60 mb-4">苗栗大湖，本週銷售第一名，已累積 412 份訂單。</p>
+      <div class="flex justify-between items-center">
+        <span class="text-xs text-black/40">更新於 08:02</span>
+        <button class="text-sm font-bold" style="color:var(--blue)">查看農場 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16" style="background:#eef6f0">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-black mb-4">訂閱蔬果箱，從此不用想晚餐買什麼</h2>
+    <p class="text-black/60 mb-8">每週一、四配送，由營養師與產地搭配當令蔬果，內容每週不同。</p>
+    <button class="btn-flat rounded-xl px-8 py-4 text-white font-black" style="background:var(--green)">訂閱我的蔬果箱</button>
+  </div>
+</section>
+
+<footer class="max-w-6xl mx-auto px-6 py-10 flex flex-wrap items-center justify-between text-sm text-black/40">
+  <span>© 2026 鮮採市集 FreshPick．讓產地直接到餐桌</span>
+  <div class="flex gap-6"><a href="#" class="hover:text-black/70">隱私權政策</a><a href="#" class="hover:text-black/70">聯絡我們</a></div>
+</footer>
+
+</body>
+</html>
