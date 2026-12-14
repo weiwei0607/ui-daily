@@ -1,0 +1,147 @@
+<!-- style #34 Predictive Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>先知倉 ForeStock</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Sora','Noto Sans TC',sans-serif; background:#f7f8fb; color:#1a1d29;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .card{background:#fff; border:1px solid #e7e9f0;}
+  .legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block;}
+</style>
+</head>
+<body class="min-h-screen p-5 md:p-8">
+
+<div class="max-w-6xl mx-auto">
+  <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+      <h1 class="text-xl font-bold">先知倉 <span class="text-slate-400 font-normal mono text-sm">ForeStock</span></h1>
+      <p class="text-sm text-slate-500 mt-1">零售庫存補貨預測後台</p>
+    </div>
+    <div class="flex gap-2 text-xs mono">
+      <span class="flex items-center gap-1 px-3 py-1.5 rounded-full card"><span class="legend-dot bg-blue-500"></span>實際銷量</span>
+      <span class="flex items-center gap-1 px-3 py-1.5 rounded-full card"><span class="legend-dot" style="background:repeating-linear-gradient(45deg,#a855f7,#a855f7 2px,transparent 2px,transparent 4px)"></span>預測區間</span>
+    </div>
+  </header>
+
+  <div class="grid md:grid-cols-4 gap-4 mb-6">
+    <div class="card rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">預計 7 天後缺貨</div>
+      <div class="text-2xl font-bold mono text-rose-500">12 SKU</div>
+    </div>
+    <div class="card rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">建議補貨總額</div>
+      <div class="text-2xl font-bold mono">$864,200</div>
+    </div>
+    <div class="card rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">預測準確度（30天）</div>
+      <div class="text-2xl font-bold mono text-emerald-600">91.4%</div>
+    </div>
+    <div class="card rounded-xl p-4">
+      <div class="text-xs text-slate-500 mb-1">模型最後訓練</div>
+      <div class="text-2xl font-bold mono">3 小時前</div>
+    </div>
+  </div>
+
+  <div class="card rounded-2xl p-6 mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-semibold">未來 14 天銷量預測 — 冬季保暖毯 WB-220</h2>
+      <span class="text-xs text-slate-400 mono">實線=歷史 ／ 虛線=預測</span>
+    </div>
+    <svg viewBox="0 0 760 220" class="w-full h-56">
+      <line x1="40" y1="190" x2="740" y2="190" stroke="#e7e9f0"/>
+      <line x1="40" y1="10" x2="40" y2="190" stroke="#e7e9f0"/>
+      <g id="gridlines"></g>
+      <polyline id="actualLine" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+      <polyline id="forecastLine" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <polygon id="band" fill="#a855f7" opacity="0.12"/>
+      <line x1="430" y1="10" x2="430" y2="190" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+      <text x="434" y="22" font-size="11" fill="#94a3b8" font-family="JetBrains Mono">今天</text>
+    </svg>
+  </div>
+
+  <div class="card rounded-2xl p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-semibold">補貨建議清單</h2>
+      <span class="text-xs text-slate-400 mono">依缺貨風險排序</span>
+    </div>
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-slate-400 text-xs border-b border-slate-100">
+          <th class="py-2 font-normal">商品</th>
+          <th class="py-2 font-normal text-right">目前庫存</th>
+          <th class="py-2 font-normal text-right">預計缺貨日</th>
+          <th class="py-2 font-normal text-right">建議補貨量</th>
+          <th class="py-2 font-normal w-28">信心區間</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-b border-slate-50">
+          <td class="py-3 font-medium">冬季保暖毯 WB-220</td>
+          <td class="py-3 text-right mono">184</td>
+          <td class="py-3 text-right mono text-rose-500">12/18</td>
+          <td class="py-3 text-right mono">1,200</td>
+          <td class="py-3"><div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-400 rounded-full" style="width:88%"></div></div></td>
+        </tr>
+        <tr class="border-b border-slate-50">
+          <td class="py-3 font-medium">電暖器 HT-05</td>
+          <td class="py-3 text-right mono">302</td>
+          <td class="py-3 text-right mono text-amber-500">12/22</td>
+          <td class="py-3 text-right mono">860</td>
+          <td class="py-3"><div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:74%"></div></div></td>
+        </tr>
+        <tr class="border-b border-slate-50">
+          <td class="py-3 font-medium">保溫水壺 TB-11</td>
+          <td class="py-3 text-right mono">540</td>
+          <td class="py-3 text-right mono text-amber-500">12/27</td>
+          <td class="py-3 text-right mono">520</td>
+          <td class="py-3"><div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:62%"></div></div></td>
+        </tr>
+        <tr>
+          <td class="py-3 font-medium">羽絨背心 DV-33</td>
+          <td class="py-3 text-right mono">812</td>
+          <td class="py-3 text-right mono text-emerald-600">1/08</td>
+          <td class="py-3 text-right mono">300</td>
+          <td class="py-3"><div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:45%"></div></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const actual = [40,58,52,70,64,80,75,90];
+  const forecast = [90,98,94,108,102,118,112,128];
+  const bandUp = forecast.map(v => v + 14);
+  const bandDown = forecast.map(v => v - 14);
+
+  const xStep = (740-40) / 14;
+  const yMax = 150;
+  const yBase = 190;
+  const scaleY = v => yBase - (v / 150) * yMax;
+
+  const actualPts = actual.map((v,i) => `${40+i*xStep},${scaleY(v)}`).join(' ');
+  const forecastPts = forecast.map((v,i) => `${430+i*xStep},${scaleY(v)}`).join(' ');
+
+  document.getElementById('actualLine').setAttribute('points', actualPts);
+  document.getElementById('forecastLine').setAttribute('points', forecastPts);
+
+  const upPts = bandUp.map((v,i) => `${430+i*xStep},${scaleY(v)}`);
+  const downPts = bandDown.map((v,i) => `${430+i*xStep},${scaleY(v)}`).reverse();
+  document.getElementById('band').setAttribute('points', [...upPts, ...downPts].join(' '));
+
+  let grid = '';
+  for(let i=0;i<=4;i++){
+    const y = 10 + i*45;
+    grid += `<line x1="40" y1="${y}" x2="740" y2="${y}" stroke="#f1f3f7"/>`;
+  }
+  document.getElementById('gridlines').innerHTML = grid;
+</script>
+
+</body>
+</html>
