@@ -1,0 +1,186 @@
+<!-- style #09 Claymorphism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛絨盒 FluffyBox｜每月寵物驚喜盒</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf6ee;
+    --pink:#fdbcb4;
+    --blue:#add8e6;
+    --mint:#98ff98;
+    --ink:#5a4a42;
+  }
+  body{
+    font-family:'Zen Maru Gothic','Baloo 2',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+  }
+  .font-display{font-family:'Baloo 2','Zen Maru Gothic',sans-serif;}
+  .clay{
+    background:var(--cream);
+    border-radius:38px;
+    box-shadow: 14px 14px 28px rgba(180,150,130,0.35), -14px -14px 28px rgba(255,255,255,0.9);
+  }
+  .clay-sm{
+    background:var(--cream);
+    border-radius:28px;
+    box-shadow: 8px 8px 16px rgba(180,150,130,0.3), -8px -8px 16px rgba(255,255,255,0.9);
+  }
+  .clay-pressed{
+    box-shadow: inset 6px 6px 12px rgba(180,150,130,0.35), inset -6px -6px 12px rgba(255,255,255,0.85);
+  }
+  .clay-btn{
+    background: linear-gradient(145deg, #ffcac0, var(--pink));
+    border-radius:999px;
+    box-shadow: 8px 8px 18px rgba(230,140,120,0.45), -6px -6px 14px rgba(255,255,255,0.8);
+    transition: all .2s ease;
+  }
+  .clay-btn:active{
+    box-shadow: inset 6px 6px 12px rgba(200,110,95,0.5), inset -4px -4px 10px rgba(255,255,255,0.6);
+    transform: translateY(2px);
+  }
+  .blob{
+    border-radius: 48% 52% 60% 40% / 50% 45% 55% 50%;
+  }
+  .float{animation: floaty 5s ease-in-out infinite;}
+  @keyframes floaty{
+    0%,100%{transform: translateY(0) rotate(-2deg);}
+    50%{transform: translateY(-14px) rotate(2deg);}
+  }
+  .wiggle:hover{animation: wiggle .5s ease-in-out;}
+  @keyframes wiggle{
+    0%,100%{transform: rotate(0deg) scale(1);}
+    25%{transform: rotate(-4deg) scale(1.03);}
+    75%{transform: rotate(4deg) scale(1.03);}
+  }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Nav -->
+  <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-11 h-11 clay-sm flex items-center justify-center text-2xl">🐾</div>
+      <span class="font-display font-800 text-xl" style="color:#c97b6e">毛絨盒 FluffyBox</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 font-display font-600 text-sm">
+      <a href="#how" class="hover:opacity-70">怎麼玩</a>
+      <a href="#box" class="hover:opacity-70">盒子內容</a>
+      <a href="#price" class="hover:opacity-70">訂閱方案</a>
+    </div>
+    <button class="clay-btn px-6 py-2.5 font-display font-700 text-sm" style="color:#9c4a3d">立即訂閱</button>
+  </nav>
+
+  <!-- Hero -->
+  <header class="max-w-6xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-block clay-sm px-4 py-1.5 text-xs font-display font-700 mb-6" style="color:#7a8f6a">每月一盒・毛孩的驚喜日</span>
+      <h1 class="font-display font-800 text-5xl md:text-6xl leading-tight mb-6" style="color:#6b5248">
+        讓毛孩<br>每月都有<span style="color:#e08a7c">新驚喜</span>
+      </h1>
+      <p class="text-lg leading-relaxed mb-8 opacity-80">
+        毛絨盒每月精選主題玩具、零食與用品，依貓咪狗狗的年齡體型客製配對，拆箱瞬間就是牠們最期待的一天。
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button class="clay-btn px-8 py-4 font-display font-700" style="color:#9c4a3d">免費試用第一盒</button>
+        <button class="clay-sm px-8 py-4 font-display font-700 wiggle" style="color:#6b8a9c">看看開箱影片 ▶</button>
+      </div>
+      <div class="flex gap-6 mt-10 text-sm font-display font-600 opacity-70">
+        <div>🐶 32,000+ 毛孩訂閱中</div>
+        <div>⭐ 4.9 滿意度</div>
+      </div>
+    </div>
+    <div class="relative flex items-center justify-center">
+      <div class="absolute w-72 h-72 blob float" style="background:var(--mint); opacity:.5; filter:blur(4px);"></div>
+      <div class="absolute w-56 h-56 blob float" style="background:var(--blue); opacity:.5; top:10%; right:0; animation-delay:1s;"></div>
+      <div class="clay relative z-10 w-72 h-72 flex items-center justify-center text-8xl float" style="animation-delay:.5s">
+        📦
+      </div>
+      <div class="absolute -bottom-4 -left-4 clay-sm w-20 h-20 flex items-center justify-center text-3xl z-20">🦴</div>
+      <div class="absolute -top-2 -right-2 clay-sm w-16 h-16 flex items-center justify-center text-2xl z-20">🧶</div>
+    </div>
+  </header>
+
+  <!-- How it works -->
+  <section id="how" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="font-display font-800 text-3xl text-center mb-12" style="color:#6b5248">三步驟，開始每月期待</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="clay p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center text-3xl" style="background:var(--pink)">1️⃣</div>
+        <h3 class="font-display font-700 text-xl mb-3">填寫毛孩檔案</h3>
+        <p class="opacity-75 leading-relaxed">品種、體型、年齡與過敏偏好，讓配對更貼心。</p>
+      </div>
+      <div class="clay p-8 text-center md:-translate-y-4">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center text-3xl" style="background:var(--blue)">2️⃣</div>
+        <h3 class="font-display font-700 text-xl mb-3">每月自動配盒</h3>
+        <p class="opacity-75 leading-relaxed">主題玩具＋天然零食＋用品，每盒不重複。</p>
+      </div>
+      <div class="clay p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center text-3xl" style="background:var(--mint)">3️⃣</div>
+        <h3 class="font-display font-700 text-xl mb-3">拆箱與回饋</h3>
+        <p class="opacity-75 leading-relaxed">在 App 幫每個玩具打分數，下一盒更懂牠。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Box preview -->
+  <section id="box" class="max-w-6xl mx-auto px-6 py-16">
+    <div class="clay p-10 md:p-14">
+      <h2 class="font-display font-800 text-3xl mb-10 text-center" style="color:#6b5248">12 月主題：雪地探險盒</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="clay-sm clay-pressed p-6 text-center">
+          <div class="text-4xl mb-3">🧸</div>
+          <p class="font-display font-700 text-sm">雪怪造型潔牙玩具</p>
+        </div>
+        <div class="clay-sm clay-pressed p-6 text-center">
+          <div class="text-4xl mb-3">🍪</div>
+          <p class="font-display font-700 text-sm">鮭魚凍乾零食包</p>
+        </div>
+        <div class="clay-sm clay-pressed p-6 text-center">
+          <div class="text-4xl mb-3">🧣</div>
+          <p class="font-display font-700 text-sm">保暖格紋頸圍巾</p>
+        </div>
+        <div class="clay-sm clay-pressed p-6 text-center">
+          <div class="text-4xl mb-3">🪁</div>
+          <p class="font-display font-700 text-sm">互動逗貓羽毛棒</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="price" class="max-w-6xl mx-auto px-6 py-16 pb-28">
+    <h2 class="font-display font-800 text-3xl text-center mb-12" style="color:#6b5248">選一個最適合牠的方案</h2>
+    <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+      <div class="clay-sm p-8 text-center">
+        <h3 class="font-display font-700 text-lg mb-2">小試身手</h3>
+        <p class="font-display font-800 text-4xl mb-1">NT$390</p>
+        <p class="text-sm opacity-60 mb-6">／單次體驗盒</p>
+        <button class="clay-sm clay-pressed w-full py-3 font-display font-700 text-sm">選擇方案</button>
+      </div>
+      <div class="clay p-8 text-center relative" style="background:linear-gradient(160deg, var(--cream), #fff0ea);">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 clay-btn px-4 py-1 text-xs font-display font-700" style="color:#9c4a3d">最多毛孩選這個</span>
+        <h3 class="font-display font-700 text-lg mb-2 mt-2">每月驚喜盒</h3>
+        <p class="font-display font-800 text-4xl mb-1">NT$690<span class="text-base">/月</span></p>
+        <p class="text-sm opacity-60 mb-6">隨時可暫停或取消</p>
+        <button class="clay-btn w-full py-3 font-display font-700" style="color:#9c4a3d">立即訂閱</button>
+      </div>
+      <div class="clay-sm p-8 text-center">
+        <h3 class="font-display font-700 text-lg mb-2">多寵家庭</h3>
+        <p class="font-display font-800 text-4xl mb-1">NT$1,190<span class="text-base">/月</span></p>
+        <p class="text-sm opacity-60 mb-6">最多可配對兩隻毛孩</p>
+        <button class="clay-sm clay-pressed w-full py-3 font-display font-700 text-sm">選擇方案</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center pb-10 text-sm opacity-50 font-display">© 2026 毛絨盒 FluffyBox・讓每個月都有尾巴搖不停的理由</footer>
+
+</body>
+</html>

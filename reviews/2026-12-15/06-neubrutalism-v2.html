@@ -1,0 +1,138 @@
+<!-- style #54 Neubrutalism v2 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>野思 WildCreative｜設計師作品徵集平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Noto Sans TC','Space Grotesk',sans-serif; background:#ffe156; color:#1a1a1a;}
+  .display{font-family:'Archivo Black','Noto Sans TC',sans-serif;}
+  .sg{font-family:'Space Grotesk','Noto Sans TC',sans-serif;}
+  .brutal{
+    border: 3px solid #1a1a1a;
+    box-shadow: 7px 7px 0 #1a1a1a;
+    border-radius: 18px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .brutal:hover{ transform: translate(-3px,-3px); box-shadow: 10px 10px 0 #1a1a1a; }
+  .brutal-btn{
+    border: 3px solid #1a1a1a;
+    box-shadow: 5px 5px 0 #1a1a1a;
+    border-radius: 999px;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .brutal-btn:active{ transform: translate(4px,4px); box-shadow: 1px 1px 0 #1a1a1a; }
+  .tag{ border:2.5px solid #1a1a1a; border-radius:999px; }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+  <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="display text-xl">野思 <span style="color:#ff6b6b">WildCreative</span></div>
+    <div class="hidden md:flex gap-6 sg font-600 text-sm">
+      <a href="#works" class="hover:underline">作品牆</a>
+      <a href="#join" class="hover:underline">徵集中</a>
+    </div>
+    <button class="brutal-btn px-5 py-2.5 sg font-700 text-sm bg-white">上傳作品</button>
+  </nav>
+
+  <!-- Hero -->
+  <header class="max-w-6xl mx-auto px-6 pt-8 pb-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="tag inline-block px-4 py-1.5 sg font-700 text-xs mb-6 bg-white">本月徵集主題：失序的秩序</span>
+      <h1 class="display text-5xl md:text-6xl leading-[1.05] mb-6">
+        別把作品<br>藏在<span style="background:#4ecdc4; padding:0 .2em;">電腦</span>裡
+      </h1>
+      <p class="sg text-lg leading-relaxed mb-8 max-w-md">
+        野思是給獨立設計師、插畫家、字體玩家的作品徵集牆。投稿、被看見、接到案子，三步驟都在這裡發生。
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button class="brutal-btn px-8 py-4 display text-sm" style="background:#ff6b6b;">立即投稿作品</button>
+        <button class="brutal-btn px-8 py-4 sg font-700 text-sm bg-white">逛逛作品牆</button>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="brutal p-6 bg-white rotate-[-3deg]">
+        <div class="h-40 rounded-xl mb-4" style="background:#a388ee;"></div>
+        <p class="display text-sm">碎形海報系列</p>
+        <p class="sg text-xs opacity-60 mt-1">by 林辰）插畫</p>
+      </div>
+      <div class="brutal p-5 bg-white rotate-[4deg] absolute -bottom-10 -right-6 w-48" style="background:#4ecdc4;">
+        <p class="display text-xs mb-2">+128 讚</p>
+        <p class="sg text-xs">「構圖超狂」</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Works wall -->
+  <section id="works" class="max-w-6xl mx-auto px-6 py-16">
+    <h2 class="display text-3xl mb-10">本週熱門作品</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div class="brutal bg-white p-5">
+        <div class="h-36 rounded-xl mb-4" style="background:#ffe66d;"></div>
+        <div class="flex justify-between items-center">
+          <p class="display text-sm">字體海報《野》</p>
+          <span class="tag px-2.5 py-0.5 text-xs sg font-700">字體設計</span>
+        </div>
+        <p class="sg text-xs opacity-60 mt-2">by 周曉彤</p>
+      </div>
+      <div class="brutal bg-white p-5">
+        <div class="h-36 rounded-xl mb-4" style="background:#ff6b6b;"></div>
+        <div class="flex justify-between items-center">
+          <p class="display text-sm">城市速寫系列</p>
+          <span class="tag px-2.5 py-0.5 text-xs sg font-700">插畫</span>
+        </div>
+        <p class="sg text-xs opacity-60 mt-2">by 陳彥安</p>
+      </div>
+      <div class="brutal bg-white p-5">
+        <div class="h-36 rounded-xl mb-4" style="background:#4ecdc4;"></div>
+        <div class="flex justify-between items-center">
+          <p class="display text-sm">品牌識別：浪潮</p>
+          <span class="tag px-2.5 py-0.5 text-xs sg font-700">品牌設計</span>
+        </div>
+        <p class="sg text-xs opacity-60 mt-2">by 吳子涵</p>
+      </div>
+      <div class="brutal bg-white p-5">
+        <div class="h-36 rounded-xl mb-4" style="background:#a388ee;"></div>
+        <div class="flex justify-between items-center">
+          <p class="display text-sm">動態標誌實驗</p>
+          <span class="tag px-2.5 py-0.5 text-xs sg font-700">動態設計</span>
+        </div>
+        <p class="sg text-xs opacity-60 mt-2">by 許家瑜</p>
+      </div>
+      <div class="brutal bg-white p-5">
+        <div class="h-36 rounded-xl mb-4" style="background:#ffe66d;"></div>
+        <div class="flex justify-between items-center">
+          <p class="display text-sm">雜誌版面練習</p>
+          <span class="tag px-2.5 py-0.5 text-xs sg font-700">版面設計</span>
+        </div>
+        <p class="sg text-xs opacity-60 mt-2">by 蔡秉諺</p>
+      </div>
+      <div class="brutal bg-white p-5">
+        <div class="h-36 rounded-xl mb-4" style="background:#ff6b6b;"></div>
+        <div class="flex justify-between items-center">
+          <p class="display text-sm">包裝設計：野果</p>
+          <span class="tag px-2.5 py-0.5 text-xs sg font-700">包裝設計</span>
+        </div>
+        <p class="sg text-xs opacity-60 mt-2">by 郭思妤</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <div class="brutal bg-white p-10 md:p-14">
+      <h2 class="display text-3xl md:text-4xl mb-4">你的作品，值得被看見</h2>
+      <p class="sg opacity-70 mb-8">加入野思，每週都有品牌主動來作品牆找合作對象。</p>
+      <button class="brutal-btn px-10 py-4 display text-sm" style="background:#ffe66d;">免費建立作品檔案</button>
+    </div>
+  </section>
+
+  <footer class="text-center py-8 sg text-sm opacity-50">© 2026 野思 WildCreative</footer>
+
+</body>
+</html>

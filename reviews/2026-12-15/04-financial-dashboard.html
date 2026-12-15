@@ -1,0 +1,154 @@
+<!-- style #36 Financial Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財帳 LedgerPro｜企業財務總覽</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'IBM Plex Sans TC',sans-serif; background:#0b1220; color:#e5e9f0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .card{background:#111a2c; border:1px solid #1f2b45;}
+  .up{color:#10b981;}
+  .down{color:#f87171;}
+  .sparkline{height:34px;}
+</style>
+</head>
+<body class="p-4 md:p-8">
+
+  <div class="max-w-7xl mx-auto">
+    <!-- Top bar -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-xl font-semibold">財帳 LedgerPro</h1>
+        <p class="text-sm text-slate-400 mono">企業財務總覽・2026年12月</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs mono px-3 py-1.5 rounded-full card text-slate-400">最後更新 14:02</span>
+        <div class="w-9 h-9 rounded-full" style="background:#334155;"></div>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="card rounded-xl p-5">
+        <p class="text-xs text-slate-400 mb-2">本月營收</p>
+        <p class="mono text-2xl font-semibold">NT$ 18,420,300</p>
+        <p class="text-xs up mono mt-2">▲ 6.2% 較上月</p>
+      </div>
+      <div class="card rounded-xl p-5">
+        <p class="text-xs text-slate-400 mb-2">本月淨利</p>
+        <p class="mono text-2xl font-semibold">NT$ 4,105,900</p>
+        <p class="text-xs up mono mt-2">▲ 3.1% 較上月</p>
+      </div>
+      <div class="card rounded-xl p-5">
+        <p class="text-xs text-slate-400 mb-2">應收帳款</p>
+        <p class="mono text-2xl font-semibold">NT$ 2,870,100</p>
+        <p class="text-xs down mono mt-2">▼ 1.4% 較上月</p>
+      </div>
+      <div class="card rounded-xl p-5">
+        <p class="text-xs text-slate-400 mb-2">現金水位</p>
+        <p class="mono text-2xl font-semibold">NT$ 31,900,000</p>
+        <p class="text-xs up mono mt-2">▲ 9.8% 較上月</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <!-- Cashflow chart -->
+      <div class="card rounded-xl p-6 md:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold">近 12 個月現金流</h2>
+          <span class="text-xs mono text-slate-400">單位：萬元</span>
+        </div>
+        <svg viewBox="0 0 560 180" class="w-full h-44">
+          <line x1="0" y1="45" x2="560" y2="45" stroke="#1f2b45" stroke-width="1"/>
+          <line x1="0" y1="90" x2="560" y2="90" stroke="#1f2b45" stroke-width="1"/>
+          <line x1="0" y1="135" x2="560" y2="135" stroke="#1f2b45" stroke-width="1"/>
+          <polyline fill="none" stroke="#10b981" stroke-width="2.5"
+            points="0,150 50,138 100,142 150,110 200,120 250,95 300,100 350,78 400,85 450,60 500,50 560,38"/>
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"
+            points="0,160 50,150 100,148 150,135 200,130 250,118 300,112 350,100 400,95 450,80 500,68 560,55"/>
+          <circle cx="560" cy="38" r="4" fill="#10b981"/>
+        </svg>
+        <div class="flex gap-6 mt-3 text-xs mono text-slate-400">
+          <span><span class="inline-block w-3 h-0.5 align-middle" style="background:#10b981"></span> 實際淨現金流</span>
+          <span><span class="inline-block w-3 h-0.5 align-middle" style="background:#38bdf8"></span> 去年同期</span>
+        </div>
+      </div>
+
+      <!-- Expense breakdown -->
+      <div class="card rounded-xl p-6">
+        <h2 class="font-semibold mb-4">支出結構</h2>
+        <div class="space-y-3 text-sm">
+          <div>
+            <div class="flex justify-between mono mb-1"><span class="font-sans">人事成本</span><span>42%</span></div>
+            <div class="h-1.5 rounded-full bg-slate-800"><div class="h-full rounded-full" style="width:42%; background:#38bdf8"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mono mb-1"><span class="font-sans">行銷廣告</span><span>24%</span></div>
+            <div class="h-1.5 rounded-full bg-slate-800"><div class="h-full rounded-full" style="width:24%; background:#818cf8"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mono mb-1"><span class="font-sans">雲端與工具</span><span>17%</span></div>
+            <div class="h-1.5 rounded-full bg-slate-800"><div class="h-full rounded-full" style="width:17%; background:#f59e0b"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mono mb-1"><span class="font-sans">辦公與雜支</span><span>17%</span></div>
+            <div class="h-1.5 rounded-full bg-slate-800"><div class="h-full rounded-full" style="width:17%; background:#64748b"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transactions table -->
+    <div class="card rounded-xl p-6">
+      <h2 class="font-semibold mb-4">近期大額交易</h2>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-slate-400 text-xs border-b border-slate-800">
+            <th class="text-left font-normal pb-3">日期</th>
+            <th class="text-left font-normal pb-3">項目</th>
+            <th class="text-left font-normal pb-3">科目</th>
+            <th class="text-right font-normal pb-3">金額</th>
+            <th class="text-right font-normal pb-3">狀態</th>
+          </tr>
+        </thead>
+        <tbody class="mono">
+          <tr class="border-b border-slate-800/60">
+            <td class="py-3 text-slate-400">12/14</td>
+            <td class="py-3 font-sans">大型企業客戶年約收款</td>
+            <td class="py-3 text-slate-400">營業收入</td>
+            <td class="py-3 text-right up">+ 1,840,000</td>
+            <td class="py-3 text-right"><span class="px-2 py-0.5 rounded text-xs" style="background:#0f2e22; color:#10b981;">已入帳</span></td>
+          </tr>
+          <tr class="border-b border-slate-800/60">
+            <td class="py-3 text-slate-400">12/12</td>
+            <td class="py-3 font-sans">雲端伺服器年費</td>
+            <td class="py-3 text-slate-400">營運支出</td>
+            <td class="py-3 text-right down">- 420,000</td>
+            <td class="py-3 text-right"><span class="px-2 py-0.5 rounded text-xs" style="background:#0f2e22; color:#10b981;">已入帳</span></td>
+          </tr>
+          <tr class="border-b border-slate-800/60">
+            <td class="py-3 text-slate-400">12/10</td>
+            <td class="py-3 font-sans">第四季獎金提撥</td>
+            <td class="py-3 text-slate-400">人事成本</td>
+            <td class="py-3 text-right down">- 980,000</td>
+            <td class="py-3 text-right"><span class="px-2 py-0.5 rounded text-xs" style="background:#2e2510; color:#f59e0b;">待審核</span></td>
+          </tr>
+          <tr>
+            <td class="py-3 text-slate-400">12/08</td>
+            <td class="py-3 font-sans">經銷商批量訂單</td>
+            <td class="py-3 text-slate-400">營業收入</td>
+            <td class="py-3 text-right up">+ 652,300</td>
+            <td class="py-3 text-right"><span class="px-2 py-0.5 rounded text-xs" style="background:#0f2e22; color:#10b981;">已入帳</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
