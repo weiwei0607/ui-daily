@@ -1,0 +1,141 @@
+<!-- style #10 Aurora UI -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星語 StarWhisper｜每日星座運勢</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Quicksand','Zen Maru Gothic',sans-serif;
+    background: radial-gradient(circle at 15% 15%, #0080ff33, transparent 45%),
+                radial-gradient(circle at 85% 20%, #8b00ff44, transparent 50%),
+                radial-gradient(circle at 50% 90%, #ff149355, transparent 55%),
+                #0b0a1f;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .font-display{ font-family:'Zen Maru Gothic','Quicksand',sans-serif; }
+  .aurora-blob{
+    position:absolute; border-radius:9999px; filter: blur(70px); opacity:.55;
+    animation: float 16s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(30px,-40px) scale(1.15); }
+  }
+  .glass{
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.18);
+  }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:translateY(0)} }
+  .fade-up{ animation: fadeUp .8s ease both; }
+</style>
+</head>
+<body class="text-white">
+
+<div class="aurora-blob w-96 h-96 bg-cyan-400" style="top:-6rem; left:-6rem;"></div>
+<div class="aurora-blob w-80 h-80 bg-fuchsia-500" style="top:10rem; right:-4rem; animation-delay:-4s;"></div>
+<div class="aurora-blob w-72 h-72 bg-indigo-500" style="bottom:-4rem; left:30%; animation-delay:-8s;"></div>
+
+<header class="relative z-10 max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
+  <span class="font-display font-bold text-xl">✨ 星語 <span class="font-normal text-white/70">StarWhisper</span></span>
+  <nav class="hidden md:flex gap-6 text-sm text-white/70 font-display">
+    <a href="#today" class="hover:text-white">今日運勢</a>
+    <a href="#chart" class="hover:text-white">星盤</a>
+    <a href="#plans" class="hover:text-white">方案</a>
+  </nav>
+  <button class="font-display text-sm font-semibold px-4 py-2 rounded-full glass">開始測算</button>
+</header>
+
+<section class="relative z-10 max-w-5xl mx-auto px-6 pt-10 pb-16 text-center">
+  <p class="font-display text-sm text-white/60 mb-3 fade-up">2026 年 12 月 16 日・星期三</p>
+  <h1 class="font-display font-black text-4xl md:text-6xl leading-tight fade-up" style="animation-delay:.1s">
+    讓極光<br class="md:hidden">告訴你今天的運勢
+  </h1>
+  <p class="mt-5 text-white/70 max-w-lg mx-auto fade-up" style="animation-delay:.2s">
+    輸入出生資料，星語會用你的星盤算出每日運勢、幸運色與適合的小行動。
+  </p>
+</section>
+
+<section id="today" class="relative z-10 max-w-5xl mx-auto px-6 pb-16">
+  <div class="glass rounded-3xl p-8 md:p-10 grid md:grid-cols-3 gap-8 items-center">
+    <div class="md:col-span-2">
+      <p class="font-display text-sm text-white/60 mb-2">雙魚座・今日整體</p>
+      <div class="flex items-end gap-2 mb-4">
+        <span class="font-display font-black text-5xl">88</span>
+        <span class="font-display text-white/60 mb-1">/ 100</span>
+      </div>
+      <p class="text-white/80 leading-relaxed">
+        月亮移動到你的溝通宮，今天特別適合把卡住的對話說開。工作上的靈感會比平常多，記得隨手寫下來，別讓它飄走。
+      </p>
+    </div>
+    <div class="space-y-4">
+      <div class="glass rounded-2xl p-4 text-center">
+        <p class="font-display text-xs text-white/60 mb-2">幸運色</p>
+        <div class="w-10 h-10 rounded-full mx-auto" style="background:#8b00ff; box-shadow:0 0 18px #8b00ff99;"></div>
+        <p class="font-display text-sm mt-2">薰衣紫</p>
+      </div>
+      <div class="glass rounded-2xl p-4 text-center">
+        <p class="font-display text-xs text-white/60 mb-2">幸運數字</p>
+        <p class="font-display font-bold text-2xl">7</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chart" class="relative z-10 max-w-5xl mx-auto px-6 pb-16">
+  <h2 class="font-display font-bold text-2xl md:text-3xl mb-6 text-center">五大面向</h2>
+  <div class="grid md:grid-cols-5 gap-4">
+    <div class="glass rounded-2xl p-5 text-center">
+      <p class="font-display text-sm text-white/60 mb-3">愛情</p>
+      <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:72%; background:linear-gradient(90deg,#ff1493,#8b00ff);"></div></div>
+    </div>
+    <div class="glass rounded-2xl p-5 text-center">
+      <p class="font-display text-sm text-white/60 mb-3">事業</p>
+      <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:90%; background:linear-gradient(90deg,#0080ff,#00ffff);"></div></div>
+    </div>
+    <div class="glass rounded-2xl p-5 text-center">
+      <p class="font-display text-sm text-white/60 mb-3">財運</p>
+      <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:60%; background:linear-gradient(90deg,#8b00ff,#ff1493);"></div></div>
+    </div>
+    <div class="glass rounded-2xl p-5 text-center">
+      <p class="font-display text-sm text-white/60 mb-3">健康</p>
+      <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:78%; background:linear-gradient(90deg,#00ffff,#0080ff);"></div></div>
+    </div>
+    <div class="glass rounded-2xl p-5 text-center">
+      <p class="font-display text-sm text-white/60 mb-3">人際</p>
+      <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:84%; background:linear-gradient(90deg,#ff1493,#0080ff);"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="relative z-10 max-w-5xl mx-auto px-6 pb-20">
+  <div class="glass rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <h3 class="font-display font-bold text-2xl mb-2">想看完整年度星盤？</h3>
+      <p class="text-white/70">升級星語 Plus，解鎖流年運勢、合盤分析與每週語音運勢播報。</p>
+    </div>
+    <button id="plusBtn" class="font-display font-bold px-7 py-3 rounded-full shrink-0" style="background:linear-gradient(90deg,#0080ff,#8b00ff,#ff1493); color:#fff;">
+      升級 Plus・$199/月
+    </button>
+  </div>
+  <p id="plusMsg" class="text-center text-white/60 text-sm mt-4 hidden font-display">已為你保留名額，升級頁面準備中 ✨</p>
+</section>
+
+<footer class="relative z-10 text-center text-white/40 text-xs py-8 font-display">
+  © 2026 星語 StarWhisper
+</footer>
+
+<script>
+  document.getElementById('plusBtn').addEventListener('click', () => {
+    document.getElementById('plusMsg').classList.remove('hidden');
+  });
+</script>
+</body>
+</html>

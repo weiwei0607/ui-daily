@@ -1,0 +1,130 @@
+<!-- style #07 Dark Mode (OLED) -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜梭 NightShift｜大夜班排班打卡</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --neon:#39ff14; --bg:#0a0a0a; --card:#121212; }
+  body{ background:var(--bg); font-family:'Noto Sans TC','Space Grotesk',sans-serif; }
+  .font-display{ font-family:'Space Grotesk','Noto Sans TC',sans-serif; }
+  .font-mono{ font-family:'JetBrains Mono',monospace; }
+  .glow{ text-shadow: 0 0 8px rgba(57,255,20,.55), 0 0 22px rgba(57,255,20,.25); }
+  .glow-border{ box-shadow: 0 0 0 1px rgba(57,255,20,.25), 0 0 24px rgba(57,255,20,.08); }
+  .scanline::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background: repeating-linear-gradient(0deg, rgba(57,255,20,.035) 0 1px, transparent 1px 3px);
+  }
+  @keyframes pulseDot{ 0%,100%{opacity:1} 50%{opacity:.25} }
+  .pulse-dot{ animation: pulseDot 1.6s ease-in-out infinite; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)} }
+  .fade-up{ animation: fadeUp .7s ease both; }
+</style>
+</head>
+<body class="text-neutral-200 min-h-screen">
+
+<header class="border-b border-white/10 sticky top-0 z-30 backdrop-blur bg-black/70">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full pulse-dot" style="background:var(--neon)"></span>
+      <span class="font-display font-bold text-lg tracking-wide glow" style="color:var(--neon)">夜梭 <span class="text-neutral-400 font-normal">NightShift</span></span>
+    </div>
+    <nav class="hidden md:flex gap-8 text-sm text-neutral-400 font-display">
+      <a href="#features" class="hover:text-white transition">功能</a>
+      <a href="#schedule" class="hover:text-white transition">排班</a>
+      <a href="#pay" class="hover:text-white transition">津貼試算</a>
+    </nav>
+    <button class="font-display text-sm font-semibold px-4 py-2 rounded-full border" style="border-color:var(--neon); color:var(--neon)">立即打卡</button>
+  </div>
+</header>
+
+<section class="relative overflow-hidden scanline">
+  <div class="max-w-6xl mx-auto px-6 pt-20 pb-16 relative">
+    <p class="font-mono text-xs tracking-[0.3em] mb-5" style="color:var(--neon)">00:00 — 06:00　夜班進行中</p>
+    <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight max-w-3xl fade-up">
+      純黑護眼介面，<br>
+      專為<span class="glow" style="color:var(--neon)">大夜班</span>工作者設計。
+    </h1>
+    <p class="mt-6 text-neutral-400 max-w-xl fade-up" style="animation-delay:.1s">
+      夜梭幫你管理輪班、打卡、津貼試算，深夜使用也不刺眼。螢幕只留一點螢光綠，剩下全部黑掉。
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4 fade-up" style="animation-delay:.2s">
+      <button class="font-display font-semibold px-6 py-3 rounded-full" style="background:var(--neon); color:#0a0a0a">免費加入排班</button>
+      <button class="font-display font-semibold px-6 py-3 rounded-full border border-white/20 text-neutral-200">看看功能</button>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="max-w-6xl mx-auto px-6 py-14">
+  <div class="grid md:grid-cols-3 gap-5">
+    <div class="rounded-2xl p-6 border border-white/10 glow-border" style="background:var(--card)">
+      <p class="font-mono text-xs text-neutral-500 mb-3">PUNCH / 打卡</p>
+      <button id="punchBtn" class="w-full rounded-xl py-8 font-display font-bold text-xl border" style="border-color:var(--neon); color:var(--neon)">
+        尚未打卡
+      </button>
+      <p id="punchTime" class="font-mono text-sm text-neutral-500 mt-3 text-center">點一下記錄上班時間</p>
+    </div>
+    <div class="rounded-2xl p-6 border border-white/10 glow-border" style="background:var(--card)">
+      <p class="font-mono text-xs text-neutral-500 mb-3">THIS WEEK / 本週班表</p>
+      <ul class="space-y-2 font-display text-sm">
+        <li class="flex justify-between py-1.5 border-b border-white/5"><span>週一</span><span class="font-mono" style="color:var(--neon)">22:00–06:00</span></li>
+        <li class="flex justify-between py-1.5 border-b border-white/5"><span>週三</span><span class="font-mono" style="color:var(--neon)">22:00–06:00</span></li>
+        <li class="flex justify-between py-1.5 border-b border-white/5"><span>週五</span><span class="font-mono" style="color:var(--neon)">00:00–08:00</span></li>
+        <li class="flex justify-between py-1.5"><span>週日</span><span class="font-mono text-neutral-600">休假</span></li>
+      </ul>
+    </div>
+    <div class="rounded-2xl p-6 border border-white/10 glow-border" style="background:var(--card)">
+      <p class="font-mono text-xs text-neutral-500 mb-3">ALERT / 提醒</p>
+      <div class="space-y-3 text-sm font-display text-neutral-300">
+        <p>⚠ 連續夜班已達 <span class="font-mono" style="color:var(--neon)">4</span> 天，建議申請補休</p>
+        <p>✓ 本月夜班津貼預估 <span class="font-mono" style="color:var(--neon)">$6,840</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pay" class="max-w-6xl mx-auto px-6 py-14">
+  <h2 class="font-display font-bold text-2xl md:text-3xl mb-8">津貼試算</h2>
+  <div class="rounded-2xl p-8 border border-white/10 glow-border grid md:grid-cols-2 gap-8" style="background:var(--card)">
+    <div>
+      <label class="font-mono text-xs text-neutral-500 block mb-2">本月夜班時數</label>
+      <input id="hoursInput" type="range" min="0" max="160" value="60" class="w-full accent-[#39ff14]">
+      <p class="font-mono text-sm text-neutral-400 mt-2"><span id="hoursVal">60</span> 小時</p>
+    </div>
+    <div class="flex flex-col justify-center">
+      <p class="font-mono text-xs text-neutral-500 mb-1">預估夜班津貼（時薪 $190 × 1.6 倍率）</p>
+      <p class="font-display font-bold text-4xl glow" style="color:var(--neon)">$<span id="payVal">18,240</span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 py-10 text-center text-neutral-600 font-mono text-xs">
+  © 2026 夜梭 NightShift ｜為所有看不到日出的人而做
+</footer>
+
+<script>
+  const punchBtn = document.getElementById('punchBtn');
+  const punchTime = document.getElementById('punchTime');
+  punchBtn.addEventListener('click', () => {
+    const now = new Date();
+    const t = now.toLocaleTimeString('zh-TW', { hour12:false });
+    punchBtn.textContent = '已打卡 ✓';
+    punchTime.textContent = '上班時間：' + t;
+  });
+
+  const hoursInput = document.getElementById('hoursInput');
+  const hoursVal = document.getElementById('hoursVal');
+  const payVal = document.getElementById('payVal');
+  hoursInput.addEventListener('input', () => {
+    const h = Number(hoursInput.value);
+    hoursVal.textContent = h;
+    const pay = Math.round(h * 190 * 1.6);
+    payVal.textContent = pay.toLocaleString('en-US');
+  });
+</script>
+</body>
+</html>

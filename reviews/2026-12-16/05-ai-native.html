@@ -1,0 +1,125 @@
+<!-- style #43 AI-Native -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合規眼 ComplyEye AI｜合約風險健檢</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','Sora',sans-serif;
+    background: linear-gradient(160deg, #0d0b1f 0%, #1a1438 45%, #241a4a 100%);
+    min-height:100vh;
+  }
+  .font-display{ font-family:'Sora','Noto Sans TC',sans-serif; }
+  .grad-text{
+    background: linear-gradient(90deg,#8b7bff,#c77bff,#ff8bd0);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .orb{
+    position:absolute; border-radius:9999px; filter:blur(60px); opacity:.5;
+    background: radial-gradient(circle, #8b7bff, transparent 70%);
+    animation: drift 12s ease-in-out infinite;
+  }
+  @keyframes drift{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-22px)} }
+  .bubble{ background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); }
+  @keyframes typing{ 0%,100%{opacity:.3} 50%{opacity:1} }
+  .dot{ animation: typing 1.2s ease-in-out infinite; }
+  .dot:nth-child(2){ animation-delay:.2s } .dot:nth-child(3){ animation-delay:.4s }
+</style>
+</head>
+<body class="text-white relative overflow-x-hidden">
+
+<div class="orb w-72 h-72" style="top:-4rem; left:-3rem;"></div>
+<div class="orb w-96 h-96" style="bottom:-6rem; right:-4rem; animation-delay:-5s;"></div>
+
+<header class="relative z-10 max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
+  <span class="font-display font-bold text-lg">👁 合規眼 <span class="grad-text font-extrabold">ComplyEye AI</span></span>
+  <button class="font-display text-sm font-semibold px-4 py-2 rounded-full bubble">免費掃一份合約</button>
+</header>
+
+<section class="relative z-10 max-w-3xl mx-auto px-6 pt-10 pb-14 text-center">
+  <h1 class="font-display font-bold text-3xl md:text-5xl leading-tight">
+    上傳合約，<span class="grad-text">AI</span> 幫你抓出<br>藏起來的風險條款
+  </h1>
+  <p class="mt-5 text-white/70 max-w-xl mx-auto">
+    不用懂法律用語。貼上合約內容，合規眼會用白話文告訴你哪裡該小心、哪裡可以談。
+  </p>
+</section>
+
+<section class="relative z-10 max-w-2xl mx-auto px-6 pb-16">
+  <div class="bubble rounded-3xl p-6 md:p-8">
+    <div class="flex gap-3 mb-5">
+      <div class="w-8 h-8 rounded-full bg-white/10 shrink-0 flex items-center justify-center text-sm">你</div>
+      <div class="bubble rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white/90">
+        這是我們跟供應商的採購合約，第 7 條違約金寫 20%，這樣正常嗎？
+      </div>
+    </div>
+    <div id="aiTurn" class="flex gap-3">
+      <div class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-sm" style="background:linear-gradient(135deg,#8b7bff,#ff8bd0);">AI</div>
+      <div id="aiBubble" class="bubble rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white/90 flex gap-1">
+        <span class="dot">●</span><span class="dot">●</span><span class="dot">●</span>
+      </div>
+    </div>
+
+    <div class="mt-6 border-t border-white/10 pt-5">
+      <button id="scanBtn" class="w-full font-display font-semibold py-3 rounded-full" style="background:linear-gradient(90deg,#8b7bff,#ff8bd0); color:#1a1438;">
+        開始分析這份合約
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="relative z-10 max-w-3xl mx-auto px-6 pb-20 hidden">
+  <h2 class="font-display font-bold text-xl mb-5">風險摘要</h2>
+  <div class="grid md:grid-cols-3 gap-4 mb-5">
+    <div class="bubble rounded-2xl p-5 text-center">
+      <p class="text-xs text-white/60 mb-2">整體風險</p>
+      <p class="font-display font-bold text-2xl text-amber-300">中等</p>
+    </div>
+    <div class="bubble rounded-2xl p-5 text-center">
+      <p class="text-xs text-white/60 mb-2">高風險條款</p>
+      <p class="font-display font-bold text-2xl text-rose-300">2 項</p>
+    </div>
+    <div class="bubble rounded-2xl p-5 text-center">
+      <p class="text-xs text-white/60 mb-2">建議修改</p>
+      <p class="font-display font-bold text-2xl text-emerald-300">3 項</p>
+    </div>
+  </div>
+  <div class="space-y-3">
+    <div class="bubble rounded-2xl p-5">
+      <p class="font-display font-semibold text-rose-300 mb-1">⚠ 第 7 條・違約金比例偏高</p>
+      <p class="text-sm text-white/70">20% 違約金高於同業常見的 10–15%，建議談到 15% 以內，並加註以實際損害為上限。</p>
+    </div>
+    <div class="bubble rounded-2xl p-5">
+      <p class="font-display font-semibold text-amber-300 mb-1">△ 第 12 條・交貨延遲定義模糊</p>
+      <p class="text-sm text-white/70">沒有明確定義「延遲」起算時間點，建議補上以驗收單日期為準的條款。</p>
+    </div>
+    <div class="bubble rounded-2xl p-5">
+      <p class="font-display font-semibold text-emerald-300 mb-1">✓ 第 3 條・保密條款</p>
+      <p class="text-sm text-white/70">保密期限與範圍清楚合理，無需調整。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="relative z-10 text-center text-white/40 text-xs py-8 font-display">
+  © 2026 合規眼 ComplyEye AI・分析結果僅供參考，正式簽約前請諮詢律師
+</footer>
+
+<script>
+  setTimeout(() => {
+    document.getElementById('aiBubble').innerHTML =
+      '依業界常見比例，20% 的違約金偏高，建議談到 15% 以內，並加註以實際損害為上限較合理。點下方按鈕看完整合約風險分析。';
+  }, 1400);
+
+  document.getElementById('scanBtn').addEventListener('click', (e) => {
+    e.target.textContent = '分析完成 ✓';
+    document.getElementById('result').classList.remove('hidden');
+    document.getElementById('result').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+</script>
+</body>
+</html>
