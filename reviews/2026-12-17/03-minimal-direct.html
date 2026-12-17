@@ -1,0 +1,88 @@
+<!-- style #23 Minimal & Direct -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一帳 OneLedger · 一屏記完今天的花費</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,900;1,500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC',sans-serif; background:#f6f3ec; color:#1c1a15; min-height:100vh;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  .display{ font-family:'Fraunces','Noto Sans TC',serif; font-feature-settings:"ss01"; }
+  .underline-grow{ background-image: linear-gradient(#1c1a15,#1c1a15); background-size:0% 2px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .25s ease; }
+  .underline-grow:hover{ background-size:100% 2px; }
+</style>
+</head>
+<body class="flex items-center justify-center px-5 py-10">
+
+<div class="w-full max-w-md">
+
+  <p class="text-xs tracking-widest text-neutral-500 uppercase mb-3">2026 年 12 月 17 日 · 星期四</p>
+  <h1 class="display text-[2.6rem] leading-[1.1] font-semibold italic">今天花了多少？</h1>
+  <p class="text-neutral-500 mt-3 text-sm">一帳只做一件事：把今天的支出記完，不用分類、不用相簿、不用理財課程。</p>
+
+  <div class="mt-10 border-t border-neutral-300 pt-8">
+    <p class="text-sm text-neutral-500">今日已記</p>
+    <p class="display text-6xl font-black mt-2">NT$ <span id="total">640</span></p>
+  </div>
+
+  <div class="mt-8 space-y-3" id="list">
+    <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+      <span class="underline-grow cursor-pointer">早餐・豆漿配蛋餅</span>
+      <span class="font-semibold">NT$ 55</span>
+    </div>
+    <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+      <span class="underline-grow cursor-pointer">捷運・上下班</span>
+      <span class="font-semibold">NT$ 60</span>
+    </div>
+    <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+      <span class="underline-grow cursor-pointer">午餐・便當加湯</span>
+      <span class="font-semibold">NT$ 125</span>
+    </div>
+    <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+      <span class="underline-grow cursor-pointer">咖啡・下午提神</span>
+      <span class="font-semibold">NT$ 150</span>
+    </div>
+    <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+      <span class="underline-grow cursor-pointer">晚餐・火鍋店</span>
+      <span class="font-semibold">NT$ 250</span>
+    </div>
+  </div>
+
+  <form id="addForm" class="mt-8 flex gap-2">
+    <input id="itemInput" type="text" placeholder="剛剛買了什麼？" required
+      class="flex-1 bg-transparent border-b border-neutral-400 py-2 text-sm focus:outline-none focus:border-neutral-900 placeholder:text-neutral-400">
+    <input id="amountInput" type="number" placeholder="NT$" required
+      class="w-24 bg-transparent border-b border-neutral-400 py-2 text-sm focus:outline-none focus:border-neutral-900 placeholder:text-neutral-400">
+    <button class="display italic font-semibold px-4 border-b border-neutral-900">加入</button>
+  </form>
+
+  <p class="text-center text-xs text-neutral-400 mt-12">一帳 OneLedger — 不多做，只記完。</p>
+</div>
+
+<script>
+  const list = document.getElementById('list');
+  const totalEl = document.getElementById('total');
+  const form = document.getElementById('addForm');
+  let total = 640;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('itemInput').value.trim();
+    const amount = parseInt(document.getElementById('amountInput').value, 10) || 0;
+    if(!name || !amount) return;
+    const row = document.createElement('div');
+    row.className = 'flex items-center justify-between border-b border-neutral-200 pb-3';
+    row.innerHTML = `<span class="underline-grow cursor-pointer">${name}</span><span class="font-semibold">NT$ ${amount}</span>`;
+    list.appendChild(row);
+    total += amount;
+    totalEl.textContent = total;
+    form.reset();
+  });
+</script>
+</body>
+</html>

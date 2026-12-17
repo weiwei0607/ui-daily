@@ -1,0 +1,116 @@
+<!-- style #14 Liquid Glass -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靜流 LiquidCalm · 每日放鬆與睡眠</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Quicksand','Zen Maru Gothic',sans-serif; background:#201a3d; color:#fff; overflow-x:hidden; }
+  .zen{ font-family:'Zen Maru Gothic','Quicksand',sans-serif; }
+  .bg-flow{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(240,147,251,.55), transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(102,126,234,.6), transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(118,75,162,.65), transparent 55%),
+      linear-gradient(135deg,#1b1438,#2a2158);
+    background-size: 160% 160%;
+    animation: flow 18s ease-in-out infinite;
+  }
+  @keyframes flow{
+    0%,100%{ background-position: 0% 30%; }
+    50%{ background-position: 100% 70%; }
+  }
+  .glass{
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid rgba(255,255,255,.28);
+  }
+  .glow{ box-shadow: 0 0 60px rgba(240,147,251,.25); }
+  input[type=range]{ accent-color:#f093fb; }
+</style>
+</head>
+<body class="min-h-screen relative">
+<div class="bg-flow"></div>
+
+<div class="relative z-10 max-w-md mx-auto px-5 pt-8 pb-16">
+
+  <header class="flex items-center justify-between mb-8">
+    <p class="zen font-bold text-lg">🌙 靜流 LiquidCalm</p>
+    <div class="glass rounded-full px-3 py-1.5 text-xs font-semibold">晚安，小雯</div>
+  </header>
+
+  <div class="glass glow rounded-[32px] p-7 text-center">
+    <p class="text-sm text-white/70 zen font-medium">今晚的放鬆分數</p>
+    <p class="zen font-black text-7xl mt-2 bg-clip-text text-transparent" style="background-image:linear-gradient(135deg,#f093fb,#9bb8ff);-webkit-background-clip:text;">82</p>
+    <p class="text-sm text-white/70 mt-1">比昨晚平穩 +6 分</p>
+    <div class="flex justify-center gap-6 mt-6 text-xs">
+      <div><p class="text-white/60">心率</p><p class="font-bold text-base mt-0.5">61 bpm</p></div>
+      <div><p class="text-white/60">呼吸</p><p class="font-bold text-base mt-0.5">13 次/分</p></div>
+      <div><p class="text-white/60">入睡時間</p><p class="font-bold text-base mt-0.5">23:42</p></div>
+    </div>
+  </div>
+
+  <div class="glass rounded-[28px] p-6 mt-5">
+    <p class="zen font-bold text-base mb-3">🫧 一分鐘呼吸練習</p>
+    <div class="flex items-center justify-center py-6">
+      <div id="breathCircle" class="rounded-full glow" style="width:120px;height:120px;background:radial-gradient(circle,rgba(240,147,251,.9),rgba(102,126,234,.5));transition:transform 4s ease-in-out;"></div>
+    </div>
+    <p id="breathLabel" class="text-center text-sm text-white/80 zen font-medium">點一下開始「吸氣」</p>
+    <button id="breathBtn" class="glass w-full mt-4 py-2.5 rounded-full zen font-bold text-sm hover:bg-white/20 transition">開始練習</button>
+  </div>
+
+  <div class="glass rounded-[28px] p-6 mt-5">
+    <p class="zen font-bold text-base mb-4">🎧 今晚想聽什麼</p>
+    <div class="space-y-3">
+      <div class="flex items-center justify-between glass rounded-2xl px-4 py-3">
+        <span class="text-sm font-medium">🌊 海浪與遠方雷雨</span>
+        <button class="text-xs font-bold px-3 py-1 rounded-full" style="background:#f093fb;color:#201a3d;">播放</button>
+      </div>
+      <div class="flex items-center justify-between glass rounded-2xl px-4 py-3">
+        <span class="text-sm font-medium">🌲 森林夜間白噪音</span>
+        <button class="text-xs font-bold px-3 py-1 rounded-full bg-white/20">播放</button>
+      </div>
+      <div class="flex items-center justify-between glass rounded-2xl px-4 py-3">
+        <span class="text-sm font-medium">🔔 西藏頌缽冥想</span>
+        <button class="text-xs font-bold px-3 py-1 rounded-full bg-white/20">播放</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass rounded-[28px] p-6 mt-5">
+    <p class="zen font-bold text-base mb-3">調整明早喚醒的溫柔程度</p>
+    <input id="gentle" type="range" min="1" max="5" value="3" class="w-full">
+    <div class="flex justify-between text-xs text-white/60 mt-2">
+      <span>輕音樂漸強</span><span>晨光模擬</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const btn = document.getElementById('breathBtn');
+  const circle = document.getElementById('breathCircle');
+  const label = document.getElementById('breathLabel');
+  let running = false, phase = 0;
+  const phases = ['吸氣…', '停留…', '吐氣…', '停留…'];
+  function tick(){
+    if(!running) return;
+    label.textContent = phases[phase % 4];
+    circle.style.transform = (phase % 4 === 0) ? 'scale(1.4)' : (phase % 4 === 2) ? 'scale(0.75)' : 'scale(1.1)';
+    phase++;
+    setTimeout(tick, 4000);
+  }
+  btn.addEventListener('click', () => {
+    running = !running;
+    btn.textContent = running ? '停止練習' : '開始練習';
+    if(running){ phase = 0; tick(); } else { circle.style.transform='scale(1)'; label.textContent = '點一下開始「吸氣」'; }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!-- style #29 Heatmap & Density -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脈流 PulseMap · 門市人流熱力後台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'IBM Plex Sans TC',sans-serif; background:#0f172a; color:#e2e8f0; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .cell{ aspect-ratio:1; border-radius:4px; }
+  .panel{ background:#1e293b; border:1px solid #334155; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex">
+  <aside class="w-56 shrink-0 hidden md:flex flex-col border-r border-slate-700 min-h-screen px-5 py-6">
+    <p class="font-bold text-lg mb-8">脈流 <span class="text-sky-400">PulseMap</span></p>
+    <nav class="space-y-1 text-sm">
+      <a class="block px-3 py-2 rounded-lg bg-sky-500/15 text-sky-300 font-semibold">人流熱力</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-400">門市總覽</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-400">動線分析</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-400">排班建議</a>
+      <a class="block px-3 py-2 rounded-lg hover:bg-slate-800 text-slate-400">報表匯出</a>
+    </nav>
+    <div class="mt-auto panel rounded-xl p-4 text-xs text-slate-400">
+      <p class="mono text-sky-400 mb-1">SYNC</p>
+      上次更新 <span class="mono text-slate-200">2 分鐘前</span>
+    </div>
+  </aside>
+
+  <main class="flex-1 px-6 py-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div>
+        <h1 class="text-xl font-bold">信義直營店・即時人流密度</h1>
+        <p class="text-slate-400 text-sm mt-1">依 1 樓賣場格位統計，每 5 分鐘更新一次</p>
+      </div>
+      <select class="panel rounded-lg px-3 py-2 text-sm">
+        <option>今日・12/17（週四）</option>
+        <option>昨日・12/16</option>
+        <option>上週同日</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="panel rounded-xl p-4">
+        <p class="text-xs text-slate-400">目前在店人數</p>
+        <p class="mono text-3xl font-bold mt-1 text-sky-400">184</p>
+        <p class="text-xs text-emerald-400 mt-1 mono">▲ 12% 較昨日同時段</p>
+      </div>
+      <div class="panel rounded-xl p-4">
+        <p class="text-xs text-slate-400">平均停留時間</p>
+        <p class="mono text-3xl font-bold mt-1">21.4<span class="text-base text-slate-400">分</span></p>
+        <p class="text-xs text-slate-500 mt-1 mono">持平</p>
+      </div>
+      <div class="panel rounded-xl p-4">
+        <p class="text-xs text-slate-400">最壅塞格位</p>
+        <p class="text-xl font-bold mt-1">B2・試衣間</p>
+        <p class="text-xs text-rose-400 mt-1 mono">密度 92%</p>
+      </div>
+      <div class="panel rounded-xl p-4">
+        <p class="text-xs text-slate-400">結帳平均等候</p>
+        <p class="mono text-3xl font-bold mt-1 text-amber-400">6.8<span class="text-base text-slate-400">分</span></p>
+        <p class="text-xs text-rose-400 mt-1 mono">▲ 建議加開櫃檯</p>
+      </div>
+    </div>
+
+    <div class="panel rounded-xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <p class="font-semibold text-sm">賣場格位熱力圖</p>
+        <div class="flex items-center gap-2 text-xs mono text-slate-400">
+          <span>低</span>
+          <div class="flex h-2 w-28 rounded-full overflow-hidden">
+            <div class="flex-1" style="background:#1e293b"></div>
+            <div class="flex-1" style="background:#1d4ed8"></div>
+            <div class="flex-1" style="background:#0ea5e9"></div>
+            <div class="flex-1" style="background:#38bdf8"></div>
+            <div class="flex-1" style="background:#f43f5e"></div>
+          </div>
+          <span>高</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-8 gap-1.5" id="grid"></div>
+      <div class="flex gap-6 mt-4 text-xs text-slate-400 mono">
+        <span>A 入口區</span><span>B 試衣間</span><span>C 配件櫃</span><span>D 結帳區</span>
+      </div>
+    </div>
+
+    <div class="panel rounded-xl p-5">
+      <p class="font-semibold text-sm mb-4">今日每小時進店人次</p>
+      <svg viewBox="0 0 560 140" class="w-full h-32">
+        <polyline fill="none" stroke="#38bdf8" stroke-width="2.5"
+          points="0,120 70,105 140,90 210,55 280,40 350,50 420,30 490,45 560,70"/>
+        <polyline fill="rgba(56,189,248,.12)" stroke="none"
+          points="0,120 70,105 140,90 210,55 280,40 350,50 420,30 490,45 560,70 560,140 0,140"/>
+      </svg>
+      <div class="flex justify-between text-xs text-slate-500 mono mt-1">
+        <span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span><span>19:00</span><span>21:00</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const colors = ['#1e293b','#1e3a8a','#1d4ed8','#0ea5e9','#38bdf8','#f43f5e'];
+  const grid = document.getElementById('grid');
+  for(let i=0;i<32;i++){
+    const v = Math.random();
+    const c = document.createElement('div');
+    c.className = 'cell';
+    const idx = Math.min(colors.length-1, Math.floor(v*colors.length));
+    c.style.background = colors[idx];
+    c.title = `密度 ${(v*100).toFixed(0)}%`;
+    grid.appendChild(c);
+  }
+</script>
+</body>
+</html>

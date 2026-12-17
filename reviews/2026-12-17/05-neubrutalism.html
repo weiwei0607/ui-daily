@@ -1,0 +1,87 @@
+<!-- style #38 Neubrutalism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>換換 SwapGo · 社區二手交換</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC',sans-serif; background:#fdf6e3; color:#111; }
+  .display{ font-family:'Archivo Black','Noto Sans TC',sans-serif; }
+  .brut{ border:3px solid #111; box-shadow:6px 6px 0 #111; }
+  .brut-sm{ border:3px solid #111; box-shadow:4px 4px 0 #111; }
+  .brut-btn{ transition: transform .1s, box-shadow .1s; }
+  .brut-btn:active{ transform: translate(4px,4px); box-shadow:0 0 0 #111; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<nav class="brut-sm m-4 md:m-6 px-5 py-4 flex items-center justify-between bg-[#ffe66d]">
+  <p class="display text-xl">🔁 換換 SwapGo</p>
+  <button class="brut-sm brut-btn bg-[#4ecdc4] px-4 py-2 display text-sm">刊登物品</button>
+</nav>
+
+<header class="mx-4 md:mx-6 my-6 p-8 md:p-12 brut bg-[#ff6b6b] text-white">
+  <h1 class="display text-3xl md:text-5xl leading-tight">
+    不想要的東西，<br>換成你想要的東西。
+  </h1>
+  <p class="mt-4 max-w-md font-semibold">不用錢，社區鄰居用「換」的方式流通二手物——換換 SwapGo 已幫 3,200 個鄰居搬過家。</p>
+  <button class="brut brut-btn mt-6 bg-white text-black px-6 py-3 display text-sm">附近有什麼可以換 →</button>
+</header>
+
+<section class="mx-4 md:mx-6 my-8">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="display text-xl md:text-2xl">附近在換・大安區</h2>
+    <div class="flex gap-2">
+      <button class="brut-sm brut-btn px-3 py-1.5 text-xs font-bold bg-white">全部</button>
+      <button class="brut-sm brut-btn px-3 py-1.5 text-xs font-bold bg-[#4ecdc4]">家電</button>
+      <button class="brut-sm brut-btn px-3 py-1.5 text-xs font-bold bg-white">書籍</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="brut bg-white p-5">
+      <div class="h-28 brut-sm bg-[#a388ee] flex items-center justify-center text-4xl">☕</div>
+      <p class="display text-base mt-3">義式半自動咖啡機</p>
+      <p class="text-sm font-semibold mt-1 text-neutral-600">想換：烘豆機 / 露營椅</p>
+      <button class="brut-sm brut-btn w-full mt-3 py-2 bg-[#ffe66d] display text-xs">我想換</button>
+    </div>
+    <div class="brut bg-white p-5">
+      <div class="h-28 brut-sm bg-[#4ecdc4] flex items-center justify-center text-4xl">📚</div>
+      <p class="display text-base mt-3">日文學習書一整箱</p>
+      <p class="text-sm font-semibold mt-1 text-neutral-600">想換：英文繪本 / 無條件</p>
+      <button class="brut-sm brut-btn w-full mt-3 py-2 bg-[#ffe66d] display text-xs">我想換</button>
+    </div>
+    <div class="brut bg-white p-5">
+      <div class="h-28 brut-sm bg-[#ff6b6b] flex items-center justify-center text-4xl">🚲</div>
+      <p class="display text-base mt-3">兒童腳踏車（已學會）</p>
+      <p class="text-sm font-semibold mt-1 text-neutral-600">想換：直排輪 / 滑板</p>
+      <button class="brut-sm brut-btn w-full mt-3 py-2 bg-[#ffe66d] display text-xs">我想換</button>
+    </div>
+  </div>
+</section>
+
+<section class="mx-4 md:mx-6 my-10 grid md:grid-cols-3 gap-5">
+  <div class="brut bg-[#4ecdc4] p-6">
+    <p class="display text-4xl">3,200+</p>
+    <p class="font-semibold mt-2 text-sm">社區鄰居已加入交換</p>
+  </div>
+  <div class="brut bg-[#ffe66d] p-6">
+    <p class="display text-4xl">890</p>
+    <p class="font-semibold mt-2 text-sm">本月成功換成的物品</p>
+  </div>
+  <div class="brut bg-white p-6">
+    <p class="display text-4xl">0元</p>
+    <p class="font-semibold mt-2 text-sm">平台永遠不收手續費</p>
+  </div>
+</section>
+
+<footer class="mx-4 md:mx-6 mb-8 brut-sm bg-[#111] text-white p-6 text-center display text-sm">
+  換換 SwapGo — 丟掉太可惜，換一個剛剛好
+</footer>
+
+</body>
+</html>

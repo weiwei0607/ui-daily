@@ -1,0 +1,133 @@
+<!-- style #06 Vibrant Block -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色塊 ColorBlock · 創作者協作看板</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cyan:#00ffff; --magenta:#bf00ff; --lime:#39ff14; --pink:#ff1493; --ink:#0a0a0a;
+  }
+  body{ font-family:'Noto Sans TC','Space Grotesk',sans-serif; background:#0a0a0a; color:#fff; }
+  .display{ font-family:'Space Grotesk','Noto Sans TC',sans-serif; }
+  .block-card{ border:4px solid #0a0a0a; box-shadow: 8px 8px 0 #0a0a0a; transition: transform .15s ease; }
+  .block-card:hover{ transform: translate(-3px,-3px); box-shadow: 11px 11px 0 #0a0a0a; }
+  .chip{ border:3px solid #0a0a0a; font-weight:700; }
+  .scroll-lane::-webkit-scrollbar{ height:10px; }
+  .scroll-lane::-webkit-scrollbar-thumb{ background:#0a0a0a; border-radius:0; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<nav class="flex items-center justify-between px-6 md:px-10 py-5" style="background:var(--lime);">
+  <div class="display font-bold text-xl text-black tracking-tight">▣ 色塊 ColorBlock</div>
+  <div class="hidden md:flex items-center gap-6 text-black font-bold text-sm display">
+    <a href="#" class="hover:underline">看板</a>
+    <a href="#" class="hover:underline">團隊</a>
+    <a href="#" class="hover:underline">檔案庫</a>
+  </div>
+  <button class="chip bg-black text-white px-4 py-2 text-sm display">免費開始</button>
+</nav>
+
+<header class="px-6 md:px-10 py-14 md:py-20" style="background:linear-gradient(135deg,var(--magenta),var(--cyan) 70%);">
+  <div class="max-w-4xl">
+    <span class="chip inline-block bg-white text-black text-xs px-3 py-1 display mb-5">給創意團隊的看板</span>
+    <h1 class="display font-bold text-4xl md:text-6xl leading-[1.05] text-black">
+      專案不用灰階也能<br>管得清清楚楚
+    </h1>
+    <p class="mt-6 text-black/80 text-lg max-w-xl font-medium">
+      色塊 ColorBlock 用高飽和色塊取代冗長的清單——一眼看出哪個任務卡住、誰超載、下一步該做什麼。
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <button class="chip bg-black text-white px-6 py-3 display font-bold">建立第一個看板 →</button>
+      <button class="chip bg-white text-black px-6 py-3 display font-bold">看 90 秒介紹</button>
+    </div>
+  </div>
+</header>
+
+<section class="px-6 md:px-10 py-14" style="background:#0a0a0a;">
+  <h2 class="display font-bold text-2xl md:text-3xl mb-8">本週 · 插畫組看板</h2>
+  <div class="scroll-lane overflow-x-auto pb-4">
+    <div class="flex gap-5 min-w-max">
+
+      <div class="w-72">
+        <div class="chip px-3 py-1.5 mb-3 inline-block" style="background:var(--pink);color:#000;">待處理 · 4</div>
+        <div class="space-y-4">
+          <div class="block-card rounded-none p-4" style="background:var(--lime);color:#000;">
+            <p class="display font-bold text-base">品牌插畫 Vol.3</p>
+            <p class="text-sm mt-1 font-medium">交期 12/22 · 阿凱</p>
+          </div>
+          <div class="block-card rounded-none p-4" style="background:#fff;color:#000;">
+            <p class="display font-bold text-base">社群貼文四宮格</p>
+            <p class="text-sm mt-1 font-medium">交期 12/19 · 小魚</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-72">
+        <div class="chip px-3 py-1.5 mb-3 inline-block" style="background:var(--cyan);color:#000;">進行中 · 3</div>
+        <div class="space-y-4">
+          <div class="block-card rounded-none p-4" style="background:var(--magenta);color:#fff;">
+            <p class="display font-bold text-base">App 上架視覺套組</p>
+            <p class="text-sm mt-1 font-medium">交期 12/18 · 阿凱</p>
+            <div class="mt-3 h-2 bg-black/30"><div class="h-2" style="width:65%;background:#000;"></div></div>
+          </div>
+          <div class="block-card rounded-none p-4" style="background:#fff;color:#000;">
+            <p class="display font-bold text-base">官網首頁改版</p>
+            <p class="text-sm mt-1 font-medium">交期 12/20 · 小雨</p>
+            <div class="mt-3 h-2 bg-black/30"><div class="h-2" style="width:30%;background:#000;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-72">
+        <div class="chip px-3 py-1.5 mb-3 inline-block" style="background:#fff;color:#000;">待審核 · 2</div>
+        <div class="space-y-4">
+          <div class="block-card rounded-none p-4" style="background:var(--lime);color:#000;">
+            <p class="display font-bold text-base">週年慶 Banner</p>
+            <p class="text-sm mt-1 font-medium">客戶：晴天咖啡</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-72">
+        <div class="chip px-3 py-1.5 mb-3 inline-block" style="background:#22c55e;color:#000;">已完成 · 12</div>
+        <div class="space-y-4">
+          <div class="block-card rounded-none p-4 opacity-70" style="background:#fff;color:#000;text-decoration:line-through;">
+            <p class="display font-bold text-base">中秋節活動插畫</p>
+            <p class="text-sm mt-1 font-medium">本週交付 · 小魚</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="px-6 md:px-10 py-16" style="background:var(--pink);">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
+    <div class="block-card rounded-none p-6 bg-white text-black">
+      <p class="display font-bold text-4xl">38%</p>
+      <p class="mt-2 font-medium text-sm">任務延遲率下降（導入後 60 天）</p>
+    </div>
+    <div class="block-card rounded-none p-6" style="background:var(--lime);color:#000;">
+      <p class="display font-bold text-4xl">5.2k</p>
+      <p class="mt-2 font-medium text-sm">本月完成的任務卡片數</p>
+    </div>
+    <div class="block-card rounded-none p-6 bg-black text-white">
+      <p class="display font-bold text-4xl">24</p>
+      <p class="mt-2 font-medium text-sm">同時在線協作的創意團隊</p>
+    </div>
+  </div>
+</section>
+
+<footer class="px-6 md:px-10 py-10 text-center text-sm text-white/60 display" style="background:#0a0a0a;">
+  © 2026 色塊 ColorBlock・為創意團隊而生
+</footer>
+
+</body>
+</html>
