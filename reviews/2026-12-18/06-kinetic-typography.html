@@ -1,0 +1,105 @@
+<!-- style #48 Kinetic Typography -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聲浪 SOUND WAVE LIVE · 跨年音浪祭</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC',sans-serif; background:#0a0a0a; color:#fff; overflow-x:hidden; }
+  .disp{ font-family:'Bebas Neue','Noto Sans TC',sans-serif; letter-spacing:.02em; }
+  .marquee{ white-space:nowrap; animation:slide 18s linear infinite; }
+  @keyframes slide{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .pulse-text{ animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.4; } }
+  .letter{ display:inline-block; opacity:0; transform:translateY(40px); transition:opacity .5s ease, transform .5s ease; }
+  .letter.show{ opacity:1; transform:translateY(0); }
+  .count-wrap span{ font-variant-numeric:tabular-nums; }
+  .glow{ text-shadow: 0 0 40px rgba(255,61,0,.6); }
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 inset-x-0 z-20 flex justify-between items-center px-6 py-4 bg-black/60 backdrop-blur">
+  <p class="disp text-2xl">聲浪</p>
+  <button id="buy-btn" class="px-5 py-2 bg-[#ff3d00] disp text-lg">搶票</button>
+</header>
+
+<section class="h-screen flex flex-col items-center justify-center relative px-6 text-center">
+  <h1 class="disp glow leading-none" style="font-size:clamp(3.5rem,16vw,11rem)" id="kinetic-title"></h1>
+  <p class="text-sm md:text-base tracking-[0.3em] text-neutral-400 mt-6 pulse-text">12.31 午夜起・連續跨到元旦日出</p>
+  <div class="absolute bottom-10 text-xs text-neutral-500">↓ 向下滾動</div>
+</section>
+
+<div class="bg-[#ff3d00] text-black py-3 overflow-hidden">
+  <div class="marquee disp text-3xl">
+    <span class="mx-6">跨年倒數 · 不睡到天亮</span><span class="mx-6">三組 DJ 接力</span><span class="mx-6">日出前限定煙火秀</span>
+    <span class="mx-6">跨年倒數 · 不睡到天亮</span><span class="mx-6">三組 DJ 接力</span><span class="mx-6">日出前限定煙火秀</span>
+  </div>
+</div>
+
+<section class="max-w-4xl mx-auto px-6 py-24 text-center">
+  <p class="disp text-5xl md:text-7xl mb-10">距離開場還剩</p>
+  <div class="count-wrap flex justify-center gap-6 md:gap-10 disp text-6xl md:text-8xl">
+    <div><span id="cd-days">00</span><p class="text-xs text-neutral-400 tracking-widest mt-2">天</p></div>
+    <div><span id="cd-hours">00</span><p class="text-xs text-neutral-400 tracking-widest mt-2">時</p></div>
+    <div><span id="cd-mins">00</span><p class="text-xs text-neutral-400 tracking-widest mt-2">分</p></div>
+    <div><span id="cd-secs">00</span><p class="text-xs text-neutral-400 tracking-widest mt-2">秒</p></div>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 pb-28 grid md:grid-cols-3 gap-8 text-center">
+  <div>
+    <p class="disp text-5xl text-[#ff3d00] mb-2">00:00</p>
+    <p class="text-sm text-neutral-300">開場・暖場 DJ 接力</p>
+  </div>
+  <div>
+    <p class="disp text-5xl text-[#ff3d00] mb-2">02:00</p>
+    <p class="text-sm text-neutral-300">主舞台・全場最高潮</p>
+  </div>
+  <div>
+    <p class="disp text-5xl text-[#ff3d00] mb-2">05:30</p>
+    <p class="text-sm text-neutral-300">日出前・限定煙火收尾</p>
+  </div>
+</section>
+
+<footer class="text-center text-neutral-500 text-xs py-10 border-t border-neutral-800">聲浪 SOUND WAVE LIVE © 2026 · 現場禁止酒駕，請安排代駕</footer>
+
+<script>
+  const title = '一起吼到跨年';
+  const el = document.getElementById('kinetic-title');
+  title.split('').forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'letter';
+    span.textContent = ch;
+    span.style.transitionDelay = (i * 60) + 'ms';
+    el.appendChild(span);
+  });
+  requestAnimationFrame(() => {
+    setTimeout(() => el.querySelectorAll('.letter').forEach(s => s.classList.add('show')), 100);
+  });
+
+  document.getElementById('buy-btn').addEventListener('click', () => {
+    alert('票券頁準備中，敬請期待開賣通知！');
+  });
+
+  const target = new Date('2026-12-31T16:00:00+08:00').getTime();
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!-- style #18 Zero Interface -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留白 Blankspace · 沉浸式書寫</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400;0,600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Newsreader','Noto Serif TC',serif; background:#fafaf7; color:#2b2926; }
+  .fade-in{ opacity:0; transform:translateY(10px); transition:opacity .8s ease, transform .8s ease; }
+  .fade-in.show{ opacity:1; transform:translateY(0); }
+  textarea{ caret-color:#2b2926; }
+  textarea::placeholder{ color:#b8b2a8; font-style:italic; }
+  .done-badge{ opacity:0; transition:opacity .5s ease; }
+  .done-badge.show{ opacity:1; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="max-w-2xl mx-auto px-6 py-24">
+
+  <div class="fade-in text-center mb-20" id="intro">
+    <p class="text-xs tracking-[0.3em] text-neutral-400 mb-6">留白</p>
+    <p class="text-lg md:text-xl italic text-neutral-600 leading-loose">
+      不是空白頁面讓你害怕的那種空，<br>是把其他一切收起來、只留下你和文字的那種空。
+    </p>
+  </div>
+
+  <div class="fade-in" id="writer" style="transition-delay:.3s">
+    <textarea
+      id="editor"
+      class="w-full min-h-[50vh] bg-transparent border-none outline-none resize-none text-xl md:text-2xl leading-loose"
+      placeholder="在這裡開始寫。沒有工具列、沒有儲存按鈕提醒你——打字就是儲存。"
+    ></textarea>
+  </div>
+
+  <div class="fade-in flex items-center justify-between text-xs text-neutral-400 mt-6 pt-6 border-t border-neutral-200" id="status-bar" style="transition-delay:.5s">
+    <span id="word-count">0 字</span>
+    <span id="done-badge" class="done-badge">✓ 今日已寫滿 300 字，已自動留存</span>
+    <span id="time-display"></span>
+  </div>
+
+  <div class="fade-in text-center mt-24 text-sm text-neutral-400" style="transition-delay:.7s">
+    <p>每天寫，不必多。留白只記錄字數與時間，不記錄內容。</p>
+  </div>
+
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      requestAnimationFrame(() => el.classList.add('show'));
+    });
+  });
+
+  const editor = document.getElementById('editor');
+  const wordCount = document.getElementById('word-count');
+  const doneBadge = document.getElementById('done-badge');
+  let announced = false;
+
+  editor.addEventListener('input', () => {
+    const chars = editor.value.replace(/\s/g, '').length;
+    wordCount.textContent = chars + ' 字';
+    if (chars >= 300 && !announced) {
+      announced = true;
+      doneBadge.classList.add('show');
+    } else if (chars < 300 && announced) {
+      announced = false;
+      doneBadge.classList.remove('show');
+    }
+  });
+
+  function updateTime() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('time-display').textContent = `${h}:${m}`;
+  }
+  updateTime();
+  setInterval(updateTime, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!-- style #20 Hero-Centric -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暖呼吸 WarmBreath · 五分鐘冥想</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Quicksand','Zen Maru Gothic',sans-serif; background:linear-gradient(160deg,#fff3e6 0%,#ffe3d6 45%,#ffd9ea 100%); color:#4a3b35; }
+  .disp{ font-family:'Baloo 2','Zen Maru Gothic',sans-serif; }
+  .blob{ position:absolute; border-radius:50%; filter:blur(40px); opacity:.55; }
+  .soft-card{ border-radius:28px; background:#fff; box-shadow: 8px 8px 24px rgba(220,170,150,.35), -6px -6px 18px rgba(255,255,255,.9); }
+  .soft-btn{ border-radius:999px; box-shadow: 6px 6px 16px rgba(220,170,150,.4), -4px -4px 12px rgba(255,255,255,.8); transition:transform .2s; }
+  .soft-btn:active{ transform:scale(.96); }
+  .ring{ transform-origin:center; transform:rotate(-90deg); transition:stroke-dashoffset 1s ease; }
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden relative">
+
+<div class="blob w-72 h-72 bg-orange-200 -top-10 -left-16"></div>
+<div class="blob w-96 h-96 bg-pink-200 top-40 -right-24"></div>
+<div class="blob w-60 h-60 bg-yellow-100 bottom-0 left-10"></div>
+
+<section class="relative max-w-3xl mx-auto px-6 pt-20 pb-24 text-center">
+  <p class="disp text-sm px-4 py-1.5 bg-white/70 rounded-full inline-block mb-6 shadow-sm">🌤️ 今天，先給自己五分鐘</p>
+  <h1 class="disp text-5xl md:text-7xl font-extrabold leading-tight mb-6" style="color:#c6633f;">
+    暖呼吸<br class="md:hidden">WarmBreath
+  </h1>
+  <p class="text-lg md:text-xl max-w-xl mx-auto mb-10 text-[#6b564c]">
+    不用盤腿、不用安靜的房間。戴上耳機，跟著呼吸圈走一圈，五分鐘後你會感覺肩膀鬆了一點。
+  </p>
+  <button id="start-btn" class="soft-btn disp text-lg px-10 py-4 bg-[#ff9d6c] text-white font-bold inline-flex items-center gap-2">
+    開始練習 🍃
+  </button>
+</section>
+
+<section class="relative max-w-sm mx-auto px-6 pb-20" id="session" style="display:none">
+  <div class="soft-card p-10 flex flex-col items-center">
+    <svg width="200" height="200" viewBox="0 0 200 200" class="mb-6">
+      <circle cx="100" cy="100" r="86" fill="none" stroke="#ffe3d6" stroke-width="14"/>
+      <circle id="progress-ring" class="ring" cx="100" cy="100" r="86" fill="none" stroke="#ff9d6c" stroke-width="14"
+        stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540"/>
+      <text id="breath-label" x="100" y="108" text-anchor="middle" font-size="26" font-weight="700" fill="#c6633f" font-family="Baloo 2, sans-serif">吸氣</text>
+    </svg>
+    <p class="disp text-2xl mb-1" id="cycle-count">第 1 / 5 輪</p>
+    <p class="text-sm text-[#8a7066]">跟著圈的節奏慢慢呼吸就好</p>
+  </div>
+</section>
+
+<section class="relative max-w-4xl mx-auto px-6 pb-24 grid md:grid-cols-3 gap-6">
+  <div class="soft-card p-6 text-center">
+    <p class="text-3xl mb-2">🌙</p>
+    <p class="disp font-bold mb-1">睡前放鬆</p>
+    <p class="text-sm text-[#6b564c]">降低心率，幫助更快入睡</p>
+  </div>
+  <div class="soft-card p-6 text-center">
+    <p class="text-3xl mb-2">☕</p>
+    <p class="disp font-bold mb-1">會議前定心</p>
+    <p class="text-sm text-[#6b564c]">五分鐘收回飄走的注意力</p>
+  </div>
+  <div class="soft-card p-6 text-center">
+    <p class="text-3xl mb-2">🫂</p>
+    <p class="disp font-bold mb-1">情緒起伏時</p>
+    <p class="text-sm text-[#6b564c]">先呼吸，再決定怎麼回應</p>
+  </div>
+</section>
+
+<script>
+  const startBtn = document.getElementById('start-btn');
+  const session = document.getElementById('session');
+  const ring = document.getElementById('progress-ring');
+  const label = document.getElementById('breath-label');
+  const cycleCount = document.getElementById('cycle-count');
+  const CIRC = 540;
+  let cycle = 1;
+  const totalCycles = 5;
+  let phase = 0;
+
+  function runPhase() {
+    if (cycle > totalCycles) {
+      label.textContent = '完成';
+      cycleCount.textContent = '做得很好 🌿';
+      ring.style.strokeDashoffset = 0;
+      return;
+    }
+    const isInhale = phase % 2 === 0;
+    label.textContent = isInhale ? '吸氣' : '吐氣';
+    ring.style.transition = 'stroke-dashoffset 4s ease';
+    ring.style.strokeDashoffset = isInhale ? 0 : CIRC;
+    cycleCount.textContent = `第 ${cycle} / ${totalCycles} 輪`;
+    phase++;
+    if (phase % 2 === 0) cycle++;
+    setTimeout(runPhase, 4000);
+  }
+
+  startBtn.addEventListener('click', () => {
+    startBtn.parentElement.style.display = 'none';
+    session.style.display = 'block';
+    runPhase();
+  });
+</script>
+</body>
+</html>

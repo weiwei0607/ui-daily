@@ -1,0 +1,163 @@
+<!-- style #32 Drill-Down Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>餐脈 DineLens · 連鎖餐飲營運下鑽後台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'IBM Plex Sans TC',sans-serif; background:#f4f5f7; color:#1f2430; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .card{ background:#fff; border:1px solid #e3e6eb; border-radius:14px; }
+  .up{ color:#15803d; } .down{ color:#dc2626; }
+  tr.region-row{ cursor:pointer; }
+  tr.region-row:hover{ background:#f8fafc; }
+  .bar-fill{ transition: width .5s ease; }
+  .crumb-active{ color:#1f2430; font-weight:600; }
+  .crumb-link{ color:#6b7280; cursor:pointer; }
+  .crumb-link:hover{ text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<div class="flex min-h-screen">
+  <aside class="w-56 bg-white border-r border-neutral-200 p-5 hidden md:block">
+    <p class="font-bold text-lg mb-8">餐脈 <span class="text-neutral-400 text-sm font-normal">DineLens</span></p>
+    <nav class="space-y-1 text-sm">
+      <div class="px-3 py-2 rounded-lg bg-neutral-900 text-white font-medium">營運下鑽</div>
+      <div class="px-3 py-2 rounded-lg text-neutral-500">排班總覽</div>
+      <div class="px-3 py-2 rounded-lg text-neutral-500">食材成本</div>
+      <div class="px-3 py-2 rounded-lg text-neutral-500">顧客評價</div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-6 md:p-8">
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <div>
+        <h1 class="text-xl font-bold">營運下鑽</h1>
+        <p class="text-sm text-neutral-500 mt-1" id="breadcrumb">
+          <span class="crumb-link" data-level="region">全台區域</span>
+        </p>
+      </div>
+      <div class="text-xs text-neutral-400 mono">更新於 2026-12-18 06:12</div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="card p-4">
+        <p class="text-xs text-neutral-500 mb-1">今日總營收</p>
+        <p class="text-2xl font-bold mono">NT$1,842,300</p>
+        <p class="text-xs up mt-1">▲ 6.2% 較昨日</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-xs text-neutral-500 mb-1">分店數</p>
+        <p class="text-2xl font-bold mono">42</p>
+        <p class="text-xs text-neutral-400 mt-1">全數營業中</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-xs text-neutral-500 mb-1">平均翻桌率</p>
+        <p class="text-2xl font-bold mono">3.4</p>
+        <p class="text-xs down mt-1">▼ 0.2 較昨日</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-xs text-neutral-500 mb-1">異常警示</p>
+        <p class="text-2xl font-bold mono text-red-600">2</p>
+        <p class="text-xs text-neutral-400 mt-1">需人工覆核</p>
+      </div>
+    </div>
+
+    <div class="card p-5">
+      <p class="font-semibold text-sm mb-4" id="table-title">依區域檢視營收</p>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-neutral-400 text-xs border-b border-neutral-100">
+            <th class="pb-2 font-medium">名稱</th>
+            <th class="pb-2 font-medium">營收</th>
+            <th class="pb-2 font-medium">佔比</th>
+            <th class="pb-2 font-medium">較昨日</th>
+          </tr>
+        </thead>
+        <tbody id="drill-body"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+  const DATA = {
+    region: [
+      { name: '北區', revenue: 820400, delta: 7.1, stores: ['台北旗艦店','新北板橋店','桃園藝文店'] },
+      { name: '中區', revenue: 512900, delta: 3.8, stores: ['台中公益店','彰化中山店'] },
+      { name: '南區', revenue: 398200, delta: -1.4, stores: ['高雄夢時代店','台南中西店'] },
+      { name: '東區', revenue: 110800, delta: 5.0, stores: ['花蓮站前店'] },
+    ],
+    store: {
+      '台北旗艦店': 338200, '新北板橋店': 266100, '桃園藝文店': 216100,
+      '台中公益店': 302400, '彰化中山店': 210500,
+      '高雄夢時代店': 240600, '台南中西店': 157600,
+      '花蓮站前店': 110800,
+    }
+  };
+
+  const tbody = document.getElementById('drill-body');
+  const breadcrumb = document.getElementById('breadcrumb');
+  const tableTitle = document.getElementById('table-title');
+  let currentRegion = null;
+
+  function renderRegion() {
+    currentRegion = null;
+    tableTitle.textContent = '依區域檢視營收';
+    breadcrumb.innerHTML = '<span class="crumb-active">全台區域</span>';
+    const total = DATA.region.reduce((s, r) => s + r.revenue, 0);
+    tbody.innerHTML = DATA.region.map(r => `
+      <tr class="region-row border-b border-neutral-50" data-region="${r.name}">
+        <td class="py-3 font-medium">📍 ${r.name}</td>
+        <td class="py-3 mono">NT$${r.revenue.toLocaleString('en-US')}</td>
+        <td class="py-3">
+          <div class="flex items-center gap-2">
+            <div class="w-20 h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+              <div class="bar-fill h-full bg-blue-500" style="width:${(r.revenue/total*100).toFixed(0)}%"></div>
+            </div>
+            <span class="mono text-xs text-neutral-500">${(r.revenue/total*100).toFixed(0)}%</span>
+          </div>
+        </td>
+        <td class="py-3 mono ${r.delta >= 0 ? 'up' : 'down'}">${r.delta >= 0 ? '▲' : '▼'} ${Math.abs(r.delta)}%</td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('.region-row').forEach(row => {
+      row.addEventListener('click', () => renderStores(row.dataset.region));
+    });
+  }
+
+  function renderStores(regionName) {
+    currentRegion = regionName;
+    const region = DATA.region.find(r => r.name === regionName);
+    tableTitle.textContent = `${regionName} · 分店明細`;
+    breadcrumb.innerHTML = `<span class="crumb-link" data-level="region">全台區域</span><span class="text-neutral-300 mx-1">/</span><span class="crumb-active">${regionName}</span>`;
+    breadcrumb.querySelector('[data-level="region"]').addEventListener('click', renderRegion);
+    const total = region.stores.reduce((s, name) => s + DATA.store[name], 0);
+    tbody.innerHTML = region.stores.map(name => {
+      const rev = DATA.store[name];
+      return `
+      <tr class="border-b border-neutral-50">
+        <td class="py-3 font-medium">🏪 ${name}</td>
+        <td class="py-3 mono">NT$${rev.toLocaleString('en-US')}</td>
+        <td class="py-3">
+          <div class="flex items-center gap-2">
+            <div class="w-20 h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+              <div class="bar-fill h-full bg-emerald-500" style="width:${(rev/total*100).toFixed(0)}%"></div>
+            </div>
+            <span class="mono text-xs text-neutral-500">${(rev/total*100).toFixed(0)}%</span>
+          </div>
+        </td>
+        <td class="py-3 mono text-neutral-400">—</td>
+      </tr>`;
+    }).join('');
+  }
+
+  renderRegion();
+</script>
+</body>
+</html>

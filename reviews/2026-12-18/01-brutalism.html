@@ -1,0 +1,145 @@
+<!-- style #04 Brutalism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>喧域 LOUDZONE · 地下音樂祭售票</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --red:#ff0000; --blue:#0000ff; --yellow:#ffff00; }
+  body{ font-family:'Space Mono','Noto Sans TC',monospace; background:#ffffff; color:#000; }
+  .disp{ font-family:'Archivo Black','Noto Sans TC',sans-serif; }
+  .hardbox{ border:4px solid #000; box-shadow:8px 8px 0 #000; }
+  .hardbox-sm{ border:3px solid #000; box-shadow:5px 5px 0 #000; }
+  .btn-hard{ border:4px solid #000; box-shadow:6px 6px 0 #000; transition:transform .1s, box-shadow .1s; }
+  .btn-hard:active{ transform:translate(6px,6px); box-shadow:0 0 0 #000; }
+  .marquee-track{ display:inline-block; animation:scrollleft 14s linear infinite; }
+  @keyframes scrollleft{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .tilt{ transform:rotate(-2deg); }
+  .tilt2{ transform:rotate(1.5deg); }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<div class="bg-black text-white py-2 overflow-hidden whitespace-nowrap">
+  <div class="marquee-track text-sm font-bold tracking-widest">
+    <span class="mx-4">⚡ 11/21-11/23 三天不插電不妥協 ⚡</span><span class="mx-4">⚡ 門票倒數中・售完不加場 ⚡</span><span class="mx-4">⚡ 現場禁止錄影・用耳朵記住 ⚡</span>
+    <span class="mx-4">⚡ 11/21-11/23 三天不插電不妥協 ⚡</span><span class="mx-4">⚡ 門票倒數中・售完不加場 ⚡</span><span class="mx-4">⚡ 現場禁止錄影・用耳朵記住 ⚡</span>
+  </div>
+</div>
+
+<header class="border-b-4 border-black px-6 py-10" style="background:var(--yellow)">
+  <div class="max-w-5xl mx-auto">
+    <p class="disp text-sm mb-3 inline-block px-3 py-1 bg-black text-white tilt">地下 · 噪音 · 不設限</p>
+    <h1 class="disp text-6xl md:text-8xl leading-none mb-6">喧域<br>LOUDZONE</h1>
+    <p class="text-base md:text-lg font-bold max-w-xl mb-8">三天三夜、十八組樂團、兩座倉庫舞台。沒有大螢幕、沒有贊助商橫幅，只有音量開到最大的誠實。</p>
+    <a href="#tickets" class="btn-hard disp inline-block px-8 py-4 text-lg" style="background:var(--red); color:#fff;">立刻搶票 →</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 py-14">
+
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-16">
+    <div class="hardbox-sm p-4 text-center" style="background:var(--blue); color:#fff;">
+      <p class="disp text-4xl">18</p><p class="text-xs font-bold mt-1">組演出樂團</p>
+    </div>
+    <div class="hardbox-sm p-4 text-center bg-white">
+      <p class="disp text-4xl">3</p><p class="text-xs font-bold mt-1">天不打烊</p>
+    </div>
+    <div class="hardbox-sm p-4 text-center" style="background:var(--red); color:#fff;">
+      <p class="disp text-4xl">2</p><p class="text-xs font-bold mt-1">座倉庫舞台</p>
+    </div>
+    <div class="hardbox-sm p-4 text-center" style="background:var(--yellow);">
+      <p class="disp text-4xl">0</p><p class="text-xs font-bold mt-1">贊助商橫幅</p>
+    </div>
+  </section>
+
+  <section class="mb-16">
+    <h2 class="disp text-3xl md:text-4xl mb-6 inline-block tilt2 px-2" style="background:#000; color:#fff;">演出陣容</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="hardbox p-5 bg-white">
+        <p class="text-xs font-bold mb-1" style="color:var(--red);">DAY 1 · 主舞台</p>
+        <p class="disp text-2xl mb-2">鐵鏽螺絲</p>
+        <p class="text-sm">工業噪音搖滾，1997 年在地下室成軍，從沒停過。</p>
+      </div>
+      <div class="hardbox p-5 bg-white">
+        <p class="text-xs font-bold mb-1" style="color:var(--blue);">DAY 2 · 倉庫 B</p>
+        <p class="disp text-2xl mb-2">低頻怪物</p>
+        <p class="text-sm">自製合成器配貝斯，現場震到隔壁街區。</p>
+      </div>
+      <div class="hardbox p-5 bg-white">
+        <p class="text-xs font-bold mb-1" style="color:#000;">DAY 3 · 收尾</p>
+        <p class="disp text-2xl mb-2">夜班野狗</p>
+        <p class="text-sm">龐克三人組，表定演 40 分鐘沒一次準時結束。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tickets" class="mb-10">
+    <h2 class="disp text-3xl md:text-4xl mb-6 inline-block tilt px-2" style="background:var(--blue); color:#fff;">選票種</h2>
+    <div class="grid md:grid-cols-3 gap-6" id="ticket-grid">
+      <div class="hardbox p-6 bg-white flex flex-col" data-price="1200">
+        <p class="disp text-xl mb-2">單日票</p>
+        <p class="disp text-4xl mb-4">NT$1,200</p>
+        <ul class="text-sm space-y-1 mb-6 flex-1">
+          <li>✓ 任選一天入場</li>
+          <li>✓ 限量貼紙包</li>
+        </ul>
+        <button class="btn-hard disp py-3 add-ticket" style="background:#000; color:#fff;">加入 1 張</button>
+      </div>
+      <div class="hardbox p-6 flex flex-col" style="background:var(--red); color:#fff;" data-price="3000">
+        <p class="disp text-xl mb-2">三日全通</p>
+        <p class="disp text-4xl mb-4">NT$3,000</p>
+        <ul class="text-sm space-y-1 mb-6 flex-1">
+          <li>✓ 三天不限次進出</li>
+          <li>✓ 限量貼紙包 + T 恤</li>
+          <li>✓ 後台休息區通行</li>
+        </ul>
+        <button class="btn-hard disp py-3 add-ticket" style="background:#000; color:#fff;">加入 1 張</button>
+      </div>
+      <div class="hardbox p-6 bg-white flex flex-col" data-price="800">
+        <p class="disp text-xl mb-2">學生票</p>
+        <p class="disp text-4xl mb-4">NT$800</p>
+        <ul class="text-sm space-y-1 mb-6 flex-1">
+          <li>✓ 任選一天入場</li>
+          <li>✓ 憑學生證現場驗證</li>
+        </ul>
+        <button class="btn-hard disp py-3 add-ticket" style="background:#000; color:#fff;">加入 1 張</button>
+      </div>
+    </div>
+
+    <div class="hardbox mt-8 p-6 bg-white flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <p class="text-xs font-bold text-neutral-500">目前購物車</p>
+        <p class="disp text-3xl" id="cart-total">NT$0</p>
+      </div>
+      <button id="reset-cart" class="btn-hard disp px-6 py-3" style="background:var(--yellow);">清空重選</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t-4 border-black py-8 text-center" style="background:var(--yellow)">
+  <p class="disp text-sm">喧域 LOUDZONE © 2026・退票政策：開演前 7 天皆可全額退款</p>
+</footer>
+
+<script>
+  let total = 0;
+  const totalEl = document.getElementById('cart-total');
+  document.querySelectorAll('.add-ticket').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const price = Number(btn.closest('[data-price]').dataset.price);
+      total += price;
+      totalEl.textContent = 'NT$' + total.toLocaleString('en-US');
+    });
+  });
+  document.getElementById('reset-cart').addEventListener('click', () => {
+    total = 0;
+    totalEl.textContent = 'NT$0';
+  });
+</script>
+</body>
+</html>

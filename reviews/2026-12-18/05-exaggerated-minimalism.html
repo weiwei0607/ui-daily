@@ -1,0 +1,89 @@
+<!-- style #47 Exaggerated Minimalism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>巨構 MONOFORM · 建築設計工作室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Space Grotesk','Noto Sans TC',sans-serif; background:#fff; color:#000; }
+  .huge{ font-size: clamp(4.5rem, 14vw, 13rem); line-height:.88; letter-spacing:-0.03em; }
+  .hr{ border-top:2px solid #000; }
+  .proj-row{ border-bottom:1px solid #000; }
+  .proj-row:hover .proj-name{ letter-spacing:.02em; }
+  .proj-name{ transition:letter-spacing .3s ease; }
+</style>
+</head>
+<body>
+
+<header class="px-6 pt-10 pb-6 flex items-center justify-between">
+  <p class="font-bold tracking-widest text-sm">MONOFORM</p>
+  <p class="text-sm">建築 / 室內 / 策展空間</p>
+</header>
+
+<section class="px-6 pb-16">
+  <h1 class="huge font-bold">少，<br>就夠。</h1>
+</section>
+
+<div class="hr mx-6"></div>
+
+<section class="px-6 py-12 grid md:grid-cols-3 gap-8 text-sm">
+  <div></div>
+  <div class="md:col-span-2 max-w-xl">
+    <p class="mb-6">我們相信空間不需要太多話語。一道牆、一束光、一個留白，往往比十個裝飾手法更有力量。十二年來，巨構只做一件事：把「多餘」拿掉。</p>
+    <p>工作室位於台北市中山區，承接住宅、商業空間與展覽策劃，從台灣到東南亞，共完成 63 個案子。</p>
+  </div>
+</section>
+
+<div class="hr mx-6"></div>
+
+<section class="px-6 py-12">
+  <p class="text-sm mb-8 font-bold">近期作品 — 63 個案子中的 4 個</p>
+  <div>
+    <div class="proj-row py-6 flex items-center justify-between cursor-pointer">
+      <span class="proj-name text-2xl md:text-4xl font-bold">清水模住宅</span>
+      <span class="text-sm text-neutral-400">2026 · 台北</span>
+    </div>
+    <div class="proj-row py-6 flex items-center justify-between cursor-pointer">
+      <span class="proj-name text-2xl md:text-4xl font-bold">無印選物店</span>
+      <span class="text-sm text-neutral-400">2025 · 台中</span>
+    </div>
+    <div class="proj-row py-6 flex items-center justify-between cursor-pointer">
+      <span class="proj-name text-2xl md:text-4xl font-bold">光之美術館</span>
+      <span class="text-sm text-neutral-400">2025 · 高雄</span>
+    </div>
+    <div class="proj-row py-6 flex items-center justify-between cursor-pointer">
+      <span class="proj-name text-2xl md:text-4xl font-bold">留白辦公室</span>
+      <span class="text-sm text-neutral-400">2024 · 新竹</span>
+    </div>
+  </div>
+</section>
+
+<section class="px-6 py-20">
+  <h2 class="huge font-bold mb-10">聊<br>聊。</h2>
+  <form id="contact-form" class="max-w-md space-y-4">
+    <input required type="text" placeholder="姓名" class="w-full border-b-2 border-black py-2 outline-none text-lg bg-transparent">
+    <input required type="email" placeholder="Email" class="w-full border-b-2 border-black py-2 outline-none text-lg bg-transparent">
+    <textarea required placeholder="想討論的案子" rows="2" class="w-full border-b-2 border-black py-2 outline-none text-lg bg-transparent resize-none"></textarea>
+    <button type="submit" class="mt-4 px-8 py-3 bg-black text-white font-bold text-sm">送出</button>
+    <p id="form-success" class="text-sm hidden">已收到，我們三個工作天內回覆。</p>
+  </form>
+</section>
+
+<footer class="hr mx-6 px-6 py-8 text-xs text-neutral-400 flex justify-between">
+  <span>MONOFORM © 2026</span>
+  <span>台北市中山區</span>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.querySelectorAll('input,textarea,button').forEach(el => el.classList.add('hidden'));
+    document.getElementById('form-success').classList.remove('hidden');
+  });
+</script>
+</body>
+</html>
