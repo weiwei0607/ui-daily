@@ -1,0 +1,114 @@
+<!-- style #52 Pixel Art / Retro Gaming -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素驛站 PixelInn｜復古遊戲收藏社群</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0f380f; --mid:#306230; --light:#8bac0f; --pale:#9bbc0f; }
+  *{ image-rendering: pixelated; }
+  body{ background:var(--bg); color:var(--pale); font-family:'Noto Sans TC', sans-serif; }
+  .pixel-font{ font-family:'Press Start 2P', monospace; }
+  .vt{ font-family:'VT323', monospace; }
+  .pixel-border{
+    border: 4px solid var(--light);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 8px var(--light), 6px 6px 0 8px #000000aa;
+    image-rendering: pixelated;
+  }
+  .scanlines{
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 1px, transparent 1px, transparent 3px);
+  }
+  .btn-8bit{
+    font-family:'Press Start 2P', monospace;
+    background: var(--light); color:#0f380f;
+    border: 4px solid #0f380f;
+    box-shadow: 4px 4px 0 #0f380f;
+  }
+  .btn-8bit:active{ transform: translate(4px,4px); box-shadow:0 0 0 #0f380f; }
+  .crt{ text-shadow: 0 0 2px var(--light), 0 0 8px rgba(139,172,15,0.5); }
+  .card{ background: var(--mid); border: 3px solid var(--light); }
+</style>
+</head>
+<body class="min-h-screen scanlines">
+
+  <header class="px-5 md:px-10 py-6 flex items-center justify-between pixel-border m-3 md:m-6 bg-[#0f380f]">
+    <h1 class="pixel-font text-sm md:text-lg crt">像素驛站</h1>
+    <nav class="hidden md:flex gap-6 vt text-2xl">
+      <a href="#collection" class="hover:text-white">收藏館</a>
+      <a href="#events" class="hover:text-white">活動</a>
+      <a href="#join" class="hover:text-white">加入</a>
+    </nav>
+    <span class="vt text-xl">🪙 1990</span>
+  </header>
+
+  <section class="px-5 md:px-10 py-10 md:py-16 text-center">
+    <p class="vt text-2xl md:text-3xl mb-4">PRESS START TO CONTINUE</p>
+    <h2 class="pixel-font text-xl md:text-4xl leading-relaxed crt mb-6">
+      把卡帶時代的<br class="md:hidden">記憶<br>一片一片找回來
+    </h2>
+    <p class="vt text-2xl max-w-xl mx-auto mb-8">
+      像素驛站是台灣最大的復古主機與卡帶收藏交流社群，鑑定、交換、修復，通通在這。
+    </p>
+    <button class="btn-8bit px-6 py-4 text-xs md:text-sm" onclick="startGame()">PRESS START</button>
+    <p id="startMsg" class="vt text-2xl mt-4 h-8"></p>
+  </section>
+
+  <section id="collection" class="px-5 md:px-10 py-8">
+    <h3 class="pixel-font text-sm md:text-base mb-6 crt">本週熱門收藏品</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card p-5">
+        <div class="aspect-square bg-[#0f380f] mb-4 flex items-center justify-center text-5xl">🎮</div>
+        <p class="pixel-font text-[10px] mb-2">勇者傳說 1988</p>
+        <p class="vt text-xl mb-3">初版卡帶・附原盒・成色 A</p>
+        <p class="pixel-font text-[11px] text-[#9bbc0f]">NT$ 4,200</p>
+      </div>
+      <div class="card p-5">
+        <div class="aspect-square bg-[#0f380f] mb-4 flex items-center justify-center text-5xl">🕹️</div>
+        <p class="pixel-font text-[10px] mb-2">雙搖桿主機 復刻版</p>
+        <p class="vt text-xl mb-3">含兩組手把・全新未拆</p>
+        <p class="pixel-font text-[11px] text-[#9bbc0f]">NT$ 2,680</p>
+      </div>
+      <div class="card p-5">
+        <div class="aspect-square bg-[#0f380f] mb-4 flex items-center justify-center text-5xl">👾</div>
+        <p class="pixel-font text-[10px] mb-2">外星入侵者 掌機版</p>
+        <p class="vt text-xl mb-3">稀有金色版・限量 500</p>
+        <p class="pixel-font text-[11px] text-[#9bbc0f]">NT$ 6,900</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="px-5 md:px-10 py-10">
+    <div class="card p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <p class="pixel-font text-xs md:text-sm mb-3">LEVEL UP: 新手鑑定教室</p>
+        <p class="vt text-2xl">每月第一個週六・台北大同區・免費入場</p>
+      </div>
+      <button class="btn-8bit px-5 py-3 text-xs" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">報名參加</button>
+    </div>
+  </section>
+
+  <section id="join" class="px-5 md:px-10 py-10 md:py-16 text-center">
+    <h3 class="pixel-font text-sm md:text-lg crt mb-6">加入驛站，解鎖下一關</h3>
+    <form class="max-w-md mx-auto flex flex-col gap-4" onsubmit="event.preventDefault(); document.getElementById('joinMsg').textContent='GAME SAVED － 歡迎加入像素驛站！';">
+      <input required placeholder="輸入玩家暱稱" class="pixel-border bg-[#0f380f] text-[#9bbc0f] vt text-2xl px-4 py-3 focus:outline-none">
+      <button type="submit" class="btn-8bit px-6 py-4 text-xs">送出</button>
+    </form>
+    <p id="joinMsg" class="vt text-2xl mt-4 h-8"></p>
+  </section>
+
+  <footer class="px-5 md:px-10 py-6 text-center vt text-xl">
+    © 2026 像素驛站・CONTINUE? 10 9 8 ...
+  </footer>
+
+  <script>
+    function startGame(){
+      document.getElementById('startMsg').textContent = 'LOADING... 歡迎來到像素驛站！';
+    }
+  </script>
+
+</body>
+</html>

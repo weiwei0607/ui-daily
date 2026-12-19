@@ -1,0 +1,172 @@
+<!-- style #33 Comparative -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>對比盤｜雙活動成效比較後台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{ font-family:'IBM Plex Sans TC', sans-serif; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  body{ background:#0f1420; color:#e6eaf2; }
+  .panel{ background:#161c2b; border:1px solid #242c40; }
+  .up{ color:#10b981; } .down{ color:#ef4444; }
+  .diff-bar{ transition: width .6s ease; }
+  .vs-badge{ background: linear-gradient(135deg,#3b82f6,#8b5cf6); }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="px-5 md:px-10 py-6 border-b border-[#242c40] flex items-center justify-between">
+    <div>
+      <h1 class="text-xl md:text-2xl font-bold">對比盤・活動成效比較</h1>
+      <p class="text-sm text-[#8993ab] mt-1">雙十一檔期　vs　尾牙檔期</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <select class="panel rounded-lg px-3 py-2 text-sm">
+        <option>近 14 天</option>
+        <option>近 30 天</option>
+      </select>
+      <button class="vs-badge text-sm font-bold px-4 py-2 rounded-lg">匯出報表</button>
+    </div>
+  </div>
+
+  <div class="px-5 md:px-10 py-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <div class="panel rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-lg">A・雙十一檔期</h2>
+        <span class="text-xs mono px-2 py-1 rounded bg-blue-500/15 text-blue-300">11/01 – 11/11</span>
+      </div>
+      <p class="mono text-4xl font-bold">NT$ 8,420,<span class="text-2xl">630</span></p>
+      <p class="text-sm text-[#8993ab] mt-1">總營收</p>
+      <div class="grid grid-cols-3 gap-3 mt-6">
+        <div>
+          <p class="mono text-xl font-semibold">3.8<span class="text-sm">%</span></p>
+          <p class="text-xs text-[#8993ab] mt-1">轉換率</p>
+        </div>
+        <div>
+          <p class="mono text-xl font-semibold">1,260</p>
+          <p class="text-xs text-[#8993ab] mt-1">訂單數</p>
+        </div>
+        <div>
+          <p class="mono text-xl font-semibold">6,683</p>
+          <p class="text-xs text-[#8993ab] mt-1">客單價</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-lg">B・尾牙檔期</h2>
+        <span class="text-xs mono px-2 py-1 rounded bg-purple-500/15 text-purple-300">01/08 – 01/18</span>
+      </div>
+      <p class="mono text-4xl font-bold">NT$ 6,105,<span class="text-2xl">940</span></p>
+      <p class="text-sm text-[#8993ab] mt-1">總營收</p>
+      <div class="grid grid-cols-3 gap-3 mt-6">
+        <div>
+          <p class="mono text-xl font-semibold">4.6<span class="text-sm">%</span></p>
+          <p class="text-xs text-[#8993ab] mt-1">轉換率</p>
+        </div>
+        <div>
+          <p class="mono text-xl font-semibold">980</p>
+          <p class="text-xs text-[#8993ab] mt-1">訂單數</p>
+        </div>
+        <div>
+          <p class="mono text-xl font-semibold">6,231</p>
+          <p class="text-xs text-[#8993ab] mt-1">客單價</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="px-5 md:px-10 pb-6">
+    <div class="panel rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-5">逐項差異</h3>
+      <div class="space-y-5" id="diffRows">
+        <!-- rows injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div class="px-5 md:px-10 pb-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="panel rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-4">流量來源占比</h3>
+      <div class="space-y-3">
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>自然搜尋</span><span class="mono">A 32% ／ B 41%</span></div>
+          <div class="h-2 bg-[#242c40] rounded-full overflow-hidden flex">
+            <div class="h-full bg-blue-500" style="width:32%"></div>
+            <div class="h-full bg-purple-500" style="width:41%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>付費廣告</span><span class="mono">A 51% ／ B 36%</span></div>
+          <div class="h-2 bg-[#242c40] rounded-full overflow-hidden flex">
+            <div class="h-full bg-blue-500" style="width:51%"></div>
+            <div class="h-full bg-purple-500" style="width:36%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>社群導流</span><span class="mono">A 17% ／ B 23%</span></div>
+          <div class="h-2 bg-[#242c40] rounded-full overflow-hidden flex">
+            <div class="h-full bg-blue-500" style="width:17%"></div>
+            <div class="h-full bg-purple-500" style="width:23%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel rounded-2xl p-6">
+      <h3 class="font-bold text-lg mb-4">結論建議</h3>
+      <ul class="space-y-3 text-sm leading-relaxed text-[#c3c9da]">
+        <li>・B 檔期轉換率較高，推測與尾牙禮盒客群決策較快有關，建議下次延長 A 檔期的限時優惠曝光天數。</li>
+        <li>・A 檔期客單價略高，付費廣告貢獻營收比重大，建議維持相同預算配置。</li>
+        <li>・B 檔期自然流量占比上升，可觀察是否與近期內容行銷文章帶動有關，值得持續投入。</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const rows = [
+      { label: '總營收', a: 8420630, b: 6105940, fmt: v => 'NT$ ' + v.toLocaleString() },
+      { label: '轉換率', a: 3.8, b: 4.6, fmt: v => v + '%' },
+      { label: '訂單數', a: 1260, b: 980, fmt: v => v.toLocaleString() },
+      { label: '客單價', a: 6683, b: 6231, fmt: v => 'NT$ ' + v.toLocaleString() },
+    ];
+    const container = document.getElementById('diffRows');
+    rows.forEach(r => {
+      const diff = ((r.b - r.a) / r.a * 100);
+      const isUp = diff >= 0;
+      const max = Math.max(r.a, r.b);
+      const row = document.createElement('div');
+      row.innerHTML = `
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-medium">${r.label}</span>
+          <span class="mono ${isUp ? 'up' : 'down'}">${isUp ? '▲' : '▼'} ${Math.abs(diff).toFixed(1)}%</span>
+        </div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs w-6 mono text-blue-300">A</span>
+          <div class="flex-1 h-2 bg-[#242c40] rounded-full overflow-hidden">
+            <div class="h-full bg-blue-500 diff-bar" style="width:${(r.a/max*100)}%"></div>
+          </div>
+          <span class="mono text-xs w-24 text-right">${r.fmt(r.a)}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs w-6 mono text-purple-300">B</span>
+          <div class="flex-1 h-2 bg-[#242c40] rounded-full overflow-hidden">
+            <div class="h-full bg-purple-500 diff-bar" style="width:${(r.b/max*100)}%"></div>
+          </div>
+          <span class="mono text-xs w-24 text-right">${r.fmt(r.b)}</span>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+  </script>
+
+</body>
+</html>

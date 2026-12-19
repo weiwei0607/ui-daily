@@ -1,0 +1,130 @@
+<!-- style #55 Spatial UI -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靈境 SpatialOS｜空間運算作業系統</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{ font-family:'Zen Kaku Gothic New','Manrope',sans-serif; }
+  body{
+    background:
+      radial-gradient(900px 500px at 15% 10%, rgba(99,102,241,0.25), transparent 60%),
+      radial-gradient(900px 500px at 85% 20%, rgba(236,72,153,0.18), transparent 55%),
+      linear-gradient(180deg, #e9ecf5 0%, #d9ddee 100%);
+    color:#1b1f2e;
+    perspective: 1800px;
+  }
+  .scene{ transform-style: preserve-3d; }
+  .pane{
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 30px 60px -25px rgba(30,30,60,0.35), inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .float1{ animation: float1 7s ease-in-out infinite; }
+  .float2{ animation: float2 8.5s ease-in-out infinite; }
+  .float3{ animation: float3 6s ease-in-out infinite; }
+  @keyframes float1{ 0%,100%{ transform: translateY(0) rotateX(4deg) rotateY(-6deg);} 50%{ transform: translateY(-14px) rotateX(2deg) rotateY(-4deg);} }
+  @keyframes float2{ 0%,100%{ transform: translateY(0) rotateX(-3deg) rotateY(8deg);} 50%{ transform: translateY(-10px) rotateX(-1deg) rotateY(6deg);} }
+  @keyframes float3{ 0%,100%{ transform: translateY(0) rotateX(2deg) rotateY(-10deg);} 50%{ transform: translateY(-18px) rotateX(4deg) rotateY(-8deg);} }
+  .glow-dot{ box-shadow: 0 0 12px 2px currentColor; }
+  .chip{ background: rgba(255,255,255,0.6); border:1px solid rgba(255,255,255,0.8); }
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+  <nav class="flex items-center justify-between px-6 md:px-14 py-6">
+    <span class="font-extrabold text-xl tracking-tight">靈境 <span class="font-light opacity-60">SpatialOS</span></span>
+    <div class="hidden md:flex gap-8 text-sm opacity-70">
+      <a href="#">應用空間</a>
+      <a href="#">開發者</a>
+      <a href="#">裝置相容性</a>
+    </div>
+    <button class="chip rounded-full px-5 py-2 text-sm font-semibold">立即體驗</button>
+  </nav>
+
+  <header class="scene relative px-6 md:px-14 pt-10 md:pt-16 pb-20 md:pb-32 max-w-7xl mx-auto">
+    <div class="max-w-2xl relative z-10">
+      <p class="text-sm font-semibold text-indigo-500/80 mb-4">空間運算・無限桌面</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        你的每一個 App，
+        <br>都浮在自己的空間層裡
+      </h1>
+      <p class="text-lg opacity-70 max-w-xl mb-8">
+        靈境把平面的視窗，變成可以用手勢抓取、推遠、疊放的空間面板。戴上裝置，或直接用桌機滑鼠體驗景深介面。
+      </p>
+      <div class="flex gap-4">
+        <button class="chip rounded-full px-7 py-3 font-semibold" onclick="pulse()">開始空間導覽</button>
+        <button class="rounded-full px-7 py-3 font-semibold opacity-60 hover:opacity-100">觀看示範影片 ▶</button>
+      </div>
+    </div>
+
+    <div class="relative mt-12 md:mt-0 md:absolute md:right-6 md:top-0 w-full md:w-[520px] h-[420px] scene">
+      <div class="pane float1 absolute top-2 left-4 w-64 rounded-3xl p-5" style="transform: translateZ(60px);">
+        <p class="text-sm font-bold mb-2">📬 訊息面板</p>
+        <p class="text-xs opacity-60">3 則來自團隊空間的新留言</p>
+      </div>
+      <div class="pane float2 absolute top-28 right-2 w-56 rounded-3xl p-5" style="transform: translateZ(100px);">
+        <p class="text-sm font-bold mb-2">🎵 環境音場</p>
+        <div class="flex gap-1 items-end h-8">
+          <span class="w-1.5 bg-indigo-400/70 rounded h-3"></span>
+          <span class="w-1.5 bg-indigo-400/70 rounded h-6"></span>
+          <span class="w-1.5 bg-indigo-400/70 rounded h-4"></span>
+          <span class="w-1.5 bg-indigo-400/70 rounded h-8"></span>
+          <span class="w-1.5 bg-indigo-400/70 rounded h-5"></span>
+        </div>
+      </div>
+      <div class="pane float3 absolute bottom-0 left-16 w-72 rounded-3xl p-5" style="transform: translateZ(40px);">
+        <p class="text-sm font-bold mb-2">🗓️ 今日空間排程</p>
+        <p class="text-xs opacity-60">10:00　設計評審・浮窗會議室</p>
+        <p class="text-xs opacity-60 mt-1">14:30　產品走查・共享桌面</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="px-6 md:px-14 py-12 md:py-16 max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="pane rounded-3xl p-7">
+        <span class="glow-dot inline-block w-2.5 h-2.5 rounded-full text-indigo-500 mb-4"></span>
+        <h3 class="font-bold text-lg mb-2">手勢抓取</h3>
+        <p class="text-sm opacity-70">用手指捏取面板，往前推代表放大、往後拉代表收合進背景層。</p>
+      </div>
+      <div class="pane rounded-3xl p-7">
+        <span class="glow-dot inline-block w-2.5 h-2.5 rounded-full text-pink-500 mb-4"></span>
+        <h3 class="font-bold text-lg mb-2">無限景深桌面</h3>
+        <p class="text-sm opacity-70">不再被螢幕邊框限制，面板可以往空間深處無限排列、依優先序分層。</p>
+      </div>
+      <div class="pane rounded-3xl p-7">
+        <span class="glow-dot inline-block w-2.5 h-2.5 rounded-full text-sky-500 mb-4"></span>
+        <h3 class="font-bold text-lg mb-2">跨裝置同步</h3>
+        <p class="text-sm opacity-70">在頭戴裝置排好的空間配置，回到桌機也會用 2D 景深還原同樣的排列邏輯。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 md:px-14 pb-20">
+    <div class="pane rounded-3xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+      <h3 class="text-2xl md:text-3xl font-extrabold mb-4">現在就讓桌面有景深</h3>
+      <p class="opacity-70 mb-6">支援現有多數空間運算裝置，也能在一般螢幕上體驗簡化版景深介面。</p>
+      <button class="chip rounded-full px-8 py-3 font-semibold" onclick="pulse()">下載 靈境 SpatialOS</button>
+      <p id="pulseMsg" class="text-sm text-indigo-600 mt-4 h-5"></p>
+    </div>
+  </section>
+
+  <footer class="px-6 md:px-14 py-8 text-center text-xs opacity-50">
+    © 2026 靈境 SpatialOS・空間運算實驗室
+  </footer>
+
+  <script>
+    function pulse(){
+      document.getElementById('pulseMsg').textContent = '正在為您開啟空間導覽...';
+    }
+  </script>
+
+</body>
+</html>
