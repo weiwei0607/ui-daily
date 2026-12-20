@@ -1,0 +1,133 @@
+<!-- style #11 Retro-Futurism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星際迴廊 NEBULA ARCADE</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC',sans-serif; background:#140a2e; color:#eafcff; overflow-x:hidden; }
+  .disp{ font-family:'Orbitron','Noto Sans TC',sans-serif; }
+  .neon-cyan{ color:#00ffff; text-shadow:0 0 6px #00ffff, 0 0 16px #00ffffaa; }
+  .neon-pink{ color:#ff006e; text-shadow:0 0 6px #ff006e, 0 0 16px #ff006eaa; }
+  .grid-floor{
+    position:absolute; inset:0; background-image:
+      linear-gradient(transparent 0%, #140a2e 92%),
+      linear-gradient(#ff006e22 1px, transparent 1px),
+      linear-gradient(90deg, #ff006e22 1px, transparent 1px);
+    background-size:100% 100%, 46px 46px, 46px 46px;
+    transform: perspective(360px) rotateX(62deg);
+    transform-origin:bottom;
+    animation: floor 2.2s linear infinite;
+  }
+  @keyframes floor{ from{ background-position:0 0, 0 0, 0 0; } to{ background-position:0 0, 0 46px, 46px 0; } }
+  .scanline::after{ content:''; position:absolute; inset:0; background:repeating-linear-gradient(transparent 0 2px, #00ffff08 3px 4px); pointer-events:none; }
+  .card-glow{ border:1px solid #00ffff55; box-shadow:0 0 18px #00ffff22, inset 0 0 18px #00ffff11; }
+  .sun{ background: radial-gradient(circle at 50% 40%, #ffd166, #ff006e 55%, #7b2ff7 85%); }
+</style>
+</head>
+<body class="min-h-screen relative scanline">
+
+<header class="relative z-10 max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between">
+  <p class="disp font-black tracking-widest neon-cyan text-lg">NEBULA ARCADE</p>
+  <nav class="hidden md:flex gap-8 text-sm disp tracking-wider text-[#8be9ff]">
+    <a href="#rooms" class="hover:text-white">遊戲房</a>
+    <a href="#tournament" class="hover:text-white">錦標賽</a>
+    <a href="#pass" class="hover:text-white">會員方案</a>
+  </nav>
+  <button class="disp text-xs font-bold tracking-wider px-5 py-2.5 rounded-full border border-[#ff006e] neon-pink hover:bg-[#ff006e22] transition">立即進場</button>
+</header>
+
+<section class="relative h-[460px] flex items-center justify-center overflow-hidden">
+  <div class="absolute top-16 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full sun opacity-80 blur-[1px]"></div>
+  <div class="grid-floor"></div>
+  <div class="relative z-10 text-center px-6">
+    <p class="disp text-xs tracking-[0.5em] text-[#ff8fc7] mb-4">RETRO · NEON · ARCADE</p>
+    <h1 class="disp text-4xl md:text-6xl font-black leading-tight">
+      <span class="neon-cyan">重返</span><span class="neon-pink">未來</span>電玩場
+    </h1>
+    <p class="mt-5 text-[#c9d6ff] max-w-lg mx-auto">三十台復刻街機、霓虹保齡球道、合成器音樂酒吧，週末晚場限定入場。</p>
+    <button class="disp mt-8 text-sm font-bold tracking-wider px-8 py-3.5 rounded-full bg-[#00ffff] text-[#140a2e] hover:bg-[#8be9ff] transition">搶先預約座位</button>
+  </div>
+</section>
+
+<main class="relative z-10 max-w-6xl mx-auto px-6 pb-24">
+
+  <section id="rooms" class="mb-20">
+    <p class="disp text-xs tracking-[0.4em] text-[#8be9ff] mb-3">GAME ROOMS</p>
+    <h2 class="disp text-2xl font-bold mb-8">三種霓虹異世界</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card-glow rounded-xl p-6 bg-[#1b0f3d]">
+        <p class="disp neon-cyan font-bold mb-2">GRID RACER</p>
+        <p class="text-sm text-[#c9d6ff] leading-relaxed">六台連線賽車座艙，穿越發光格線公路，支援四人同場競速。</p>
+      </div>
+      <div class="card-glow rounded-xl p-6 bg-[#1b0f3d]">
+        <p class="disp neon-pink font-bold mb-2">SYNTH LOUNGE</p>
+        <p class="text-sm text-[#c9d6ff] leading-relaxed">合成器音樂現場 + 復刻彈珠台，週五晚場有 DJ 駐場。</p>
+      </div>
+      <div class="card-glow rounded-xl p-6 bg-[#1b0f3d]">
+        <p class="disp font-bold mb-2 text-[#c9fff0]" style="text-shadow:0 0 6px #7fffd4">LASER MAZE</p>
+        <p class="text-sm text-[#c9d6ff] leading-relaxed">雷射光迷宮闖關，全程記錄通關時間，登上每日排行榜。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tournament" class="mb-20 card-glow rounded-2xl p-8 bg-[#1b0f3d]">
+    <div class="flex flex-wrap items-center justify-between gap-6">
+      <div>
+        <p class="disp text-xs tracking-[0.4em] text-[#ff8fc7] mb-3">WEEKLY TOURNAMENT</p>
+        <h3 class="disp text-2xl font-bold neon-cyan">GRID RACER 排位賽・本週獎金 NT$8,000</h3>
+      </div>
+      <div class="disp text-center">
+        <p class="text-xs text-[#c9d6ff] mb-1">倒數進場</p>
+        <p id="countdown" class="text-3xl font-black neon-pink">00:00:00</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-4 mt-8 text-center">
+      <div class="rounded-lg bg-[#140a2e] py-4"><p class="disp text-2xl font-black neon-cyan">128</p><p class="text-xs text-[#8be9ff] mt-1">已報名玩家</p></div>
+      <div class="rounded-lg bg-[#140a2e] py-4"><p class="disp text-2xl font-black neon-pink">4 人</p><p class="text-xs text-[#8be9ff] mt-1">每輪賽局</p></div>
+      <div class="rounded-lg bg-[#140a2e] py-4"><p class="disp text-2xl font-black text-[#c9fff0]">12/27</p><p class="text-xs text-[#8be9ff] mt-1">決賽日期</p></div>
+    </div>
+  </section>
+
+  <section id="pass" class="grid md:grid-cols-3 gap-6">
+    <div class="card-glow rounded-xl p-7 bg-[#1b0f3d]">
+      <p class="disp font-bold mb-2">單場票</p>
+      <p class="disp text-3xl font-black neon-cyan mb-4">NT$280</p>
+      <p class="text-sm text-[#c9d6ff]">自由暢玩兩小時，不含錦標賽報名。</p>
+    </div>
+    <div class="card-glow rounded-xl p-7 bg-[#1b0f3d] ring-2 ring-[#ff006e]">
+      <p class="disp font-bold mb-2">月光會員</p>
+      <p class="disp text-3xl font-black neon-pink mb-4">NT$990<span class="text-sm">／月</span></p>
+      <p class="text-sm text-[#c9d6ff]">無限入場、優先錦標賽報名、專屬座艙保留。</p>
+    </div>
+    <div class="card-glow rounded-xl p-7 bg-[#1b0f3d]">
+      <p class="disp font-bold mb-2 text-[#c9fff0]">包場派對</p>
+      <p class="disp text-3xl font-black text-[#c9fff0] mb-4">洽詢</p>
+      <p class="text-sm text-[#c9d6ff]">生日、尾牙、團建首選，含專屬 DJ 與獎金池。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="relative z-10 text-center text-[#8be9ff] disp text-xs tracking-widest py-10">© 2026 NEBULA ARCADE · 霓虹不滅</footer>
+
+<script>
+  const target = new Date();
+  target.setHours(target.getHours() + 31, target.getMinutes() + 12, target.getSeconds());
+  const el = document.getElementById('countdown');
+  function tick(){
+    const diff = Math.max(0, target - new Date());
+    const h = String(Math.floor(diff/3600000)).padStart(2,'0');
+    const m = String(Math.floor(diff/60000)%60).padStart(2,'0');
+    const s = String(Math.floor(diff/1000)%60).padStart(2,'0');
+    el.textContent = `${h}:${m}:${s}`;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>

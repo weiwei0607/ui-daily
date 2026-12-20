@@ -1,0 +1,140 @@
+<!-- style #25 Interactive Demo -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卡語 CardMuse · 線上名片生成器</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Manrope','Noto Sans TC',sans-serif; background:#f7f7f5; color:#17181c; }
+  .cjk{ font-family:'Noto Sans TC','Manrope',sans-serif; }
+  .card-preview{ aspect-ratio: 85/54; border-radius:16px; transition: background .25s ease, color .25s ease; }
+  .swatch{ width:28px; height:28px; border-radius:999px; cursor:pointer; }
+  .swatch.active{ outline:3px solid #17181c; outline-offset:2px; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<header class="max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between">
+  <p class="cjk font-black text-lg">卡語 <span class="text-sm font-medium text-neutral-400">CardMuse</span></p>
+  <nav class="hidden md:flex gap-8 text-sm text-neutral-500">
+    <a href="#demo" class="hover:text-neutral-900">線上試做</a>
+    <a href="#pricing" class="hover:text-neutral-900">方案</a>
+  </nav>
+  <button class="cjk text-sm font-bold px-5 py-2.5 rounded-full bg-neutral-900 text-white">開始製作</button>
+</header>
+
+<section class="max-w-3xl mx-auto px-6 pt-12 pb-10 text-center">
+  <p class="cjk text-xs font-bold tracking-[0.25em] text-neutral-400 mb-3">免註冊・即改即看</p>
+  <h1 class="cjk text-3xl md:text-4xl font-black leading-tight">三十秒做出一張你會想親手遞出去的名片</h1>
+  <p class="cjk text-neutral-500 mt-4">左邊改設定，右邊即時看到名片長怎樣——這不是示意圖，是真的會變的。</p>
+</section>
+
+<main id="demo" class="max-w-5xl mx-auto px-6 pb-20 grid md:grid-cols-5 gap-8">
+
+  <div class="md:col-span-2 bg-white rounded-2xl border border-neutral-200 p-6">
+    <p class="cjk font-bold text-sm mb-5">1. 填上你的資料</p>
+    <div class="space-y-3 mb-6">
+      <input id="inName" value="林姿妤" class="cjk w-full border border-neutral-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-neutral-900">
+      <input id="inTitle" value="品牌設計總監" class="cjk w-full border border-neutral-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-neutral-900">
+      <input id="inCompany" value="卡語設計工作室" class="cjk w-full border border-neutral-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-neutral-900">
+      <input id="inContact" value="0912-345-678" class="cjk w-full border border-neutral-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-neutral-900">
+    </div>
+
+    <p class="cjk font-bold text-sm mb-3">2. 選一個配色</p>
+    <div class="flex gap-3 mb-6" id="swatches">
+      <div class="swatch active" data-bg="#17181c" data-fg="#f7f7f5" style="background:#17181c"></div>
+      <div class="swatch" data-bg="#fef6e4" data-fg="#17181c" style="background:#fef6e4; border:1px solid #e5decf"></div>
+      <div class="swatch" data-bg="#1d3557" data-fg="#f1faee" style="background:#1d3557"></div>
+      <div class="swatch" data-bg="#2a9d8f" data-fg="#ffffff" style="background:#2a9d8f"></div>
+      <div class="swatch" data-bg="#fff" data-fg="#17181c" style="background:#fff;border:1px solid #d4d4d4"></div>
+    </div>
+
+    <p class="cjk font-bold text-sm mb-3">3. 選版型</p>
+    <div class="flex gap-2" id="layouts">
+      <button data-l="left" class="layout-btn flex-1 cjk text-xs font-semibold py-2 rounded-lg border border-neutral-900 bg-neutral-900 text-white">靠左</button>
+      <button data-l="center" class="layout-btn flex-1 cjk text-xs font-semibold py-2 rounded-lg border border-neutral-200">置中</button>
+      <button data-l="split" class="layout-btn flex-1 cjk text-xs font-semibold py-2 rounded-lg border border-neutral-200">左右分欄</button>
+    </div>
+  </div>
+
+  <div class="md:col-span-3 flex flex-col items-center justify-center bg-neutral-100 rounded-2xl p-10">
+    <div id="preview" class="card-preview w-full max-w-sm flex flex-col p-7 shadow-xl" style="background:#17181c; color:#f7f7f5; justify-content:center; align-items:flex-start;">
+      <p id="pvName" class="cjk font-black text-xl">林姿妤</p>
+      <p id="pvTitle" class="cjk text-sm opacity-80 mt-1">品牌設計總監</p>
+      <div class="flex-1"></div>
+      <p id="pvCompany" class="cjk text-xs font-bold tracking-widest opacity-70">卡語設計工作室</p>
+      <p id="pvContact" class="text-xs opacity-70 mt-1">0912-345-678</p>
+    </div>
+    <p class="cjk text-xs text-neutral-400 mt-5">即時預覽・你剛剛改的每個字都已經套用上去了</p>
+    <button class="cjk mt-4 text-sm font-bold px-6 py-2.5 rounded-full bg-neutral-900 text-white">下載這張名片</button>
+  </div>
+
+</main>
+
+<section id="pricing" class="max-w-5xl mx-auto px-6 pb-24 grid md:grid-cols-3 gap-6">
+  <div class="bg-white rounded-2xl border border-neutral-200 p-7">
+    <p class="cjk font-bold mb-2">免費</p>
+    <p class="cjk text-2xl font-black mb-4">NT$0</p>
+    <p class="cjk text-sm text-neutral-500">3 種版型、浮水印下載，適合先玩玩看。</p>
+  </div>
+  <div class="bg-white rounded-2xl border-2 border-neutral-900 p-7">
+    <p class="cjk font-bold mb-2">個人版</p>
+    <p class="cjk text-2xl font-black mb-4">NT$199<span class="text-sm font-bold text-neutral-400">／張</span></p>
+    <p class="cjk text-sm text-neutral-500">去浮水印、高解析列印檔、QR 名片同步生成。</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-neutral-200 p-7">
+    <p class="cjk font-bold mb-2">團隊版</p>
+    <p class="cjk text-2xl font-black mb-4">洽詢</p>
+    <p class="cjk text-sm text-neutral-500">統一品牌模板，整個部門一次套用設計。</p>
+  </div>
+</section>
+
+<footer class="text-center cjk text-neutral-400 text-xs py-10">© 2026 卡語 CardMuse</footer>
+
+<script>
+  const inName = document.getElementById('inName');
+  const inTitle = document.getElementById('inTitle');
+  const inCompany = document.getElementById('inCompany');
+  const inContact = document.getElementById('inContact');
+  const pv = document.getElementById('preview');
+  const pvName = document.getElementById('pvName');
+  const pvTitle = document.getElementById('pvTitle');
+  const pvCompany = document.getElementById('pvCompany');
+  const pvContact = document.getElementById('pvContact');
+
+  function sync(){
+    pvName.textContent = inName.value || '你的名字';
+    pvTitle.textContent = inTitle.value || '職稱';
+    pvCompany.textContent = inCompany.value || '公司名稱';
+    pvContact.textContent = inContact.value || '聯絡方式';
+  }
+  [inName, inTitle, inCompany, inContact].forEach(el => el.addEventListener('input', sync));
+
+  document.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      pv.style.background = sw.dataset.bg;
+      pv.style.color = sw.dataset.fg;
+    });
+  });
+
+  document.querySelectorAll('.layout-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.layout-btn').forEach(b => { b.classList.remove('bg-neutral-900','text-white','border-neutral-900'); b.classList.add('border-neutral-200'); });
+      btn.classList.add('bg-neutral-900','text-white','border-neutral-900');
+      btn.classList.remove('border-neutral-200');
+      const l = btn.dataset.l;
+      pv.style.alignItems = l === 'center' ? 'center' : 'flex-start';
+      pv.style.textAlign = l === 'center' ? 'center' : 'left';
+      pv.style.flexDirection = l === 'split' ? 'row' : 'column';
+      pv.style.justifyContent = l === 'split' ? 'space-between' : 'center';
+    });
+  });
+</script>
+</body>
+</html>

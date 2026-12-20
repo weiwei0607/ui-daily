@@ -1,0 +1,174 @@
+<!-- style #02 Neumorphism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靜塑 SoftForm · 居家正念練習</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#e6e7eb; }
+  body{ font-family:'Quicksand','Zen Maru Gothic',sans-serif; background:var(--bg); color:#4a4d57; }
+  .cjk{ font-family:'Zen Maru Gothic','Quicksand',sans-serif; }
+  .neu{ background:var(--bg); border-radius:28px; box-shadow: 10px 10px 22px #c4c6cc, -10px -10px 22px #ffffff; }
+  .neu-sm{ background:var(--bg); border-radius:18px; box-shadow: 6px 6px 14px #c4c6cc, -6px -6px 14px #ffffff; }
+  .neu-in{ background:var(--bg); border-radius:18px; box-shadow: inset 6px 6px 14px #c4c6cc, inset -6px -6px 14px #ffffff; }
+  .neu-btn{ background:var(--bg); border-radius:999px; box-shadow: 6px 6px 14px #c4c6cc, -6px -6px 14px #ffffff; transition: box-shadow .15s ease, transform .15s ease; }
+  .neu-btn:active{ box-shadow: inset 5px 5px 10px #c4c6cc, inset -5px -5px 10px #ffffff; transform: scale(.98); }
+  .ring-wrap{ filter: drop-shadow(4px 4px 8px #c4c6cc) drop-shadow(-4px -4px 8px #ffffff); }
+</style>
+</head>
+<body class="min-h-screen">
+
+<header class="max-w-5xl mx-auto px-6 pt-12 pb-6 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <div class="neu-sm w-11 h-11 flex items-center justify-center text-xl">🌿</div>
+    <p class="cjk font-bold text-lg tracking-wide">靜塑 <span class="text-sm font-medium text-neutral-400">SoftForm</span></p>
+  </div>
+  <nav class="hidden md:flex items-center gap-8 text-sm cjk text-neutral-500">
+    <a href="#practice" class="hover:text-neutral-700">今日練習</a>
+    <a href="#progress" class="hover:text-neutral-700">紀錄</a>
+    <a href="#plan" class="hover:text-neutral-700">方案</a>
+  </nav>
+  <button class="neu-btn cjk text-sm font-semibold px-5 py-2.5 text-neutral-600">登入</button>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 pb-24">
+
+  <section class="text-center pt-10 pb-16">
+    <p class="cjk text-xs font-semibold tracking-[0.3em] text-neutral-400 mb-4">每天十分鐘・把緊繃的肩頸放下</p>
+    <h1 class="cjk text-4xl md:text-5xl font-black leading-tight text-neutral-600">
+      讓呼吸<br class="md:hidden"> 變成一種溫柔的習慣
+    </h1>
+    <p class="cjk text-neutral-400 mt-5 max-w-md mx-auto leading-relaxed">沒有鈴聲催促、沒有排行榜比較。靜塑只想陪你把今天的那口氣，好好吐完。</p>
+  </section>
+
+  <section id="practice" class="grid md:grid-cols-5 gap-6 mb-16">
+
+    <div class="neu md:col-span-3 p-8 flex flex-col items-center">
+      <p class="cjk text-sm font-semibold text-neutral-400 mb-6">今日練習・箱式呼吸</p>
+      <div class="relative w-52 h-52 flex items-center justify-center ring-wrap">
+        <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#d7d9de" stroke-width="14"/>
+          <circle id="breathRing" cx="100" cy="100" r="86" fill="none" stroke="#9fb8a8" stroke-width="14" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540"/>
+        </svg>
+        <div class="absolute flex flex-col items-center">
+          <p id="breathWord" class="cjk text-2xl font-bold text-neutral-600">準備好了嗎</p>
+          <p id="breathCount" class="text-sm text-neutral-400 mt-1">4 秒一個階段</p>
+        </div>
+      </div>
+      <button id="breathBtn" class="neu-btn cjk font-semibold px-8 py-3 mt-8 text-neutral-600">開始練習</button>
+    </div>
+
+    <div class="neu md:col-span-2 p-7 flex flex-col">
+      <p class="cjk text-sm font-semibold text-neutral-400 mb-5">調整你的節奏</p>
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between text-xs cjk text-neutral-400 mb-2"><span>練習長度</span><span id="durLabel">10 分鐘</span></div>
+          <input id="durSlider" type="range" min="5" max="30" step="5" value="10" class="w-full accent-[#9fb8a8]">
+        </div>
+        <div>
+          <div class="flex justify-between text-xs cjk text-neutral-400 mb-2"><span>背景音</span><span id="soundLabel">雨聲</span></div>
+          <input id="soundSlider" type="range" min="0" max="3" step="1" value="0" class="w-full accent-[#9fb8a8]">
+        </div>
+      </div>
+      <div class="neu-in mt-6 p-4 flex-1 flex flex-col justify-center">
+        <p class="cjk text-xs text-neutral-400 mb-1">本週已累積</p>
+        <p class="cjk text-3xl font-black text-neutral-600"><span id="weekMinutes">46</span> <span class="text-base font-bold">分鐘</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="progress" class="neu p-8 mb-16">
+    <div class="flex items-center justify-between mb-6">
+      <p class="cjk font-bold text-neutral-600">這七天的平靜曲線</p>
+      <p class="cjk text-xs text-neutral-400">平均心率下降 6%</p>
+    </div>
+    <div class="grid grid-cols-7 gap-3">
+      <div class="text-center"><div class="neu-in h-20 flex items-end justify-center p-1"><div class="w-5 rounded-full bg-[#b9c8be]" style="height:40%"></div></div><p class="cjk text-xs text-neutral-400 mt-2">一</p></div>
+      <div class="text-center"><div class="neu-in h-20 flex items-end justify-center p-1"><div class="w-5 rounded-full bg-[#b9c8be]" style="height:55%"></div></div><p class="cjk text-xs text-neutral-400 mt-2">二</p></div>
+      <div class="text-center"><div class="neu-in h-20 flex items-end justify-center p-1"><div class="w-5 rounded-full bg-[#b9c8be]" style="height:35%"></div></div><p class="cjk text-xs text-neutral-400 mt-2">三</p></div>
+      <div class="text-center"><div class="neu-in h-20 flex items-end justify-center p-1"><div class="w-5 rounded-full bg-[#9fb8a8]" style="height:72%"></div></div><p class="cjk text-xs text-neutral-400 mt-2">四</p></div>
+      <div class="text-center"><div class="neu-in h-20 flex items-end justify-center p-1"><div class="w-5 rounded-full bg-[#b9c8be]" style="height:50%"></div></div><p class="cjk text-xs text-neutral-400 mt-2">五</p></div>
+      <div class="text-center"><div class="neu-in h-20 flex items-end justify-center p-1"><div class="w-5 rounded-full bg-[#9fb8a8]" style="height:84%"></div></div><p class="cjk text-xs text-neutral-400 mt-2">六</p></div>
+      <div class="text-center"><div class="neu-in h-20 flex items-end justify-center p-1"><div class="w-5 rounded-full bg-[#9fb8a8]" style="height:90%"></div></div><p class="cjk text-xs text-neutral-400 mt-2">日</p></div>
+    </div>
+  </section>
+
+  <section id="plan" class="grid md:grid-cols-3 gap-6">
+    <div class="neu p-7">
+      <p class="cjk font-bold text-neutral-600 mb-2">體驗版</p>
+      <p class="cjk text-3xl font-black text-neutral-600 mb-4">免費</p>
+      <p class="cjk text-sm text-neutral-400 leading-relaxed">每日一次箱式呼吸練習，基礎紀錄曲線。</p>
+    </div>
+    <div class="neu p-7 ring-2 ring-[#c3d3c9]">
+      <p class="cjk font-bold text-neutral-600 mb-2">溫柔方案</p>
+      <p class="cjk text-3xl font-black text-neutral-600 mb-4">NT$150<span class="text-sm font-bold text-neutral-400">／月</span></p>
+      <p class="cjk text-sm text-neutral-400 leading-relaxed">無限次練習、四種背景音、睡前引導語音。</p>
+    </div>
+    <div class="neu p-7">
+      <p class="cjk font-bold text-neutral-600 mb-2">家庭方案</p>
+      <p class="cjk text-3xl font-black text-neutral-600 mb-4">NT$390<span class="text-sm font-bold text-neutral-400">／月</span></p>
+      <p class="cjk text-sm text-neutral-400 leading-relaxed">最多 5 人共用，附家人情緒週報。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="text-center cjk text-neutral-400 text-xs py-10">© 2026 靜塑 SoftForm．慢慢來，比較快。</footer>
+
+<script>
+  const breathBtn = document.getElementById('breathBtn');
+  const breathWord = document.getElementById('breathWord');
+  const breathCount = document.getElementById('breathCount');
+  const ring = document.getElementById('breathRing');
+  const CIRC = 540;
+  const phases = [
+    {label:'吸氣', dur:4},
+    {label:'屏住', dur:4},
+    {label:'吐氣', dur:4},
+    {label:'屏住', dur:4},
+  ];
+  let running = false, phaseIdx = 0, timer = null;
+
+  function runPhase(){
+    const phase = phases[phaseIdx % phases.length];
+    breathWord.textContent = phase.label;
+    let t = phase.dur;
+    breathCount.textContent = t + ' 秒';
+    ring.style.transition = 'none';
+    ring.style.strokeDashoffset = CIRC;
+    void ring.offsetWidth;
+    ring.style.transition = `stroke-dashoffset ${phase.dur}s linear`;
+    ring.style.strokeDashoffset = 0;
+    timer = setInterval(() => {
+      t -= 1;
+      breathCount.textContent = Math.max(t,0) + ' 秒';
+      if (t <= 0){
+        clearInterval(timer);
+        phaseIdx++;
+        if (running) runPhase();
+      }
+    }, 1000);
+  }
+
+  breathBtn.addEventListener('click', () => {
+    running = !running;
+    breathBtn.textContent = running ? '暫停練習' : '開始練習';
+    if (running){ phaseIdx = 0; runPhase(); }
+    else { clearInterval(timer); breathWord.textContent = '準備好了嗎'; breathCount.textContent = '4 秒一個階段'; ring.style.transition='none'; ring.style.strokeDashoffset = CIRC; }
+  });
+
+  const durSlider = document.getElementById('durSlider');
+  const durLabel = document.getElementById('durLabel');
+  durSlider.addEventListener('input', () => { durLabel.textContent = durSlider.value + ' 分鐘'; });
+
+  const soundNames = ['雨聲','森林','海浪','無聲'];
+  const soundSlider = document.getElementById('soundSlider');
+  const soundLabel = document.getElementById('soundLabel');
+  soundSlider.addEventListener('input', () => { soundLabel.textContent = soundNames[soundSlider.value]; });
+</script>
+</body>
+</html>

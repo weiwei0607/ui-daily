@@ -1,0 +1,138 @@
+<!-- style #44 Memphis Revival -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>趣拼 PlayPatch · 插畫貼紙選物</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Poppins','Noto Sans TC',sans-serif; background:#fdf6ec; color:#241f1a; overflow-x:hidden; }
+  .disp{ font-family:'Archivo Black','Noto Sans TC',sans-serif; }
+  .dots{ background-image: radial-gradient(#241f1a 2px, transparent 2px); background-size:16px 16px; }
+  .zig{ clip-path: polygon(0 0,10% 100%,20% 0,30% 100%,40% 0,50% 100%,60% 0,70% 100%,80% 0,90% 100%,100% 0,100% 100%,0 100%); }
+  .tri{ clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+  .blob{ border-radius: 58% 42% 65% 35% / 45% 55% 45% 55%; }
+  .wobble:hover{ transform: rotate(-2deg) scale(1.03); }
+</style>
+</head>
+<body class="min-h-screen">
+
+<header class="max-w-6xl mx-auto px-6 pt-7 flex items-center justify-between">
+  <p class="disp text-lg" style="color:#ff6b6b">趣拼<span class="text-sm ml-1" style="color:#241f1a">PlayPatch</span></p>
+  <nav class="hidden md:flex gap-7 text-sm font-semibold">
+    <a href="#shop" class="hover:underline decoration-4" style="text-decoration-color:#ffe156">選物牆</a>
+    <a href="#artists" class="hover:underline decoration-4" style="text-decoration-color:#4ecdc4">插畫家</a>
+  </nav>
+  <button class="disp text-xs px-5 py-3 text-white" style="background:#241f1a; border-radius:999px;">購物車 (3)</button>
+</header>
+
+<section class="relative max-w-6xl mx-auto px-6 pt-10 pb-16 text-center overflow-visible">
+  <div class="absolute left-2 top-4 w-16 h-16 rounded-full" style="background:#ffe156"></div>
+  <div class="absolute right-6 top-20 w-12 h-12 tri" style="background:#4ecdc4"></div>
+  <div class="absolute right-16 top-2 w-10 h-10 blob" style="background:#ff6b6b"></div>
+  <p class="font-bold text-sm mb-4 inline-block px-4 py-1 rotate-[-2deg]" style="background:#ffe156; border:3px solid #241f1a;">本週新到貨 36 款</p>
+  <h1 class="disp text-4xl md:text-6xl leading-tight relative z-10">
+    把<span style="color:#ff6b6b">怪可愛</span>貼滿你的筆電
+  </h1>
+  <p class="mt-5 text-neutral-600 max-w-md mx-auto">十二位獨立插畫家的原創貼紙與明信片，一張都不重複，隨機驚喜包每月限量。</p>
+  <button class="disp text-sm px-8 py-4 mt-8 text-white wobble transition" style="background:#4ecdc4; border:4px solid #241f1a; box-shadow:6px 6px 0 #241f1a;">逛逛選物牆</button>
+</section>
+
+<section id="shop" class="max-w-6xl mx-auto px-6 pb-16">
+  <h2 class="disp text-2xl mb-8 text-center">本週精選</h2>
+  <div class="grid md:grid-cols-4 gap-6" id="productGrid">
+    <div class="product wobble transition rounded-2xl p-5" data-price="180" style="background:#fff2d6; border:3px solid #241f1a; box-shadow:5px 5px 0 #241f1a;">
+      <div class="h-28 rounded-xl flex items-center justify-center text-5xl mb-4 blob" style="background:#ffe156">🐙</div>
+      <p class="font-bold text-sm">章魚先生貼紙組</p>
+      <p class="text-xs text-neutral-500 mt-1">8 入・防水材質</p>
+      <div class="flex items-center justify-between mt-3">
+        <p class="disp text-sm" style="color:#ff6b6b">NT$180</p>
+        <button class="addBtn text-xs font-bold px-3 py-1.5 rounded-full" style="background:#241f1a; color:#fff">加入</button>
+      </div>
+    </div>
+    <div class="product wobble transition rounded-2xl p-5" data-price="220" style="background:#e4fbf6; border:3px solid #241f1a; box-shadow:5px 5px 0 #241f1a;">
+      <div class="h-28 rounded-xl flex items-center justify-center text-5xl mb-4 blob" style="background:#4ecdc4">🍄</div>
+      <p class="font-bold text-sm">毒菇派對明信片</p>
+      <p class="text-xs text-neutral-500 mt-1">5 張一組</p>
+      <div class="flex items-center justify-between mt-3">
+        <p class="disp text-sm" style="color:#ff6b6b">NT$220</p>
+        <button class="addBtn text-xs font-bold px-3 py-1.5 rounded-full" style="background:#241f1a; color:#fff">加入</button>
+      </div>
+    </div>
+    <div class="product wobble transition rounded-2xl p-5" data-price="260" style="background:#ffe9ec; border:3px solid #241f1a; box-shadow:5px 5px 0 #241f1a;">
+      <div class="h-28 rounded-xl flex items-center justify-center text-5xl mb-4 blob" style="background:#ff6b6b">👁️</div>
+      <p class="font-bold text-sm">眨眼怪物磁鐵</p>
+      <p class="text-xs text-neutral-500 mt-1">3 入・陶瓷材質</p>
+      <div class="flex items-center justify-between mt-3">
+        <p class="disp text-sm" style="color:#ff6b6b">NT$260</p>
+        <button class="addBtn text-xs font-bold px-3 py-1.5 rounded-full" style="background:#241f1a; color:#fff">加入</button>
+      </div>
+    </div>
+    <div class="product wobble transition rounded-2xl p-5" data-price="150" style="background:#eae6ff; border:3px solid #241f1a; box-shadow:5px 5px 0 #241f1a;">
+      <div class="h-28 rounded-xl flex items-center justify-center text-5xl mb-4 blob" style="background:#a388ee">🪐</div>
+      <p class="font-bold text-sm">迷幻星球徽章</p>
+      <p class="text-xs text-neutral-500 mt-1">單入・琺瑯材質</p>
+      <div class="flex items-center justify-between mt-3">
+        <p class="disp text-sm" style="color:#ff6b6b">NT$150</p>
+        <button class="addBtn text-xs font-bold px-3 py-1.5 rounded-full" style="background:#241f1a; color:#fff">加入</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="artists" class="max-w-6xl mx-auto px-6 pb-16 relative">
+  <div class="zig h-6 mb-10" style="background:#ffe156"></div>
+  <h2 class="disp text-2xl mb-8 text-center">驚喜包是怎麼配的？</h2>
+  <div class="grid md:grid-cols-3 gap-6 text-center">
+    <div class="p-6 rounded-2xl" style="background:#fff2d6; border:3px solid #241f1a;">
+      <p class="disp text-3xl mb-2" style="color:#ff6b6b">01</p>
+      <p class="font-bold text-sm mb-1">選口味</p>
+      <p class="text-xs text-neutral-500">怪誕 / 可愛 / 復古 三種調性任選</p>
+    </div>
+    <div class="p-6 rounded-2xl" style="background:#e4fbf6; border:3px solid #241f1a;">
+      <p class="disp text-3xl mb-2" style="color:#4ecdc4">02</p>
+      <p class="font-bold text-sm mb-1">隨機配對</p>
+      <p class="text-xs text-neutral-500">系統從十二位插畫家作品中抽選五張</p>
+    </div>
+    <div class="p-6 rounded-2xl" style="background:#eae6ff; border:3px solid #241f1a;">
+      <p class="disp text-3xl mb-2" style="color:#a388ee">03</p>
+      <p class="font-bold text-sm mb-1">附卡片介紹</p>
+      <p class="text-xs text-neutral-500">每包附插畫家小卡，認識背後的人</p>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 pb-20 text-center">
+  <div class="inline-block p-8 rounded-3xl" style="background:#241f1a; color:#fdf6ec;">
+    <p class="disp text-2xl mb-3">購物車小計：<span id="cartTotal">560</span> 元</p>
+    <p class="text-sm opacity-70 mb-5">滿 NT$500 免運，現在差 <span id="cartGap">0</span> 元</p>
+    <button class="disp text-sm px-8 py-3 rounded-full" style="background:#ffe156; color:#241f1a;">前往結帳</button>
+  </div>
+</section>
+
+<footer class="text-center text-neutral-500 text-xs py-10">© 2026 趣拼 PlayPatch．支持獨立插畫家</footer>
+
+<script>
+  let total = 560;
+  const totalEl = document.getElementById('cartTotal');
+  const gapEl = document.getElementById('cartGap');
+  function refresh(){
+    totalEl.textContent = total;
+    gapEl.textContent = Math.max(0, 500 - total) === 0 && total < 500 ? 500 - total : Math.max(0, 500 - total);
+  }
+  document.querySelectorAll('.addBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const price = parseInt(btn.closest('.product').dataset.price, 10);
+      total += price;
+      refresh();
+      btn.textContent = '✓';
+      setTimeout(() => { btn.textContent = '加入'; }, 700);
+    });
+  });
+  refresh();
+</script>
+</body>
+</html>
