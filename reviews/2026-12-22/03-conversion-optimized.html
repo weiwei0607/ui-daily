@@ -1,0 +1,209 @@
+<!-- style #21 Conversion-Optimized -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>極速轉職 CodeSprint · 12 週前端工程師密集班</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Sora','Noto Sans TC',sans-serif; }
+  .gradient-cta{ background: linear-gradient(135deg,#ff6b4a,#ff3d68); }
+  .gradient-cta:hover{ filter: brightness(1.07); }
+  .num{ font-variant-numeric: tabular-nums; }
+  .logo-marquee{ animation: marquee 26s linear infinite; }
+  @keyframes marquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+  .faq-content{ max-height:0; overflow:hidden; transition: max-height .3s ease; }
+  .faq-item.open .faq-content{ max-height:200px; }
+  .faq-item.open .faq-icon{ transform: rotate(45deg); }
+  .faq-icon{ transition: transform .25s ease; }
+</style>
+</head>
+<body class="bg-white text-slate-900">
+
+  <!-- Urgency bar -->
+  <div class="bg-slate-900 text-white text-xs md:text-sm py-2.5 px-4 flex items-center justify-center gap-3 sticky top-0 z-50">
+    <span>🔥 冬季轉職班早鳥優惠倒數</span>
+    <span class="font-bold num flex gap-1" id="countdown">
+      <span id="hh">11</span>:<span id="mm">59</span>:<span id="ss">59</span>
+    </span>
+    <span class="hidden sm:inline">後恢復原價</span>
+  </div>
+
+  <!-- Hero -->
+  <section class="max-w-5xl mx-auto px-5 pt-12 pb-10 text-center">
+    <div class="inline-flex items-center gap-2 bg-orange-50 text-orange-600 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+      <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+      第 18 期開放報名中，剩餘 7 個名額
+    </div>
+    <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-5">
+      12 週，<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-pink-500">從零基礎到前端工程師</span><br class="hidden md:block">沒轉職成功，全額退費
+    </h1>
+    <p class="text-slate-500 text-base md:text-lg mb-8 max-w-2xl mx-auto">
+      已有 1,204 位學員透過極速轉職計畫成功進入科技業，平均起薪 NT$ 42,000。你只需要每天投入 3 小時，剩下交給我們的職涯顧問。
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <button onclick="applyNow()" class="gradient-cta text-white font-bold px-8 py-4 rounded-xl text-base shadow-lg shadow-orange-200 transition">
+        立即搶占早鳥名額 → NT$ 28,800
+      </button>
+      <button onclick="scrollToId('proof')" class="text-slate-600 font-medium px-6 py-4 hover:text-slate-900">
+        先看學員成果 ↓
+      </button>
+    </div>
+    <p class="text-xs text-slate-400 mt-4">無卡分期 0 利率・7 天不滿意全額退費・名額依報名順序保留</p>
+  </section>
+
+  <!-- Logo wall -->
+  <section id="proof" class="py-8 bg-slate-50 overflow-hidden">
+    <p class="text-center text-xs text-slate-400 mb-5 tracking-wide">學員已成功進入以下企業任職</p>
+    <div class="flex gap-16 whitespace-nowrap logo-marquee text-slate-400 font-bold text-xl px-6">
+      <span>台積電</span><span>蝦皮 Shopee</span><span>玉山銀行</span><span>趨勢科技</span><span>91APP</span><span>聯發科</span>
+      <span>台積電</span><span>蝦皮 Shopee</span><span>玉山銀行</span><span>趨勢科技</span><span>91APP</span><span>聯發科</span>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="max-w-5xl mx-auto px-5 py-14 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div>
+      <p class="text-3xl md:text-4xl font-extrabold text-orange-500 num" data-target="1204">0</p>
+      <p class="text-sm text-slate-500 mt-1">累積成功轉職學員</p>
+    </div>
+    <div>
+      <p class="text-3xl md:text-4xl font-extrabold text-orange-500 num" data-target="89">0</p>
+      <p class="text-sm text-slate-500 mt-1">三個月內就業率 %</p>
+    </div>
+    <div>
+      <p class="text-3xl md:text-4xl font-extrabold text-orange-500 num" data-target="42">0</p>
+      <p class="text-sm text-slate-500 mt-1">平均起薪（千元）</p>
+    </div>
+    <div>
+      <p class="text-3xl md:text-4xl font-extrabold text-orange-500 num" data-target="4">0</p>
+      <p class="text-sm text-slate-500 mt-1">學員平均評分 ⭐4.9</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-slate-50 py-14">
+    <div class="max-w-5xl mx-auto px-5">
+      <h2 class="text-2xl md:text-3xl font-bold text-center mb-10">他們都做到了，你也可以</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">「原本是餐飲業內場，下班後硬著頭皮寫作業，第 10 週拿到第一份 offer，薪水比餐飲多快一倍。」</p>
+          <p class="font-semibold text-sm">阿凱・第 14 期學員</p>
+          <p class="text-xs text-slate-400">現職：前端工程師 @ 中型電商</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">「我以為 30 歲轉職太晚，顧問一對一幫我改履歷、模擬面試，投 11 家中 6 家。」</p>
+          <p class="font-semibold text-sm">雅婷・第 15 期學員</p>
+          <p class="text-xs text-slate-400">現職：前端工程師 @ 金融科技新創</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">「作品集評審那關最有感，業界導師直接點出履歷的問題，比自己摸索快太多。」</p>
+          <p class="font-semibold text-sm">志明・第 16 期學員</p>
+          <p class="text-xs text-slate-400">現職：前端工程師 @ 遊戲公司</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing CTA -->
+  <section class="max-w-3xl mx-auto px-5 py-16 text-center">
+    <h2 class="text-2xl md:text-3xl font-bold mb-3">第 18 期・早鳥優惠只到倒數結束</h2>
+    <p class="text-slate-500 mb-8">原價 NT$ 48,000，早鳥現在報名只要</p>
+    <div class="inline-flex items-end gap-2 mb-8">
+      <span class="text-5xl font-extrabold text-orange-500">NT$28,800</span>
+      <span class="text-slate-400 line-through mb-2">NT$48,000</span>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+      <button onclick="applyNow()" class="gradient-cta text-white font-bold px-10 py-4 rounded-xl text-base shadow-lg shadow-orange-200 w-full sm:w-auto">
+        我要搶占早鳥名額
+      </button>
+    </div>
+    <p id="applyMsg" class="mt-4 text-sm font-medium text-green-600 hidden"></p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-3xl mx-auto px-5 pb-20">
+    <h2 class="text-xl md:text-2xl font-bold mb-6 text-center">常見問題</h2>
+    <div class="space-y-3" id="faqList"></div>
+  </section>
+
+  <!-- Sticky bottom CTA (mobile) -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-3 flex items-center justify-between gap-3 md:hidden z-40 shadow-[0_-4px_12px_rgba(0,0,0,.06)]">
+    <div class="text-sm">
+      <p class="font-bold text-orange-500">NT$28,800</p>
+      <p class="text-xs text-slate-400">僅剩 7 名</p>
+    </div>
+    <button onclick="applyNow()" class="gradient-cta text-white font-bold px-5 py-3 rounded-lg text-sm">立即報名</button>
+  </div>
+
+<script>
+  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+  function applyNow(){
+    const msg = document.getElementById('applyMsg');
+    msg.textContent = '已收到您的報名意願，顧問將於 30 分鐘內透過 LINE 與您聯繫確認名額。';
+    msg.classList.remove('hidden');
+    window.scrollTo({top: msg.getBoundingClientRect().top + window.scrollY - 100, behavior:'smooth'});
+  }
+
+  // Countdown
+  let totalSeconds = 11*3600 + 59*60 + 59;
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tickCountdown(){
+    totalSeconds = totalSeconds > 0 ? totalSeconds - 1 : 11*3600+59*60+59;
+    const hh = Math.floor(totalSeconds/3600);
+    const mm = Math.floor((totalSeconds%3600)/60);
+    const ss = totalSeconds%60;
+    document.getElementById('hh').textContent = pad(hh);
+    document.getElementById('mm').textContent = pad(mm);
+    document.getElementById('ss').textContent = pad(ss);
+  }
+  setInterval(tickCountdown, 1000);
+
+  // Count-up stats
+  const counters = document.querySelectorAll('.num[data-target]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target/40));
+        const timer = setInterval(() => {
+          cur += step;
+          if(cur >= target){ cur = target; clearInterval(timer); }
+          el.textContent = cur;
+        }, 30);
+        observer.unobserve(el);
+      }
+    });
+  }, {threshold:.5});
+  counters.forEach(c => observer.observe(c));
+
+  // FAQ
+  const faqs = [
+    {q:'完全沒有程式基礎可以報名嗎？', a:'可以。課程前兩週會從邏輯與語法基礎打底，九成學員入學前都沒寫過程式。'},
+    {q:'全額退費的條件是什麼？', a:'只要依照課表出席率達 90% 以上、完成指定作業，三個月內未獲得正職 offer 即可申請全額退費。'},
+    {q:'上課時間會不會跟正職衝突？', a:'課程採非同步錄影 + 週末直播答疑，多數學員是在職邊學邊轉職。'},
+    {q:'可以分期付款嗎？', a:'提供與銀行合作的 0 利率 3～12 期分期，報名時由專人協助申請。'},
+  ];
+  const faqList = document.getElementById('faqList');
+  faqs.forEach(f => {
+    const item = document.createElement('div');
+    item.className = 'faq-item border border-slate-200 rounded-xl px-5 py-4 cursor-pointer';
+    item.innerHTML = `
+      <div class="flex items-center justify-between" onclick="this.parentElement.classList.toggle('open')">
+        <span class="font-semibold text-sm md:text-base">${f.q}</span>
+        <span class="faq-icon text-xl text-orange-500 font-light">+</span>
+      </div>
+      <div class="faq-content">
+        <p class="text-sm text-slate-500 pt-3 leading-relaxed">${f.a}</p>
+      </div>
+    `;
+    faqList.appendChild(item);
+  });
+</script>
+</body>
+</html>

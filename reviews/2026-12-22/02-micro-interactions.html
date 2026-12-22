@@ -1,0 +1,250 @@
+<!-- style #16 Micro-interactions -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>即應 QuickDesk · 客服工單系統</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Manrope','Noto Sans TC',sans-serif; background:#f8fafc; }
+  .ripple-btn{ position:relative; overflow:hidden; transition: transform .12s ease, box-shadow .12s ease; }
+  .ripple-btn:active{ transform: scale(.97); }
+  .ripple{
+    position:absolute; border-radius:9999px; transform: scale(0);
+    animation: ripple-anim .55s ease-out;
+    background: rgba(255,255,255,.55);
+    pointer-events:none;
+  }
+  @keyframes ripple-anim{ to { transform: scale(2.6); opacity:0; } }
+
+  .card-hover{ transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .card-hover:hover{ transform: translateY(-3px); box-shadow: 0 12px 24px -8px rgba(15,23,42,.12); border-color:#bfdbfe; }
+
+  .status-dot{ transition: all .25s ease; }
+  .switch{ width:46px; height:26px; border-radius:9999px; background:#e2e8f0; position:relative; cursor:pointer; transition: background .25s ease; }
+  .switch.on{ background:#22c55e; }
+  .switch-knob{ position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:9999px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+  .switch.on .switch-knob{ transform: translateX(20px); }
+
+  .star{ transition: transform .15s cubic-bezier(.34,1.56,.64,1), color .15s ease; cursor:pointer; }
+  .star:hover{ transform: scale(1.25) rotate(-8deg); }
+  .star.active{ color:#f59e0b; }
+
+  .toast{
+    animation: toast-in .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes toast-in{ from{ transform: translateY(20px) scale(.9); opacity:0;} to{ transform: translateY(0) scale(1); opacity:1;} }
+  .toast.leaving{ animation: toast-out .25s ease forwards; }
+  @keyframes toast-out{ to{ transform: translateY(10px); opacity:0; } }
+
+  .check-pop{ animation: check-pop .4s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes check-pop{ 0%{ transform: scale(0); } 70%{ transform: scale(1.2); } 100%{ transform: scale(1); } }
+
+  .progress-fill{ transition: width .5s ease; }
+
+  .tab-underline{ position:relative; }
+  .tab-underline::after{
+    content:''; position:absolute; left:0; bottom:-1px; height:2px; width:0; background:#3b82f6;
+    transition: width .25s ease;
+  }
+  .tab-underline.active::after{ width:100%; }
+
+  .pulse-dot{ animation: pulse-anim 1.8s ease-in-out infinite; }
+  @keyframes pulse-anim{ 0%,100%{ box-shadow:0 0 0 0 rgba(239,68,68,.5);} 50%{ box-shadow:0 0 0 6px rgba(239,68,68,0);} }
+
+  .skeleton{ background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 37%, #e2e8f0 63%); background-size:400% 100%; animation: skeleton-loading 1.4s ease infinite; }
+  @keyframes skeleton-loading{ 0%{background-position:100% 50%;} 100%{background-position:0 50%;} }
+</style>
+</head>
+<body class="text-slate-800">
+
+  <div class="max-w-7xl mx-auto px-4 md:px-8 py-6">
+    <!-- Top bar -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center text-white font-bold text-sm">應</div>
+        <span class="font-extrabold text-lg">即應 QuickDesk</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1.5 text-sm text-slate-500">
+          <span class="w-2 h-2 rounded-full bg-red-500 pulse-dot"></span>
+          <span id="liveCount">3 張工單待處理</span>
+        </div>
+        <button class="ripple-btn bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg" onclick="createRipple(event)">新增工單</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-6 border-b border-slate-200 mb-6 text-sm font-medium">
+      <button class="tab-underline active pb-3 text-blue-600" data-tab="open" onclick="switchTab(this,'open')">待處理 (3)</button>
+      <button class="tab-underline pb-3 text-slate-500" data-tab="progress" onclick="switchTab(this,'progress')">處理中 (2)</button>
+      <button class="tab-underline pb-3 text-slate-500" data-tab="done" onclick="switchTab(this,'done')">已結案 (12)</button>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- Ticket list -->
+      <div class="lg:col-span-2 space-y-3" id="ticketList"></div>
+
+      <!-- Side panel -->
+      <div class="space-y-5">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 card-hover">
+          <h3 class="font-bold mb-4 text-sm text-slate-500 uppercase tracking-wide">通知設定</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm">新工單即時提醒</span>
+              <div class="switch on" onclick="this.classList.toggle('on')"><div class="switch-knob"></div></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm">每日摘要信</span>
+              <div class="switch" onclick="this.classList.toggle('on')"><div class="switch-knob"></div></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm">SLA 逾時警示</span>
+              <div class="switch on" onclick="this.classList.toggle('on')"><div class="switch-knob"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 card-hover">
+          <h3 class="font-bold mb-3 text-sm text-slate-500 uppercase tracking-wide">本週滿意度</h3>
+          <div class="flex gap-1 text-2xl mb-3" id="starRow">
+            ★★★★★
+          </div>
+          <div class="h-2 bg-slate-100 rounded-full overflow-hidden mb-2">
+            <div class="progress-fill h-full bg-green-500 rounded-full" style="width:0%" id="satBar"></div>
+          </div>
+          <p class="text-xs text-slate-500">平均評分 4.8 / 5，根據 126 筆評價</p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h3 class="font-bold mb-3 text-sm text-slate-500 uppercase tracking-wide">本月處理效率</h3>
+          <div class="skeleton h-3 rounded mb-2 w-full"></div>
+          <div class="skeleton h-3 rounded mb-2 w-5/6"></div>
+          <div class="skeleton h-3 rounded w-3/4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 flex flex-col gap-2 z-50"></div>
+
+<script>
+  const tickets = [
+    {id:'#4821', title:'無法重設登入密碼', customer:'林先生', priority:'high', time:'4 分鐘前'},
+    {id:'#4822', title:'訂單出貨地址需要更改', customer:'陳小姐', priority:'mid', time:'12 分鐘前'},
+    {id:'#4823', title:'App 推播通知沒有作用', customer:'王小姐', priority:'low', time:'28 分鐘前'},
+  ];
+
+  const priorityStyle = {
+    high: {bg:'bg-red-50', text:'text-red-600', dot:'bg-red-500', label:'高優先'},
+    mid:  {bg:'bg-amber-50', text:'text-amber-600', dot:'bg-amber-500', label:'中優先'},
+    low:  {bg:'bg-slate-50', text:'text-slate-500', dot:'bg-slate-400', label:'一般'},
+  };
+
+  const list = document.getElementById('ticketList');
+  function renderTickets(){
+    list.innerHTML = '';
+    tickets.forEach(t => {
+      const s = priorityStyle[t.priority];
+      const row = document.createElement('div');
+      row.className = 'bg-white rounded-xl border border-slate-200 p-4 card-hover flex items-center justify-between gap-4';
+      row.innerHTML = `
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="status-dot w-2.5 h-2.5 rounded-full ${s.dot} flex-shrink-0"></span>
+          <div class="min-w-0">
+            <p class="font-semibold text-sm truncate">${t.title}</p>
+            <p class="text-xs text-slate-400">${t.id} · ${t.customer} · ${t.time}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-xs font-medium px-2 py-1 rounded-full ${s.bg} ${s.text}">${s.label}</span>
+          <button class="resolve-btn ripple-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white" onclick="resolveTicket(this, event, '${t.id}')">標記結案</button>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+  }
+  renderTickets();
+
+  function createRipple(e){
+    const btn = e.currentTarget;
+    const rect = btn.getBoundingClientRect();
+    const circle = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    circle.style.width = circle.style.height = size + 'px';
+    circle.style.left = (e.clientX - rect.left - size/2) + 'px';
+    circle.style.top = (e.clientY - rect.top - size/2) + 'px';
+    circle.className = 'ripple';
+    btn.appendChild(circle);
+    setTimeout(() => circle.remove(), 600);
+    showToast('已建立新工單草稿');
+  }
+
+  function resolveTicket(btn, e, id){
+    createRipple({currentTarget: btn, clientX: e.clientX, clientY: e.clientY});
+    const row = btn.closest('div.flex.items-center.justify-between.gap-4') || btn.closest('.bg-white');
+    row.style.transition = 'opacity .3s ease, transform .3s ease';
+    row.style.opacity = '0';
+    row.style.transform = 'translateX(12px)';
+    setTimeout(() => {
+      const idx = tickets.findIndex(t => t.id === id);
+      if(idx > -1) tickets.splice(idx,1);
+      renderTickets();
+      updateLiveCount();
+      showToast(id + ' 已標記為結案 ✓');
+    }, 280);
+  }
+
+  function updateLiveCount(){
+    document.getElementById('liveCount').textContent = tickets.length + ' 張工單待處理';
+  }
+
+  function showToast(msg){
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2';
+    toast.innerHTML = `<span class="check-pop text-green-400">✓</span> ${msg}`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('leaving');
+      setTimeout(() => toast.remove(), 260);
+    }, 2400);
+  }
+
+  function switchTab(btn, tab){
+    document.querySelectorAll('.tab-underline').forEach(b => {
+      b.classList.remove('active','text-blue-600');
+      b.classList.add('text-slate-500');
+    });
+    btn.classList.add('active','text-blue-600');
+    btn.classList.remove('text-slate-500');
+    showToast(tab === 'open' ? '顯示待處理工單' : tab === 'progress' ? '顯示處理中工單' : '顯示已結案工單');
+  }
+
+  // Star rating interaction
+  const starRow = document.getElementById('starRow');
+  let stars = [];
+  starRow.textContent = '';
+  for(let i=0;i<5;i++){
+    const s = document.createElement('span');
+    s.textContent = '★';
+    s.className = 'star text-slate-200 active';
+    s.dataset.i = i;
+    s.addEventListener('click', () => {
+      stars.forEach((st, idx) => st.classList.toggle('active', idx <= i));
+      satBarAnimate((i+1)/5*100);
+    });
+    starRow.appendChild(s);
+    stars.push(s);
+  }
+  function satBarAnimate(pct){
+    document.getElementById('satBar').style.width = pct + '%';
+  }
+  setTimeout(() => satBarAnimate(96), 400);
+</script>
+</body>
+</html>
