@@ -1,0 +1,114 @@
+<!-- style #46 Dimensional Layering -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>疊境 LayerSpace・多層次任務管理工具</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Outfit','Noto Sans TC',sans-serif; background:#eef0f5;}
+  .layer{ transition: transform .35s ease, box-shadow .35s ease; }
+  .layer-1{ box-shadow: 0 2px 4px rgba(30,41,59,0.06); }
+  .layer-2{ box-shadow: 0 10px 20px -4px rgba(30,41,59,0.12); transform: translateY(-6px); }
+  .layer-3{ box-shadow: 0 24px 40px -8px rgba(30,41,59,0.2); transform: translateY(-14px); }
+  .stack:hover .layer-3{ transform: translateY(-20px) scale(1.01); }
+  .depth-bg{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(99,102,241,0.08), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(236,72,153,0.07), transparent 40%);
+  }
+</style>
+</head>
+<body class="text-[#1e293b] depth-bg">
+
+<nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+  <span class="font-extrabold text-xl tracking-tight">疊境 LayerSpace</span>
+  <div class="flex items-center gap-4 text-sm font-semibold text-[#475569]">
+    <a href="#stacks">多層視圖</a>
+    <a href="#pricing">方案</a>
+    <button class="bg-[#1e293b] text-white px-5 py-2.5 rounded-xl">免費開始</button>
+  </div>
+</nav>
+
+<header class="max-w-5xl mx-auto px-6 pt-12 pb-20 text-center">
+  <span class="inline-block bg-white layer layer-1 rounded-full px-4 py-1.5 text-sm font-semibold text-[#6366f1] mb-7">把混亂的任務，疊成看得懂的層次</span>
+  <h1 class="font-extrabold text-5xl md:text-6xl leading-[1.1] mb-6">
+    任務不是清單，<br>是<span class="text-[#6366f1]">有深淺的</span>優先順序
+  </h1>
+  <p class="text-lg text-[#64748b] max-w-xl mx-auto mb-10">LayerSpace 用視覺上的層次高低，直接對應任務的急迫程度——越緊急的卡片浮得越高，一眼就知道現在該做什麼，不用再靠顏色標籤猜。</p>
+  <button class="bg-[#6366f1] text-white font-bold px-8 py-4 rounded-2xl layer layer-2">建立第一個專案空間</button>
+</header>
+
+<section id="stacks" class="max-w-6xl mx-auto px-6 pb-24">
+  <h2 class="text-center font-bold text-2xl mb-14">同一個專案，三種緊急程度的疊層</h2>
+  <div class="grid md:grid-cols-3 gap-14">
+
+    <div class="stack relative h-72">
+      <div class="layer layer-1 absolute inset-x-6 top-10 bg-white rounded-2xl p-5 h-40">
+        <p class="text-xs font-semibold text-[#94a3b8] mb-1">下週再處理</p>
+        <p class="font-semibold text-[#475569]">整理設計規範文件</p>
+      </div>
+      <div class="layer layer-2 absolute inset-x-3 top-5 bg-white rounded-2xl p-5 h-40 border border-[#e2e8f0]">
+        <p class="text-xs font-semibold text-[#94a3b8] mb-1">本週內</p>
+        <p class="font-semibold text-[#334155]">更新使用者訪談摘要</p>
+      </div>
+      <div class="layer layer-3 absolute inset-x-0 top-0 bg-white rounded-2xl p-5 h-40 border border-[#c7d2fe]">
+        <p class="text-xs font-bold text-[#ef4444] mb-1">🔥 今天截止</p>
+        <p class="font-bold text-[#1e293b]">完成 App 結帳流程原型</p>
+        <p class="text-sm text-[#64748b] mt-2">指派給：王思涵</p>
+      </div>
+    </div>
+
+    <div class="stack relative h-72">
+      <div class="layer layer-1 absolute inset-x-6 top-10 bg-white rounded-2xl p-5 h-40">
+        <p class="text-xs font-semibold text-[#94a3b8] mb-1">下週再處理</p>
+        <p class="font-semibold text-[#475569]">彙整競品功能比較表</p>
+      </div>
+      <div class="layer layer-2 absolute inset-x-3 top-5 bg-white rounded-2xl p-5 h-40 border border-[#e2e8f0]">
+        <p class="text-xs font-semibold text-[#94a3b8] mb-1">本週內</p>
+        <p class="font-semibold text-[#334155]">修正 API 回傳的時區問題</p>
+      </div>
+      <div class="layer layer-3 absolute inset-x-0 top-0 bg-white rounded-2xl p-5 h-40 border border-[#fecaca]">
+        <p class="text-xs font-bold text-[#ef4444] mb-1">🔥 今天截止</p>
+        <p class="font-bold text-[#1e293b]">修復付款 Webhook 遺失事件</p>
+        <p class="text-sm text-[#64748b] mt-2">指派給：陳柏宇</p>
+      </div>
+    </div>
+
+    <div class="stack relative h-72">
+      <div class="layer layer-1 absolute inset-x-6 top-10 bg-white rounded-2xl p-5 h-40">
+        <p class="text-xs font-semibold text-[#94a3b8] mb-1">下週再處理</p>
+        <p class="font-semibold text-[#475569]">規劃下季行銷月曆</p>
+      </div>
+      <div class="layer layer-2 absolute inset-x-3 top-5 bg-white rounded-2xl p-5 h-40 border border-[#e2e8f0]">
+        <p class="text-xs font-semibold text-[#94a3b8] mb-1">本週內</p>
+        <p class="font-semibold text-[#334155]">確認會員制度文案</p>
+      </div>
+      <div class="layer layer-3 absolute inset-x-0 top-0 bg-white rounded-2xl p-5 h-40 border border-[#fde68a]">
+        <p class="text-xs font-bold text-[#d97706] mb-1">⏰ 明天截止</p>
+        <p class="font-bold text-[#1e293b]">審核 12 月發布說明稿</p>
+        <p class="text-sm text-[#64748b] mt-2">指派給：林佳穎</p>
+      </div>
+    </div>
+
+  </div>
+  <p class="text-center text-sm text-[#94a3b8] mt-10">滑鼠移到卡片堆上，最上層的急件會再往上浮一點</p>
+</section>
+
+<section id="pricing" class="max-w-4xl mx-auto px-6 pb-24">
+  <div class="layer layer-2 bg-white rounded-3xl p-10 text-center">
+    <h2 class="font-bold text-2xl mb-3">團隊方案，每人每月 NT$280</h2>
+    <p class="text-[#64748b] mb-8">無限專案空間、無限層次堆疊、支援 Slack 與行事曆同步提醒</p>
+    <button class="layer layer-3 bg-[#1e293b] text-white font-bold px-8 py-4 rounded-2xl">14 天免費試用，不用信用卡</button>
+  </div>
+</section>
+
+<footer class="text-center py-8 text-sm text-[#94a3b8]">
+  © 2026 疊境 LayerSpace．讓優先順序，看得見深淺。
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!-- style #17 Inclusive Design -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>長照導航 CareNavigator・找到附近的長照資源</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Atkinson Hyperlegible','Noto Sans TC',sans-serif;}
+  a, button{ transition: outline .1s; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline: 4px solid #0066cc;
+    outline-offset: 3px;
+  }
+  .skip-link{position:absolute; left:-999px; top:0; background:#000; color:#fff; padding:12px 20px; z-index:50; font-weight:700;}
+  .skip-link:focus{left:12px; top:12px;}
+  .tap-target{min-height:56px;}
+</style>
+</head>
+<body class="bg-white text-black text-lg leading-relaxed">
+
+<a href="#main" class="skip-link">跳到主要內容</a>
+
+<header class="bg-[#003366] text-white">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#main" class="font-black text-2xl">長照導航 CareNavigator</a>
+    <div class="flex items-center gap-4">
+      <button class="tap-target bg-white text-[#003366] font-bold px-5 rounded-lg border-2 border-white">文字放大 A+</button>
+      <button class="tap-target bg-[#d32f2f] text-white font-bold px-5 rounded-lg border-2 border-white">語音播報 🔊</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="max-w-5xl mx-auto px-6 py-10">
+
+  <section class="mb-14">
+    <h1 class="text-4xl md:text-5xl font-black mb-5 text-black">找到離你最近、負擔得起的長照資源</h1>
+    <p class="text-xl text-[#1f2937] mb-8 max-w-3xl">只要輸入居住地區，三步驟就能看到附近的日照中心、居家照顧服務與補助申請方式。畫面全程大字、高對比，方便長輩與家屬一起看。</p>
+
+    <form class="border-4 border-black rounded-2xl p-6 bg-[#f5f8fc]" onsubmit="event.preventDefault(); document.getElementById('results').scrollIntoView({behavior:'smooth'});">
+      <label for="area" class="block font-bold text-xl mb-2">第一步：你住在哪個區域？</label>
+      <div class="flex flex-col md:flex-row gap-4">
+        <select id="area" class="tap-target flex-1 border-2 border-black rounded-lg px-4 text-xl bg-white">
+          <option>台北市・大安區</option>
+          <option>新北市・板橋區</option>
+          <option>台中市・西屯區</option>
+          <option>高雄市・鳳山區</option>
+          <option>台南市・東區</option>
+        </select>
+        <button type="submit" class="tap-target bg-[#0066cc] text-white font-bold text-xl px-8 rounded-lg border-2 border-black">開始查詢 →</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="results" class="mb-14">
+    <h2 class="text-3xl font-black mb-6 border-b-4 border-black pb-3">附近的長照資源（共 4 項）</h2>
+    <ul class="space-y-5">
+      <li class="border-4 border-black rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between">
+        <div>
+          <p class="font-black text-2xl mb-1">大安仁愛日間照顧中心</p>
+          <p class="text-[#1f2937]">距離 0.8 公里・提供失智症日間照顧，週一至週五收托</p>
+          <p class="font-bold text-[#0066cc] mt-2">政府補助後每月自付約 NT$3,200 起</p>
+        </div>
+        <a href="#" class="tap-target bg-[#0066cc] text-white font-bold px-6 rounded-lg flex items-center justify-center border-2 border-black">查看詳情</a>
+      </li>
+      <li class="border-4 border-black rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between">
+        <div>
+          <p class="font-black text-2xl mb-1">居家喘息服務（長照 2.0）</p>
+          <p class="text-[#1f2937]">到府服務・讓主要照顧者每月可申請喘息時數</p>
+          <p class="font-bold text-[#0066cc] mt-2">符合資格者每小時自付約 NT$50</p>
+        </div>
+        <a href="#" class="tap-target bg-[#0066cc] text-white font-bold px-6 rounded-lg flex items-center justify-center border-2 border-black">查看詳情</a>
+      </li>
+      <li class="border-4 border-black rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between">
+        <div>
+          <p class="font-black text-2xl mb-1">復康巴士接送</p>
+          <p class="text-[#1f2937]">行動不便者就醫、洗腎可預約到府接送</p>
+          <p class="font-bold text-[#d32f2f] mt-2">需提前 3 天電話預約</p>
+        </div>
+        <a href="#" class="tap-target bg-[#0066cc] text-white font-bold px-6 rounded-lg flex items-center justify-center border-2 border-black">查看詳情</a>
+      </li>
+      <li class="border-4 border-black rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 justify-between">
+        <div>
+          <p class="font-black text-2xl mb-1">長照需要能力評估申請</p>
+          <p class="text-[#1f2937]">撥打 1966 長照專線，會有照管專員到府評估</p>
+          <p class="font-bold text-[#1f2937] mt-2">免費評估・核定後才能使用其他服務</p>
+        </div>
+        <a href="tel:1966" class="tap-target bg-[#d32f2f] text-white font-bold px-6 rounded-lg flex items-center justify-center border-2 border-black">撥打 1966</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="mb-14 bg-[#fdecea] border-4 border-[#d32f2f] rounded-2xl p-6">
+    <h2 class="text-2xl font-black mb-3">⚠️ 看不懂補助申請流程？</h2>
+    <p class="text-xl mb-4">沒關係，社工會用電話一步一步教你，全程不收費，也可以請家人一起聽。</p>
+    <a href="tel:1966" class="tap-target inline-flex items-center justify-center bg-black text-white font-bold text-xl px-8 rounded-lg">立即撥打 1966 長照專線</a>
+  </section>
+
+  <section class="mb-6">
+    <h2 class="text-2xl font-black mb-4">常見問題</h2>
+    <details class="border-2 border-black rounded-xl p-5 mb-3">
+      <summary class="font-bold text-xl cursor-pointer">沒有身分證字號也能先查詢嗎？</summary>
+      <p class="mt-3 text-[#1f2937]">可以，查詢資源不需要任何個人資料，只有在實際申請補助時才需要填寫身分資訊。</p>
+    </details>
+    <details class="border-2 border-black rounded-xl p-5">
+      <summary class="font-bold text-xl cursor-pointer">外籍看護與長照服務可以一起用嗎？</summary>
+      <p class="mt-3 text-[#1f2937]">部分服務可併用，建議先撥打 1966 由專員確認您家人目前的身分與資格是否受影響。</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="bg-black text-white text-center py-8 text-base">
+  <p>長照導航 CareNavigator ・本頁所有按鈕皆符合 AAA 對比標準，方便長輩與家屬共同使用。</p>
+</footer>
+
+</body>
+</html>

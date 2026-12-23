@@ -1,0 +1,140 @@
+<!-- style #12 Flat Design 2.0 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鄰購 NeighBuy・社區團購平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Open Sans','Noto Sans TC',sans-serif;}
+  .flat-shadow{box-shadow:0 6px 0 rgba(0,0,0,0.08);}
+  .flat-shadow:active{box-shadow:0 2px 0 rgba(0,0,0,0.08); transform:translateY(4px);}
+  .icon-circle{display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body class="bg-[#f7f5ef] text-[#1f2937]">
+
+<nav class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+  <div class="flex items-center gap-2">
+    <div class="w-9 h-9 rounded-xl bg-[#27ae60] icon-circle text-white font-black">鄰</div>
+    <span class="font-extrabold text-lg">鄰購 NeighBuy</span>
+  </div>
+  <div class="hidden md:flex gap-8 font-semibold text-sm text-[#374151]">
+    <a href="#how" class="hover:text-[#27ae60]">怎麼運作</a>
+    <a href="#groups" class="hover:text-[#3498db]">熱門揪團</a>
+    <a href="#host" class="hover:text-[#f39c12]">成為團長</a>
+  </div>
+  <button class="bg-[#3498db] text-white font-bold px-5 py-2.5 rounded-full flat-shadow">立即加入</button>
+</nav>
+
+<header class="max-w-6xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <span class="inline-block bg-[#f39c12]/15 text-[#b5790a] font-bold text-sm px-4 py-1.5 rounded-full mb-5">全台 2,300 個社區已在用</span>
+    <h1 class="text-5xl md:text-6xl font-black leading-[1.1] mb-6">
+      跟鄰居一起買<br><span class="text-[#27ae60]">更便宜</span>，<br>東西還能更新鮮
+    </h1>
+    <p class="text-lg text-[#4b5563] mb-8 leading-relaxed">鄰購把整個社區的採買需求集合起來，直接跟在地小農、市場攤商、生鮮廠商談批發價。訂單滿額就出貨，由社區團長幫大家在管委會代收，不用等外送、不用扛重物爬樓梯。</p>
+    <div class="flex flex-wrap gap-4">
+      <button class="bg-[#27ae60] text-white font-bold px-7 py-4 rounded-2xl flat-shadow text-lg">找我家附近的團</button>
+      <button class="bg-white border-2 border-[#1f2937] font-bold px-7 py-4 rounded-2xl">看看怎麼省錢 →</button>
+    </div>
+    <div class="flex gap-8 mt-10 text-sm">
+      <div><p class="text-3xl font-black text-[#3498db]">32%</p><p class="text-[#6b7280] font-semibold">平均省下的菜錢</p></div>
+      <div><p class="text-3xl font-black text-[#e74c3c]">1.8萬</p><p class="text-[#6b7280] font-semibold">活躍團長人數</p></div>
+      <div><p class="text-3xl font-black text-[#f39c12]">48hr</p><p class="text-[#6b7280] font-semibold">平均到貨時間</p></div>
+    </div>
+  </div>
+  <div class="relative">
+    <div class="absolute -top-6 -left-6 w-24 h-24 bg-[#f39c12] rounded-3xl rotate-12"></div>
+    <div class="relative bg-white rounded-3xl p-6 flat-shadow">
+      <p class="font-black text-xl mb-4">🔥 本週熱門揪團</p>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between bg-[#27ae60]/10 rounded-2xl p-4">
+          <div><p class="font-bold">雲林溪湖溫室小番茄 5 斤</p><p class="text-sm text-[#6b7280]">已有 61 人 / 滿 20 出貨</p></div>
+          <span class="bg-[#27ae60] text-white font-black text-sm px-3 py-1 rounded-full">已成團</span>
+        </div>
+        <div class="flex items-center justify-between bg-[#3498db]/10 rounded-2xl p-4">
+          <div><p class="font-bold">屏東黑豬火鍋肉片盒</p><p class="text-sm text-[#6b7280]">已有 14 人 / 滿 15 出貨</p></div>
+          <span class="bg-[#3498db] text-white font-black text-sm px-3 py-1 rounded-full">剩 1 位</span>
+        </div>
+        <div class="flex items-center justify-between bg-[#e74c3c]/10 rounded-2xl p-4">
+          <div><p class="font-bold">彰化手工水餃 100 顆箱</p><p class="text-sm text-[#6b7280]">已有 9 人 / 滿 25 出貨</p></div>
+          <span class="bg-[#e74c3c] text-white font-black text-sm px-3 py-1 rounded-full">揪團中</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how" class="bg-white py-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-black text-center mb-14">三步驟，跟鄰居一起省</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-[#fef3e7] rounded-3xl p-8">
+        <div class="w-14 h-14 rounded-2xl bg-[#f39c12] icon-circle text-white font-black text-2xl mb-5">1</div>
+        <h3 class="font-bold text-xl mb-2">找到你的社區團</h3>
+        <p class="text-[#4b5563]">輸入地址，看看你家大樓或鄰近社區有沒有人在揪團，沒有也能自己開一團。</p>
+      </div>
+      <div class="bg-[#e8f6ed] rounded-3xl p-8">
+        <div class="w-14 h-14 rounded-2xl bg-[#27ae60] icon-circle text-white font-black text-2xl mb-5">2</div>
+        <h3 class="font-bold text-xl mb-2">下單湊滿出貨量</h3>
+        <p class="text-[#4b5563]">看到喜歡的品項就下單，系統會即時顯示還差多少人／多少份才能成團。</p>
+      </div>
+      <div class="bg-[#e9f4fc] rounded-3xl p-8">
+        <div class="w-14 h-14 rounded-2xl bg-[#3498db] icon-circle text-white font-black text-2xl mb-5">3</div>
+        <h3 class="font-bold text-xl mb-2">到管委會取貨</h3>
+        <p class="text-[#4b5563]">團長代收後會在群組通知，下班順路到管委會或鄰居家拿，不佔家裡冰箱空間。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="groups" class="max-w-6xl mx-auto px-6 py-20">
+  <h2 class="text-3xl font-black text-center mb-14">為什麼鄰居都愛用</h2>
+  <div class="grid md:grid-cols-4 gap-5">
+    <div class="bg-[#f39c12] text-white rounded-3xl p-6">
+      <p class="text-3xl mb-3">🥬</p>
+      <p class="font-bold text-lg mb-1">產地直送</p>
+      <p class="text-sm opacity-90">跳過中盤商，農場今天採、明天就到你手上。</p>
+    </div>
+    <div class="bg-[#27ae60] text-white rounded-3xl p-6">
+      <p class="text-3xl mb-3">👥</p>
+      <p class="font-bold text-lg mb-1">湊人數更划算</p>
+      <p class="text-sm opacity-90">人越多單價越低，鄰居一起買比自己訂便宜三成以上。</p>
+    </div>
+    <div class="bg-[#3498db] text-white rounded-3xl p-6">
+      <p class="text-3xl mb-3">📦</p>
+      <p class="font-bold text-lg mb-1">免運免等門</p>
+      <p class="text-sm opacity-90">團長代收，不用請假收貨，不用擔心包裹被偷。</p>
+    </div>
+    <div class="bg-[#e74c3c] text-white rounded-3xl p-6">
+      <p class="text-3xl mb-3">💰</p>
+      <p class="font-bold text-lg mb-1">團長抽成回饋</p>
+      <p class="text-sm opacity-90">開團滿額可抽成，不少團長靠這個補貼生活費。</p>
+    </div>
+  </div>
+</section>
+
+<section id="host" class="bg-[#1f2937] text-white py-20">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-black mb-4">想自己開團賺外快？</h2>
+    <p class="text-[#d1d5db] mb-8 text-lg">成為鄰購團長，免加盟金、免囤貨，用你的社區人脈換現金回饋。</p>
+    <form class="bg-white rounded-3xl p-8 grid md:grid-cols-2 gap-4 text-left" onsubmit="event.preventDefault(); document.getElementById('hostMsg').classList.remove('hidden');">
+      <input required placeholder="你的姓名" class="col-span-1 border-2 border-[#e5e7eb] rounded-xl px-4 py-3 text-[#1f2937]">
+      <input required placeholder="手機號碼" class="col-span-1 border-2 border-[#e5e7eb] rounded-xl px-4 py-3 text-[#1f2937]">
+      <input required placeholder="你住的社區／大樓名稱" class="md:col-span-2 border-2 border-[#e5e7eb] rounded-xl px-4 py-3 text-[#1f2937]">
+      <button class="md:col-span-2 bg-[#f39c12] text-white font-bold py-4 rounded-xl flat-shadow text-lg">送出申請，加入團長計畫</button>
+      <p id="hostMsg" class="md:col-span-2 hidden text-[#27ae60] font-bold text-center">🎉 申請已送出！團隊會在一個工作天內跟你聯絡。</p>
+    </form>
+  </div>
+</section>
+
+<footer class="py-10 text-center text-[#9ca3af] text-sm">
+  © 2026 鄰購 NeighBuy．讓社區一起買，省更多也更有人情味。
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!-- style #37 Sales Intelligence -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>銷冠 SalesPeak・業務戰情室</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'IBM Plex Sans TC',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .bar{transition: width 1s ease;}
+</style>
+</head>
+<body class="bg-[#0f172a] text-slate-100">
+
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+  <header class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-2xl font-bold">銷冠 SalesPeak 業務戰情室</h1>
+      <p class="text-slate-400 text-sm mono">Q4 ・ 第 51 週 ・ 更新於 12/23 09:00</p>
+    </div>
+    <div class="flex gap-3">
+      <select class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm">
+        <option>全公司</option>
+        <option>北區業務部</option>
+        <option>中南區業務部</option>
+      </select>
+      <button class="bg-[#3b82f6] text-white font-semibold px-4 py-2 rounded-lg text-sm">匯出週報</button>
+    </div>
+  </header>
+
+  <section class="grid md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
+      <p class="text-slate-400 text-sm mb-2">本季營收達成</p>
+      <p class="mono text-3xl font-bold text-[#22c55e]">NT$ 68.4M</p>
+      <p class="text-sm text-slate-400 mt-1">目標 NT$ 80M・<span class="text-[#22c55e] mono">85.5%</span></p>
+    </div>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
+      <p class="text-slate-400 text-sm mb-2">管線中商機總額</p>
+      <p class="mono text-3xl font-bold text-[#3b82f6]">NT$ 142M</p>
+      <p class="text-sm text-slate-400 mt-1">共 <span class="mono">317</span> 筆商機</p>
+    </div>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
+      <p class="text-slate-400 text-sm mb-2">平均成交週期</p>
+      <p class="mono text-3xl font-bold text-slate-100">23.6<span class="text-base text-slate-400"> 天</span></p>
+      <p class="text-sm text-[#22c55e] mt-1">▼ 2.1 天 較上季</p>
+    </div>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
+      <p class="text-slate-400 text-sm mb-2">本週新增商機</p>
+      <p class="mono text-3xl font-bold text-[#f59e0b]">46</p>
+      <p class="text-sm text-[#ef4444] mt-1">▼ 8 筆 較上週</p>
+    </div>
+  </section>
+
+  <section class="grid lg:grid-cols-3 gap-6 mb-8">
+    <div class="lg:col-span-2 bg-slate-800/60 border border-slate-700 rounded-2xl p-6">
+      <h2 class="font-semibold mb-5">業務管線階段分布</h2>
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>初步接觸</span><span class="mono">NT$ 38.2M・94 筆</span></div>
+          <div class="h-3 bg-slate-700 rounded-full overflow-hidden"><div class="bar h-3 bg-[#64748b] rounded-full" style="width:90%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>需求確認</span><span class="mono">NT$ 29.6M・71 筆</span></div>
+          <div class="h-3 bg-slate-700 rounded-full overflow-hidden"><div class="bar h-3 bg-[#3b82f6] rounded-full" style="width:70%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>提案報價</span><span class="mono">NT$ 41.3M・88 筆</span></div>
+          <div class="h-3 bg-slate-700 rounded-full overflow-hidden"><div class="bar h-3 bg-[#f59e0b] rounded-full" style="width:82%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>合約談判</span><span class="mono">NT$ 21.4M・42 筆</span></div>
+          <div class="h-3 bg-slate-700 rounded-full overflow-hidden"><div class="bar h-3 bg-[#a855f7] rounded-full" style="width:48%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span>已成交</span><span class="mono">NT$ 11.5M・22 筆</span></div>
+          <div class="h-3 bg-slate-700 rounded-full overflow-hidden"><div class="bar h-3 bg-[#22c55e] rounded-full" style="width:28%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-6">
+      <h2 class="font-semibold mb-5">本季業務排行榜 🏆</h2>
+      <ol class="space-y-3">
+        <li class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="mono text-[#f59e0b] font-bold">01</span><span>陳薇安</span></div>
+          <span class="mono font-semibold">NT$ 9.8M</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="mono text-slate-400 font-bold">02</span><span>林昱辰</span></div>
+          <span class="mono font-semibold">NT$ 8.1M</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="mono text-[#b45309] font-bold">03</span><span>張文傑</span></div>
+          <span class="mono font-semibold">NT$ 7.4M</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="mono text-slate-500 font-bold">04</span><span>黃思涵</span></div>
+          <span class="mono font-semibold">NT$ 6.6M</span>
+        </li>
+        <li class="flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="mono text-slate-500 font-bold">05</span><span>吳柏翰</span></div>
+          <span class="mono font-semibold">NT$ 5.9M</span>
+        </li>
+      </ol>
+      <button id="toggleBoard" onclick="document.getElementById('moreBoard').classList.toggle('hidden')" class="text-[#3b82f6] text-sm font-semibold mt-4">展開完整排行榜 ▾</button>
+      <ol id="moreBoard" class="hidden space-y-3 mt-3 pt-3 border-t border-slate-700">
+        <li class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="mono text-slate-500 font-bold">06</span><span>許芷晴</span></div><span class="mono font-semibold">NT$ 5.2M</span></li>
+        <li class="flex items-center justify-between"><div class="flex items-center gap-3"><span class="mono text-slate-500 font-bold">07</span><span>鄭宇翔</span></div><span class="mono font-semibold">NT$ 4.8M</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-slate-800/60 border border-slate-700 rounded-2xl p-6">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="font-semibold">需要關注的高風險商機</h2>
+      <input id="search" oninput="filterRows()" placeholder="搜尋客戶名稱…" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm w-56">
+    </div>
+    <table class="w-full text-sm">
+      <thead class="text-slate-400 text-left border-b border-slate-700">
+        <tr><th class="py-2">客戶</th><th>負責人</th><th>金額</th><th>停滯天數</th><th>風險</th></tr>
+      </thead>
+      <tbody id="rows">
+        <tr class="border-b border-slate-800 row"><td class="py-3">昇達科技</td><td>陳薇安</td><td class="mono">NT$ 4.2M</td><td class="mono">19 天</td><td><span class="bg-[#ef4444]/20 text-[#ef4444] px-2 py-0.5 rounded-full text-xs font-semibold">高</span></td></tr>
+        <tr class="border-b border-slate-800 row"><td class="py-3">樺揚貿易</td><td>張文傑</td><td class="mono">NT$ 2.6M</td><td class="mono">14 天</td><td><span class="bg-[#f59e0b]/20 text-[#f59e0b] px-2 py-0.5 rounded-full text-xs font-semibold">中</span></td></tr>
+        <tr class="border-b border-slate-800 row"><td class="py-3">光宇生技</td><td>林昱辰</td><td class="mono">NT$ 1.9M</td><td class="mono">11 天</td><td><span class="bg-[#f59e0b]/20 text-[#f59e0b] px-2 py-0.5 rounded-full text-xs font-semibold">中</span></td></tr>
+        <tr class="row"><td class="py-3">恆信物流</td><td>吳柏翰</td><td class="mono">NT$ 3.1M</td><td class="mono">22 天</td><td><span class="bg-[#ef4444]/20 text-[#ef4444] px-2 py-0.5 rounded-full text-xs font-semibold">高</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<script>
+function filterRows(){
+  const q = document.getElementById('search').value.trim();
+  document.querySelectorAll('#rows .row').forEach(r=>{
+    r.style.display = r.innerText.includes(q) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
