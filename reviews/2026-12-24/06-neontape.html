@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- style #45 Vaporwave -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>霓虹回帶 NEONTAPE · 復古卡帶音樂訂閱</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{font-family:'Noto Sans TC',sans-serif;}
+  .pixel{font-family:'Press Start 2P',cursive;}
+  .term{font-family:'VT323',monospace;}
+  body{
+    background: linear-gradient(180deg,#1a1a3e 0%, #3d1a5c 40%, #c0398f 75%, #ff71ce 100%);
+    color:#fff; overflow-x:hidden; min-height:100vh;
+  }
+  .grid-floor{
+    position:absolute; left:0; right:0; bottom:0; height:46vh;
+    background-image:
+      linear-gradient(rgba(255,113,206,0.5) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,113,206,0.5) 2px, transparent 2px);
+    background-size: 60px 60px;
+    transform: perspective(300px) rotateX(70deg);
+    transform-origin: bottom;
+    animation: gridmove 2.2s linear infinite;
+  }
+  @keyframes gridmove{ from{ background-position: 0 0, 0 0;} to{ background-position:0 60px, 0 0;} }
+
+  .sun{
+    position:absolute; left:50%; top:16%; transform:translateX(-50%);
+    width:260px; height:260px; border-radius:50%;
+    background: linear-gradient(180deg,#fff066,#ff71ce 60%,#c0c0c0);
+    background-size: 100% 14px;
+    box-shadow: 0 0 80px rgba(255,113,206,.7);
+  }
+  .sun::before{
+    content:''; position:absolute; inset:0; border-radius:50%;
+    background: repeating-linear-gradient(0deg, transparent 0 8px, #3d1a5c 8px 11px);
+    opacity:.5;
+  }
+
+  .glitch{ animation: glitch 3.5s infinite; }
+  @keyframes glitch{
+    0%,92%,100%{ transform: translate(0,0); text-shadow: 3px 3px 0 #00ffff, -3px -3px 0 #ff00ff; }
+    93%{ transform: translate(-2px,1px); text-shadow: -3px 1px 0 #00ffff, 3px -2px 0 #ff00ff; }
+    95%{ transform: translate(2px,-1px); text-shadow: 3px -1px 0 #00ffff, -2px 2px 0 #ff00ff; }
+  }
+
+  .scanlines::after{
+    content:''; position:fixed; inset:0; pointer-events:none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, transparent 1px 3px);
+    z-index:40;
+  }
+
+  .vhs-border{ border:3px solid #fff; box-shadow: 0 0 0 3px #ff71ce, 0 0 24px rgba(255,255,255,.4); }
+
+  marquee, .deco{ font-family:'VT323',monospace; }
+</style>
+</head>
+<body class="scanlines relative">
+
+  <div class="sun"></div>
+  <div class="grid-floor"></div>
+
+  <nav class="relative z-20 flex items-center justify-between px-6 py-5">
+    <span class="pixel text-xs">NEONTAPE 夜核</span>
+    <span class="term text-xl text-cyan-200">カセットテープ v2.6</span>
+  </nav>
+
+  <header class="relative z-20 text-center pt-10 pb-24 px-6">
+    <h1 class="pixel glitch text-2xl md:text-4xl leading-loose mb-6">霓虹回帶</h1>
+    <p class="term text-2xl md:text-3xl text-cyan-100 mb-2">NEONTAPE · 復古卡帶 ✕ 無損串流</p>
+    <p class="term text-xl text-pink-100 max-w-xl mx-auto mb-10">把 80 年代的質地,裝進今天的耳機裡。每週限定一捲復刻母帶,錯過就是絕版。</p>
+    <button class="pixel text-[10px] bg-white text-[#3d1a5c] px-6 py-4 vhs-border hover:bg-cyan-100 transition">▶ 立即插入卡帶</button>
+  </header>
+
+  <section class="relative z-20 max-w-5xl mx-auto px-6 pb-20">
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="bg-black/30 vhs-border rounded-sm p-5">
+        <p class="pixel text-[9px] text-cyan-200 mb-4">SIDE A</p>
+        <h3 class="term text-2xl mb-2">午夜巡航</h3>
+        <p class="term text-lg text-white/80">Synthwave · 42 分鐘</p>
+        <div class="mt-4 h-2 bg-white/20 rounded-full overflow-hidden">
+          <div class="h-full bg-cyan-300" style="width:64%"></div>
+        </div>
+      </div>
+
+      <div class="bg-black/30 vhs-border rounded-sm p-5">
+        <p class="pixel text-[9px] text-pink-200 mb-4">SIDE B</p>
+        <h3 class="term text-2xl mb-2">鐳射心跳</h3>
+        <p class="term text-lg text-white/80">City Pop · 38 分鐘</p>
+        <div class="mt-4 h-2 bg-white/20 rounded-full overflow-hidden">
+          <div class="h-full bg-pink-300" style="width:30%"></div>
+        </div>
+      </div>
+
+      <div class="bg-black/30 vhs-border rounded-sm p-5">
+        <p class="pixel text-[9px] text-yellow-200 mb-4">限定盤</p>
+        <h3 class="term text-2xl mb-2">像素夕陽</h3>
+        <p class="term text-lg text-white/80">Vaporwave · 51 分鐘</p>
+        <div class="mt-4 h-2 bg-white/20 rounded-full overflow-hidden">
+          <div class="h-full bg-yellow-200" style="width:88%"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="relative z-20 max-w-4xl mx-auto px-6 pb-24 text-center">
+    <div class="vhs-border bg-black/40 rounded-sm p-8">
+      <p class="pixel text-xs text-cyan-200 mb-4">訂閱方案</p>
+      <p class="term text-4xl mb-2">NT$199 / 月</p>
+      <p class="term text-xl text-white/80 mb-6">每週一捲限定復刻母帶 · 離線收藏不過期</p>
+      <button class="pixel text-[10px] bg-cyan-200 text-[#3d1a5c] px-6 py-3">加入霓虹俱樂部</button>
+    </div>
+  </section>
+
+  <footer class="relative z-20 text-center pb-10">
+    <p class="term text-lg text-white/70">NEONTAPE 霓虹回帶 · 夜晚才完整的音樂</p>
+  </footer>
+
+</body>
+</html>
