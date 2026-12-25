@@ -1,0 +1,84 @@
+<!-- style #18 Zero Interface -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>悅讀 YueDu｜以內容為界面的閱讀訂閱</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Newsreader','Noto Serif TC',serif;
+    background:#faf8f3;
+    color:#2a2420;
+  }
+  .fade-in{ opacity:0; transform: translateY(14px); animation: rise .9s ease forwards; }
+  @keyframes rise{ to{ opacity:1; transform: translateY(0); } }
+  .hairline{ border-bottom: 1px solid #e4ddd0; }
+  .no-chrome a{ text-decoration: none; }
+  .word-count{ font-variant-numeric: tabular-nums; }
+  .quiet-link{ border-bottom: 1px solid transparent; transition: border-color .25s ease, color .25s ease; }
+  .quiet-link:hover{ border-color: currentColor; }
+</style>
+</head>
+<body class="no-chrome">
+
+  <div class="max-w-2xl mx-auto px-6 md:px-0 pt-20 pb-28">
+
+    <div class="fade-in text-center mb-24" style="animation-delay:.05s">
+      <p class="text-sm tracking-[0.3em] text-stone-400 mb-6">悅讀　YUEDU</p>
+      <h1 class="text-[2.1rem] md:text-5xl leading-[1.3] font-medium mb-0">
+        不是另一個 App，<br>只是你跟文字之間，<br>少了一點干擾。
+      </h1>
+    </div>
+
+    <div class="fade-in text-lg md:text-xl leading-[2] text-stone-700 mb-20" style="animation-delay:.3s">
+      <p class="mb-7">
+        沒有通知紅點，沒有演算法推薦，沒有「猜你喜歡」。悅讀只做一件事：把你訂閱的作者、留存的長文、買下的電子書，收在同一個安靜的地方，按照你讀到的進度，繼續往下讀。
+      </p>
+      <p class="mb-7">
+        介面幾乎是空的——這是刻意的。工具列會在你不動滑鼠的三秒後淡出，只留下文字本身。想做筆記，選字就會浮出一個極輕的畫底線選項；想分享，長按標題即可複製連結。沒有其他按鈕需要學習。
+      </p>
+      <p>
+        我們相信，閱讀軟體最好的狀態，是讓人忘記自己正在使用一個「軟體」。
+      </p>
+    </div>
+
+    <div class="fade-in hairline pb-10 mb-10" style="animation-delay:.5s">
+      <p class="text-sm text-stone-400 mb-4">本週你留在這篇最久</p>
+      <a href="#" class="block group">
+        <p class="text-2xl md:text-3xl font-medium mb-2 quiet-link inline">城市邊緣的養蜂人</p>
+        <p class="text-stone-500 text-base">林知行 ・ 收錄於《緩慢觀察》</p>
+      </a>
+      <div class="mt-5 flex items-center gap-4 text-sm text-stone-400">
+        <span class="word-count">讀到 62%</span>
+        <span>・</span>
+        <span>約剩 9 分鐘</span>
+      </div>
+      <div class="w-full h-px bg-stone-200 mt-5 relative">
+        <div class="absolute left-0 top-0 h-px bg-stone-700" style="width:62%"></div>
+      </div>
+    </div>
+
+    <div class="fade-in grid gap-8 mb-20" style="animation-delay:.65s">
+      <p class="text-sm text-stone-400">持續訂閱中</p>
+      <div class="grid sm:grid-cols-2 gap-x-10 gap-y-7">
+        <a href="#" class="quiet-link"><p class="text-lg font-medium">緩慢觀察</p><p class="text-sm text-stone-500 mt-1">每週二・散文與田野筆記</p></a>
+        <a href="#" class="quiet-link"><p class="text-lg font-medium">一個人的書房</p><p class="text-sm text-stone-500 mt-1">每週四・選書與長評</p></a>
+        <a href="#" class="quiet-link"><p class="text-lg font-medium">深夜急診室</p><p class="text-sm text-stone-500 mt-1">不定期・醫療現場紀實</p></a>
+        <a href="#" class="quiet-link"><p class="text-lg font-medium">臺灣老店圖鑑</p><p class="text-sm text-stone-500 mt-1">每月一次・職人訪談</p></a>
+      </div>
+    </div>
+
+    <div class="fade-in text-center" style="animation-delay:.8s">
+      <a href="#" class="inline-block border border-stone-800 rounded-full px-8 py-3 text-base quiet-link">開始一個月免費閱讀</a>
+      <p class="text-sm text-stone-400 mt-5">之後每月 NT$149，隨時可以離開。</p>
+    </div>
+
+    <p class="fade-in text-center text-xs text-stone-300 mt-32" style="animation-delay:.95s">悅讀 YueDu ・ 內容，就是全部的介面。</p>
+
+  </div>
+</body>
+</html>

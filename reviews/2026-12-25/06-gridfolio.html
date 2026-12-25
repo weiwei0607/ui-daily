@@ -1,0 +1,103 @@
+<!-- style #39 Bento Box -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>格荐 GridFolio｜設計師作品主頁</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Outfit','Noto Sans TC',sans-serif; background:#f4f1ea; color:#1f1d1a; }
+  .cell{ border-radius: 22px; }
+  .hover-lift{ transition: transform .25s ease, box-shadow .25s ease; }
+  .hover-lift:hover{ transform: translateY(-4px); box-shadow: 0 16px 32px -14px rgba(20,18,15,.22); }
+  .dot-anim{ animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1 } 50%{ opacity:.35 } }
+</style>
+</head>
+<body>
+
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-10">
+
+    <header class="flex items-center justify-between mb-8">
+      <p class="font-bold text-lg">格荐<span class="text-orange-500">／</span>GridFolio</p>
+      <div class="flex items-center gap-5 text-sm font-medium text-stone-500">
+        <a href="#" class="hover:text-stone-900">作品</a>
+        <a href="#" class="hover:text-stone-900">關於</a>
+        <a href="#" class="bg-stone-900 text-white px-4 py-2 rounded-full">聯絡合作</a>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-4 md:grid-cols-6 auto-rows-[110px] gap-4">
+
+      <div class="cell hover-lift bg-stone-900 text-white col-span-4 md:col-span-3 row-span-2 p-7 flex flex-col justify-between">
+        <div class="flex items-center gap-2 text-sm text-stone-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 dot-anim"></span> 目前接案中
+        </div>
+        <div>
+          <p class="text-3xl md:text-4xl font-bold leading-tight">陳映帆<br>介面與品牌設計師</p>
+          <p class="text-stone-400 text-sm mt-3">8 年經驗・專注 SaaS 產品與品牌識別</p>
+        </div>
+      </div>
+
+      <div class="cell hover-lift bg-orange-300 col-span-2 md:col-span-3 row-span-1 p-6 flex items-center justify-between">
+        <div>
+          <p class="text-2xl font-bold">46</p>
+          <p class="text-sm text-stone-700">已完成專案</p>
+        </div>
+        <span class="text-3xl">🎨</span>
+      </div>
+
+      <div class="cell hover-lift bg-white col-span-2 md:col-span-3 row-span-1 p-6 flex items-center justify-between">
+        <div>
+          <p class="text-2xl font-bold">12</p>
+          <p class="text-sm text-stone-500">合作中的品牌</p>
+        </div>
+        <span class="text-3xl">🤝</span>
+      </div>
+
+      <div class="cell hover-lift bg-lime-200 col-span-4 md:col-span-2 row-span-2 p-6 flex flex-col justify-between">
+        <p class="font-semibold text-sm text-stone-700">近期作品</p>
+        <div>
+          <p class="text-xl font-bold leading-tight">記帳小幫手<br>品牌重塑</p>
+          <p class="text-xs text-stone-600 mt-2">視覺識別 ・ App UI</p>
+        </div>
+      </div>
+
+      <div class="cell hover-lift bg-sky-200 col-span-4 md:col-span-2 row-span-1 p-6 flex items-center gap-4">
+        <span class="text-3xl">📱</span>
+        <div>
+          <p class="font-semibold text-sm">鞋巢交易平台</p>
+          <p class="text-xs text-stone-600">UI/UX 設計</p>
+        </div>
+      </div>
+
+      <div class="cell hover-lift bg-rose-200 col-span-4 md:col-span-2 row-span-1 p-6 flex items-center gap-4">
+        <span class="text-3xl">🏦</span>
+        <div>
+          <p class="font-semibold text-sm">財帳通後台改版</p>
+          <p class="text-xs text-stone-600">資訊架構 ・ Dashboard</p>
+        </div>
+      </div>
+
+      <div class="cell hover-lift bg-violet-200 col-span-4 md:col-span-3 row-span-1 p-6 flex items-center justify-between">
+        <p class="font-semibold text-sm">「映帆把複雜的後台，<br>變成一眼就懂的樣子。」</p>
+        <p class="text-xs text-stone-600 shrink-0 ml-4">— 永續貿易 財務長</p>
+      </div>
+
+      <div class="cell hover-lift bg-stone-900 text-white col-span-4 md:col-span-3 row-span-1 p-6 flex items-center justify-between">
+        <p class="font-semibold text-sm">想合作看看？</p>
+        <a href="#" class="bg-white text-stone-900 text-xs font-bold px-4 py-2 rounded-full">寄信給我 ↗</a>
+      </div>
+
+    </div>
+
+    <footer class="text-center text-xs text-stone-400 mt-10">
+      格荐 GridFolio ・ 用一格一格，說完一個人的作品
+    </footer>
+
+  </div>
+</body>
+</html>
