@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- style #11 Retro-Futurism -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星際航道 StarLane · 太空旅行船票預售</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --cyan:#00ffff; --magenta:#ff006e; --navy:#1a1a2e; }
+  *{font-family:'Noto Sans TC',sans-serif;}
+  .display{font-family:'Orbitron','Noto Sans TC',sans-serif;}
+  .mono{font-family:'Share Tech Mono',monospace;}
+  body{
+    background: var(--navy);
+    color:#e6faff;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .grid-floor{
+    position:fixed; left:0; right:0; bottom:0; height:55vh;
+    background-image:
+      linear-gradient(rgba(0,255,255,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,255,.4) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(400px) rotateX(70deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, black 40%, transparent 95%);
+    animation: floor-move 2.5s linear infinite;
+    z-index:0;
+  }
+  @keyframes floor-move{ from{ background-position:0 0; } to{ background-position:0 60px; } }
+  .sun{
+    position:fixed; left:50%; top:30%; transform:translate(-50%,-50%);
+    width:360px; height:360px; border-radius:9999px;
+    background: linear-gradient(180deg, #ffe66d 0%, var(--magenta) 55%, #3a0ca3 100%);
+    box-shadow: 0 0 120px 30px rgba(255,0,110,.35);
+    overflow:hidden; z-index:0;
+  }
+  .sun::before{
+    content:''; position:absolute; inset:0;
+    background: repeating-linear-gradient(to bottom, transparent 0 8px, var(--navy) 8px 14px);
+    opacity:.85;
+  }
+  .scanline{
+    position:fixed; inset:0; z-index:5; pointer-events:none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
+  }
+  .neon{ text-shadow: 0 0 6px currentColor, 0 0 18px currentColor, 0 0 40px currentColor; }
+  .cyan-text{ color: var(--cyan); }
+  .magenta-text{ color: var(--magenta); }
+  .panel{
+    background: rgba(26,26,46,.75);
+    border: 1px solid rgba(0,255,255,.4);
+    box-shadow: 0 0 25px rgba(0,255,255,.15) inset, 0 0 15px rgba(0,255,255,.1);
+    backdrop-filter: blur(4px);
+  }
+  .btn-neon{
+    background: linear-gradient(90deg, var(--magenta), var(--cyan));
+    color:#0a0a14;
+    box-shadow: 0 0 20px rgba(0,255,255,.5), 0 0 20px rgba(255,0,110,.4);
+  }
+  .ticket{
+    background: linear-gradient(135deg, rgba(0,255,255,.1), rgba(255,0,110,.08));
+    border: 1px dashed rgba(0,255,255,.5);
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.3;} }
+  .blink{ animation: blink 1.6s step-start infinite; }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="grid-floor"></div>
+  <div class="scanline"></div>
+
+  <nav class="relative z-10 flex items-center justify-between px-6 md:px-16 py-6">
+    <div class="display font-black text-xl cyan-text neon">STARLANE</div>
+    <div class="hidden md:flex gap-8 text-sm mono cyan-text">
+      <a href="#routes" class="hover:magenta-text transition">航線</a>
+      <a href="#cabin" class="hover:magenta-text transition">艙等</a>
+      <a href="#book" class="hover:magenta-text transition">訂票</a>
+    </div>
+    <button class="btn-neon px-5 py-2 rounded font-bold mono text-sm">立即訂票 →</button>
+  </nav>
+
+  <header class="relative z-10 px-6 md:px-16 pt-20 pb-28 text-center">
+    <p class="mono cyan-text text-sm tracking-[0.4em] mb-6 blink">BOARDING NOW · 2077 航次開放預售</p>
+    <h1 class="display text-4xl md:text-7xl font-black leading-tight mb-6">
+      <span class="magenta-text neon">星際航道</span><br>
+      <span class="cyan-text neon">STARLANE</span>
+    </h1>
+    <p class="text-white/70 max-w-xl mx-auto mb-10 text-lg">
+      搭乘「追光號」穿越小行星帶，七天六夜的軌道巡航，
+      一張船票，帶你抵達八〇年代人們想像中的未來。
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <button class="btn-neon px-8 py-4 rounded font-bold mono">訂購船票 ¥ 128,000 起</button>
+      <button class="panel px-8 py-4 rounded font-bold mono cyan-text">觀看航線全息預覽</button>
+    </div>
+  </header>
+
+  <section id="routes" class="relative z-10 px-6 md:px-16 py-16">
+    <h2 class="display text-2xl md:text-3xl font-bold text-center mb-12 magenta-text neon">三條開放航線</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="panel rounded-xl p-8">
+        <p class="mono cyan-text text-xs mb-3 tracking-widest">ROUTE 01</p>
+        <h3 class="display font-bold text-xl mb-3">月面環繞巡航</h3>
+        <p class="text-white/60 text-sm mb-4">48 小時往返，近距離掠過月之暗面的環形山地貌。</p>
+        <p class="mono magenta-text font-bold text-lg">¥ 48,000</p>
+      </div>
+      <div class="panel rounded-xl p-8" style="box-shadow:0 0 35px rgba(255,0,110,.25) inset, 0 0 25px rgba(255,0,110,.2);">
+        <p class="mono magenta-text text-xs mb-3 tracking-widest">ROUTE 02 · 熱門</p>
+        <h3 class="display font-bold text-xl mb-3">小行星帶深度巡航</h3>
+        <p class="text-white/60 text-sm mb-4">七天六夜，含兩次艙外漫步，親手觸碰未經開採的星塵。</p>
+        <p class="mono magenta-text font-bold text-lg">¥ 128,000</p>
+      </div>
+      <div class="panel rounded-xl p-8">
+        <p class="mono cyan-text text-xs mb-3 tracking-widest">ROUTE 03</p>
+        <h3 class="display font-bold text-xl mb-3">火星軌道站停泊</h3>
+        <p class="text-white/60 text-sm mb-4">十四天行程，停靠火星軌道站，可遙望紅色星球全貌。</p>
+        <p class="mono magenta-text font-bold text-lg">¥ 398,000</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cabin" class="relative z-10 px-6 md:px-16 py-16">
+    <div class="panel rounded-2xl p-10 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h3 class="display text-2xl font-bold mb-4 cyan-text neon">追光號・星塵艙</h3>
+        <p class="text-white/70 leading-relaxed mb-6">
+          六十個獨立觀星艙，每艙配備全景弧形舷窗與重力調節躺椅，
+          搭配復古合成器音效的環艙廣播系統，航行途中每小時播報星體座標。
+        </p>
+        <ul class="space-y-2 mono text-sm text-white/60">
+          <li>▸ 180° 弧形舷窗，艙內恆溫 22°C</li>
+          <li>▸ 零重力體驗艙，每日開放兩時段</li>
+          <li>▸ 復古控制面板風格娛樂系統</li>
+        </ul>
+      </div>
+      <div class="ticket rounded-xl p-8 text-center">
+        <p class="mono cyan-text text-xs tracking-widest mb-2">BOARDING PASS</p>
+        <p class="display font-black text-3xl magenta-text neon mb-2">STARLANE</p>
+        <p class="mono text-sm text-white/60 mb-4">SEAT · 07-A · ROUTE 02</p>
+        <p class="mono text-4xl cyan-text neon">2077.03.14</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="relative z-10 px-6 md:px-16 py-24 text-center">
+    <h2 class="display text-3xl md:text-5xl font-black mb-6 magenta-text neon">下一個航次，缺你一個座位</h2>
+    <button class="btn-neon px-10 py-5 rounded font-bold mono text-lg">立即預訂船票</button>
+    <p class="mono text-white/40 text-sm mt-6">STARLANE TRANSPORT CO. · 軌道站第三號登船口</p>
+  </section>
+
+  <footer class="relative z-10 px-6 md:px-16 py-10 border-t border-cyan-500/20 text-center text-white/40 mono text-xs">
+    © 2077 STARLANE · 星際航道股份有限公司
+  </footer>
+</body>
+</html>

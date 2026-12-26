@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- style #05 3D / Hyperrealism -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鈦曜 TitanAura · 旗艦鈦金屬手機預購</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d4af37; --gold-light:#f3dd96; --silver:#c9ccd1; --deep:#120d1f;
+  }
+  *{font-family:'Noto Sans TC','Sora',sans-serif;}
+  .display{font-family:'Sora','Noto Sans TC',sans-serif;}
+  body{
+    background:
+      radial-gradient(circle at 20% 0%, rgba(118,75,162,.55), transparent 55%),
+      radial-gradient(circle at 85% 20%, rgba(212,175,55,.25), transparent 45%),
+      linear-gradient(160deg, #1a1430 0%, #100b1f 55%, #05030a 100%);
+    color:#f3efe6;
+    min-height:100vh;
+  }
+  .metal-text{
+    background:linear-gradient(180deg,#fdf6e3 0%, var(--gold-light) 25%, var(--gold) 50%, #8a6d1f 75%, var(--gold-light) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow: 0 2px 0 rgba(0,0,0,.25);
+    filter: drop-shadow(0 6px 10px rgba(212,175,55,.25));
+  }
+  .silver-text{
+    background:linear-gradient(180deg,#ffffff 0%, var(--silver) 40%, #6b6f78 70%, #d7d9de 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .device{
+    position:relative;
+    width:280px; height:560px; border-radius:46px;
+    background:
+      linear-gradient(135deg, #e7e9ee 0%, #9ea2ab 18%, #4c4f58 38%, #16171c 52%, #4c4f58 66%, #9ea2ab 82%, #e7e9ee 100%);
+    box-shadow:
+      0 40px 80px -20px rgba(0,0,0,.65),
+      0 0 0 1px rgba(255,255,255,.08) inset,
+      0 2px 2px rgba(255,255,255,.4) inset;
+    padding:10px;
+    animation: floaty 6s ease-in-out infinite;
+  }
+  .device .screen{
+    width:100%; height:100%; border-radius:38px;
+    background:
+      radial-gradient(circle at 30% 10%, rgba(212,175,55,.5), transparent 40%),
+      linear-gradient(160deg,#2b2140 0%, #120d1f 60%, #05030a 100%);
+    overflow:hidden; position:relative;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.6) inset;
+  }
+  .device .notch{
+    position:absolute; top:18px; left:50%; transform:translateX(-50%);
+    width:90px; height:22px; border-radius:20px; background:#05030a;
+    box-shadow: 0 1px 2px rgba(255,255,255,.08) inset;
+  }
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) rotate(-2deg); }
+    50%{ transform: translateY(-16px) rotate(2deg); }
+  }
+  .ring{
+    position:absolute; border-radius:9999px; border:1px solid rgba(212,175,55,.25);
+  }
+  .glow-line{
+    height:1px; background:linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+  .spec-card{
+    background:linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(6px);
+  }
+  .cta-metal{
+    background:linear-gradient(180deg,#fdf6e3, var(--gold-light) 30%, var(--gold) 60%, #a8821f);
+    color:#2a1e03;
+    box-shadow: 0 10px 30px -8px rgba(212,175,55,.6), 0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .chip{
+    background:linear-gradient(160deg,#2a2438,#0f0b18);
+    border:1px solid rgba(212,175,55,.3);
+  }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+  <div class="ring" style="width:900px;height:900px;top:-300px;right:-350px;"></div>
+  <div class="ring" style="width:600px;height:600px;top:-150px;right:-150px;"></div>
+
+  <nav class="relative z-10 flex items-center justify-between px-6 md:px-16 py-6">
+    <div class="flex items-center gap-2">
+      <div class="chip w-9 h-9 rounded-xl flex items-center justify-center">
+        <span class="metal-text font-black text-lg">鈦</span>
+      </div>
+      <span class="display font-bold tracking-wide text-lg">TitanAura</span>
+    </div>
+    <div class="hidden md:flex gap-8 text-sm text-white/70">
+      <a href="#spec" class="hover:text-white transition">規格</a>
+      <a href="#material" class="hover:text-white transition">鈦合金工藝</a>
+      <a href="#preorder" class="hover:text-white transition">預購方案</a>
+    </div>
+    <button class="cta-metal px-4 py-2 rounded-full text-sm font-bold">立即預購</button>
+  </nav>
+
+  <header class="relative z-10 px-6 md:px-16 pt-10 pb-24 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="display text-sm tracking-[0.3em] text-[color:var(--gold-light)] mb-5">AEROSPACE-GRADE TITANIUM · 第三代</p>
+      <h1 class="display text-5xl md:text-6xl font-extrabold leading-[1.08] mb-6">
+        <span class="metal-text">鈦曜</span> <span class="silver-text">TitanAura</span><br>
+        <span class="text-white">一台用鈦打出來的旗艦機</span>
+      </h1>
+      <p class="text-white/70 text-lg leading-relaxed mb-8 max-w-md">
+        機身採用航太級鈦合金一體鍛造，比上一代輕 18%、抗摔強度提升 2.3 倍。
+        搭配全新鈦金配色光學鍍膜，每個角度都折射出不同的金屬光澤。
+      </p>
+      <div class="flex flex-wrap gap-4 mb-10">
+        <button class="cta-metal px-8 py-4 rounded-full font-bold text-base">預購享早鳥價 NT$ 34,900</button>
+        <button class="spec-card px-8 py-4 rounded-full font-semibold text-base text-white/90">觀看鈦合金鍛造工藝</button>
+      </div>
+      <div class="flex gap-10">
+        <div><p class="display text-3xl font-extrabold metal-text">2.3x</p><p class="text-white/50 text-sm mt-1">抗摔強度提升</p></div>
+        <div><p class="display text-3xl font-extrabold silver-text">18%</p><p class="text-white/50 text-sm mt-1">機身減重</p></div>
+        <div><p class="display text-3xl font-extrabold metal-text">6,000+</p><p class="text-white/50 text-sm mt-1">預購搶先登記</p></div>
+      </div>
+    </div>
+
+    <div class="flex justify-center relative">
+      <div class="ring" style="width:420px;height:420px;"></div>
+      <div class="device">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="absolute bottom-10 left-0 right-0 text-center">
+            <p class="metal-text display font-extrabold text-2xl">TitanAura</p>
+            <p class="text-white/40 text-xs mt-1 tracking-widest">AERO-TITANIUM EDITION</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="glow-line mx-6 md:mx-16"></div>
+
+  <section id="material" class="relative z-10 px-6 md:px-16 py-20">
+    <h2 class="display text-3xl md:text-4xl font-bold mb-3 text-center"><span class="metal-text">一體鍛造</span>，不是貼皮</h2>
+    <p class="text-white/60 text-center max-w-xl mx-auto mb-14">三段鈦合金鍛造工法，從原礦到機身，每一道工序都看得見金屬紋理的誠實。</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="spec-card rounded-3xl p-8">
+        <div class="chip w-12 h-12 rounded-2xl mb-6 flex items-center justify-center"><span class="metal-text font-black">01</span></div>
+        <h3 class="display font-bold text-lg mb-2">航太級原礦提煉</h3>
+        <p class="text-white/60 text-sm leading-relaxed">與衛星零件同源的 Grade 5 鈦合金，純度達 99.6%，從源頭就不妥協。</p>
+      </div>
+      <div class="spec-card rounded-3xl p-8">
+        <div class="chip w-12 h-12 rounded-2xl mb-6 flex items-center justify-center"><span class="silver-text font-black">02</span></div>
+        <h3 class="display font-bold text-lg mb-2">五軸精密鍛造</h3>
+        <p class="text-white/60 text-sm leading-relaxed">單一機身在五軸工法下一次成型，無接縫、無焊點，結構強度均勻分布。</p>
+      </div>
+      <div class="spec-card rounded-3xl p-8">
+        <div class="chip w-12 h-12 rounded-2xl mb-6 flex items-center justify-center"><span class="metal-text font-black">03</span></div>
+        <h3 class="display font-bold text-lg mb-2">光學鍍膜拋光</h3>
+        <p class="text-white/60 text-sm leading-relaxed">九層奈米鍍膜手工拋光，隨光線角度流動出金、銀兩種鈦金色澤。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="spec" class="relative z-10 px-6 md:px-16 py-20">
+    <div class="spec-card rounded-[32px] p-8 md:p-14 grid md:grid-cols-4 gap-8 text-center">
+      <div><p class="text-white/50 text-xs mb-2 tracking-widest">螢幕</p><p class="display font-bold text-xl">6.8吋 LTPO</p></div>
+      <div><p class="text-white/50 text-xs mb-2 tracking-widest">機身重量</p><p class="display font-bold text-xl metal-text">178 克</p></div>
+      <div><p class="text-white/50 text-xs mb-2 tracking-widest">電池續航</p><p class="display font-bold text-xl">連續 38 小時</p></div>
+      <div><p class="text-white/50 text-xs mb-2 tracking-widest">防護等級</p><p class="display font-bold text-xl silver-text">IP68 軍規</p></div>
+    </div>
+  </section>
+
+  <section id="preorder" class="relative z-10 px-6 md:px-16 py-24 text-center">
+    <h2 class="display text-3xl md:text-5xl font-extrabold mb-4">鈦金配色，限量 <span class="metal-text">6,000</span> 台</h2>
+    <p class="text-white/60 mb-10 max-w-lg mx-auto">預購加贈航太鈦合金保護殼，出貨前 48 小時可全額退款。</p>
+    <button class="cta-metal px-10 py-5 rounded-full font-bold text-lg">預購早鳥價 NT$ 34,900 起</button>
+    <p class="text-white/40 text-sm mt-6">預計 2027 年 2 月開始出貨 · 全台門市可取貨</p>
+  </section>
+
+  <footer class="relative z-10 px-6 md:px-16 py-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-sm">
+    <p>© 2026 TitanAura 鈦曜科技有限公司</p>
+    <p>航太級材料實驗室 · 台北內湖</p>
+  </footer>
+
+</body>
+</html>

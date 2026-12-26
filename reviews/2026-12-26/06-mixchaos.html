@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- style #57 Gen Z Chaos -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>混搭 MixChaos · Z世代二手穿搭交易</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{font-family:'Noto Sans TC',sans-serif;}
+  .display{ font-family:'Noto Sans TC',sans-serif; font-weight:900; }
+  .mono{font-family:'Space Mono',monospace;}
+  body{
+    background:#fdf8ee;
+    color:#1a1a1a;
+    overflow-x:hidden;
+  }
+  .tilt-l{ transform: rotate(-3deg); }
+  .tilt-r{ transform: rotate(2.5deg); }
+  .sticker{
+    border:3px solid #1a1a1a; border-radius:16px;
+    box-shadow: 5px 5px 0 #1a1a1a;
+  }
+  .dashed{ border: 2px dashed #1a1a1a; }
+  .blob-teal{ background:#4ecdc4; }
+  .blob-red{ background:#ff6b6b; }
+  .blob-yellow{ background:#ffe66d; }
+  .blob-purple{ background:#a388ee; }
+  .tape{
+    position:absolute; width:90px; height:26px; background:rgba(255,230,109,.85);
+    border:1px solid rgba(0,0,0,.2); box-shadow:0 2px 4px rgba(0,0,0,.15);
+  }
+  @keyframes float1{ 0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-10px) rotate(-1deg);} }
+  @keyframes float2{ 0%,100%{transform:translateY(0) rotate(4deg);} 50%{transform:translateY(-14px) rotate(2deg);} }
+  .f1{ animation: float1 4s ease-in-out infinite; }
+  .f2{ animation: float2 5s ease-in-out infinite; }
+  @keyframes spin-slow{ from{transform:rotate(0);} to{transform:rotate(360deg);} }
+  .spin-slow{ animation: spin-slow 12s linear infinite; }
+  .marker{ background: linear-gradient(120deg, transparent 0%, #ffe66d 0%, #ffe66d 100%, transparent 100%); padding:0 4px; }
+  .btn-chaos{
+    background:#1a1a1a; color:#fdf8ee; border:3px solid #1a1a1a; border-radius:9999px;
+    box-shadow:5px 5px 0 #ff6b6b;
+    transition: transform .15s;
+  }
+  .btn-chaos:hover{ transform: translate(-3px,-3px); box-shadow:8px 8px 0 #ff6b6b; }
+  .scatter-text{ font-family:'Space Mono',monospace; }
+</style>
+</head>
+<body class="relative">
+
+  <div class="tape f1" style="top:70px; left:8%; transform:rotate(-8deg);"></div>
+  <div class="tape f2" style="top:300px; right:6%; transform:rotate(12deg);"></div>
+
+  <nav class="flex items-center justify-between px-5 md:px-14 py-6 relative z-10">
+    <div class="display text-2xl tilt-l inline-block">混搭<span class="mono text-base align-top">™</span></div>
+    <button class="btn-chaos px-5 py-2 font-bold text-sm">开始挖寶 →</button>
+  </nav>
+
+  <header class="relative px-5 md:px-14 pt-6 pb-24 text-center">
+    <div class="blob-yellow w-24 h-24 rounded-full absolute top-10 left-[8%] f1 hidden md:block"></div>
+    <div class="blob-purple w-16 h-16 absolute top-32 right-[12%] f2 hidden md:block" style="border-radius:40% 60% 60% 40%/50% 40% 60% 50%;"></div>
+
+    <p class="dashed inline-block px-4 py-1.5 mono text-xs font-bold tilt-l mb-8 blob-teal">⚡ 本週新上架 2,847 件 ⚡</p>
+
+    <h1 class="display text-5xl md:text-8xl leading-[0.95] mb-6">
+      <span class="tilt-l inline-block">穿不下？</span><br>
+      <span class="marker tilt-r inline-block mt-2">丟給混搭就對了</span>
+    </h1>
+
+    <p class="scatter-text text-base md:text-lg max-w-lg mx-auto mb-10 tilt-r">
+      // 不是二手 是重新被看見 //<br>
+      一鍵上架、三分鐘成交、同城面交不用等
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4 mb-14">
+      <button class="btn-chaos px-8 py-4 font-black text-lg tilt-l">立刻上架單品</button>
+      <button class="sticker bg-white px-8 py-4 font-black text-lg tilt-r blob-yellow">逛逛大家在賣什麼</button>
+    </div>
+
+    <div class="flex justify-center gap-4 flex-wrap">
+      <div class="sticker blob-red px-6 py-4 tilt-l w-40">
+        <p class="display text-2xl">Y2K</p><p class="mono text-xs mt-1">低腰 x 露臍</p>
+      </div>
+      <div class="sticker blob-teal px-6 py-4 tilt-r w-40 mt-4">
+        <p class="display text-2xl">古着</p><p class="mono text-xs mt-1">日系 x 工裝</p>
+      </div>
+      <div class="sticker blob-purple px-6 py-4 tilt-l w-40">
+        <p class="display text-2xl">辣妹</p><p class="mono text-xs mt-1">露肩 x 緊身</p>
+      </div>
+      <div class="sticker blob-yellow px-6 py-4 tilt-r w-40 mt-6 spin-slow" style="animation-duration:18s;">
+        <p class="display text-2xl">街頭</p><p class="mono text-xs mt-1">oversize</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative px-5 md:px-14 py-16">
+    <h2 class="display text-3xl md:text-5xl mb-10 text-center tilt-r">
+      <span class="marker">正在被搶的單品</span>
+    </h2>
+    <div class="grid md:grid-cols-4 gap-5 max-w-5xl mx-auto">
+      <div class="sticker bg-white p-4 tilt-l">
+        <div class="blob-red aspect-square rounded-xl mb-3"></div>
+        <p class="font-bold text-sm">90s 寬版牛仔外套</p>
+        <p class="mono text-xs text-red-500 font-bold">NT$ 380 · 已有 14 人收藏</p>
+      </div>
+      <div class="sticker bg-white p-4 tilt-r">
+        <div class="blob-teal aspect-square rounded-xl mb-3"></div>
+        <p class="font-bold text-sm">日系古着格紋襯衫</p>
+        <p class="mono text-xs text-red-500 font-bold">NT$ 250 · 已有 9 人收藏</p>
+      </div>
+      <div class="sticker bg-white p-4 tilt-l">
+        <div class="blob-purple aspect-square rounded-xl mb-3"></div>
+        <p class="font-bold text-sm">Y2K 低腰牛仔喇叭褲</p>
+        <p class="mono text-xs text-red-500 font-bold">NT$ 420 · 已有 22 人收藏</p>
+      </div>
+      <div class="sticker bg-white p-4 tilt-r">
+        <div class="blob-yellow aspect-square rounded-xl mb-3"></div>
+        <p class="font-bold text-sm">街頭風 oversize 帽T</p>
+        <p class="mono text-xs text-red-500 font-bold">NT$ 320 · 已有 17 人收藏</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative px-5 md:px-14 py-20 text-center dashed mx-5 md:mx-14 mb-16 rounded-3xl blob-yellow">
+    <h2 class="display text-3xl md:text-5xl mb-4 tilt-l inline-block">衣櫃爆炸中？</h2>
+    <p class="mono mb-8">三分鐘拍照上架 · 零上架費 · 成交才抽 5%</p>
+    <button class="btn-chaos px-10 py-5 font-black text-xl">馬上清空衣櫃</button>
+  </section>
+
+  <footer class="text-center py-8 text-sm mono text-black/50">© 2026 混搭 MixChaos · made messy on purpose</footer>
+</body>
+</html>

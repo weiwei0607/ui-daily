@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- style #48 Kinetic Typography -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>震波音樂節 ShockWave Fest · 搶票預售</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{font-family:'Noto Sans TC',sans-serif;}
+  .display{font-family:'Bebas Neue','Noto Sans TC',sans-serif; letter-spacing:0.02em;}
+  body{ background:#0a0a0a; color:#fff; overflow-x:hidden; }
+
+  .marquee-row{ white-space:nowrap; overflow:hidden; }
+  .marquee-track{ display:inline-block; animation: marquee 14s linear infinite; }
+  .marquee-track.rev{ animation-direction: reverse; }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  .huge{ font-size: clamp(3.2rem, 11vw, 9rem); line-height:0.9; }
+  .stroke-text{ -webkit-text-stroke:2px #fff; color:transparent; }
+  .fill-yellow{ color:#f2ff3d; }
+  .fill-pink{ color:#ff2e63; }
+
+  @keyframes wobble{
+    0%,100%{ transform: rotate(-1.5deg) translateY(0); }
+    50%{ transform: rotate(1.5deg) translateY(-6px); }
+  }
+  .wobble{ animation: wobble 3.2s ease-in-out infinite; display:inline-block; }
+
+  @keyframes charIn{
+    from{ opacity:0; transform: translateY(40px) scale(.8); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+  .char{ display:inline-block; opacity:0; animation: charIn .6s cubic-bezier(.2,.8,.2,1) forwards; }
+
+  .glitch-wrap{ position:relative; display:inline-block; }
+  .glitch-wrap::before, .glitch-wrap::after{
+    content: attr(data-text); position:absolute; left:0; top:0; width:100%;
+    overflow:hidden; clip-path: inset(0 0 0 0);
+  }
+  .glitch-wrap::before{ color:#f2ff3d; transform: translate(3px,-2px); animation: g1 2.4s infinite; opacity:.7;}
+  .glitch-wrap::after{ color:#ff2e63; transform: translate(-3px,2px); animation: g2 2.8s infinite; opacity:.7;}
+  @keyframes g1{ 0%,90%,100%{ clip-path: inset(0 0 95% 0);} 92%{ clip-path: inset(40% 0 30% 0);} }
+  @keyframes g2{ 0%,85%,100%{ clip-path: inset(80% 0 0 0);} 87%{ clip-path: inset(10% 0 70% 0);} }
+
+  .ticket-card{
+    background: linear-gradient(145deg,#161616,#0a0a0a);
+    border: 2px solid #222;
+  }
+  .btn-shock{
+    background:#f2ff3d; color:#0a0a0a;
+    transition: transform .2s;
+  }
+  .btn-shock:hover{ transform: scale(1.06) rotate(-2deg); }
+
+  .countdown span{ font-family:'Bebas Neue'; font-size:2.6rem; }
+</style>
+</head>
+<body>
+
+  <div class="marquee-row border-y-4 border-[#f2ff3d] py-3 bg-[#111]">
+    <div class="marquee-track display text-2xl fill-yellow">
+      ★ 震波音樂節 2027 ★ 三天三夜不打烊 ★ 震波音樂節 2027 ★ 三天三夜不打烊 ★ 震波音樂節 2027 ★ 三天三夜不打烊 ★
+    </div>
+  </div>
+
+  <nav class="flex items-center justify-between px-6 md:px-14 py-6">
+    <div class="display text-3xl wobble">SHOCKWAVE</div>
+    <button class="btn-shock px-6 py-2.5 rounded-full font-bold display text-xl">搶票 →</button>
+  </nav>
+
+  <header class="px-6 md:px-14 pt-10 pb-20 text-center">
+    <p class="display fill-pink text-2xl mb-4 tracking-widest">2027.03.19 — 21 · 高雄流行音樂中心</p>
+    <h1 class="huge display mb-2">
+      <span class="char" style="animation-delay:.05s">震</span><span class="char" style="animation-delay:.15s">波</span><span class="char" style="animation-delay:.25s">來</span><span class="char" style="animation-delay:.35s">襲</span>
+    </h1>
+    <h2 class="huge display stroke-text mb-8">
+      <span class="char" style="animation-delay:.5s">SHOCK</span><span class="char fill-yellow" style="animation-delay:.6s">WAVE</span>
+    </h2>
+    <p class="text-white/60 max-w-lg mx-auto mb-10 text-lg">
+      六十組台灣與亞洲獨立樂團、電子 DJ 輪番上陣，
+      三天三夜，一張票聽到天亮。
+    </p>
+    <button class="btn-shock px-10 py-5 rounded-full font-bold display text-2xl">立即購票</button>
+  </header>
+
+  <section class="px-6 md:px-14 py-16 text-center">
+    <h3 class="display huge glitch-wrap fill-yellow" data-text="LINE-UP">LINE-UP</h3>
+  </section>
+
+  <section class="px-6 md:px-14 pb-16 grid md:grid-cols-3 gap-6">
+    <div class="ticket-card rounded-2xl p-8">
+      <p class="display text-xl fill-pink mb-2">DAY 1 · 搖滾之夜</p>
+      <p class="text-white/70">滅火器、麋先生、康士坦的變化球 等 18 組樂團接力開唱</p>
+    </div>
+    <div class="ticket-card rounded-2xl p-8">
+      <p class="display text-xl fill-yellow mb-2">DAY 2 · 電子浪潮</p>
+      <p class="text-white/70">22 位電子 DJ 接力輪番上陣，從日落放到凌晨四點</p>
+    </div>
+    <div class="ticket-card rounded-2xl p-8">
+      <p class="display text-xl fill-pink mb-2">DAY 3 · 大合唱</p>
+      <p class="text-white/70">壓軸重磅嘉賓神秘登場，三天票根才能進場的終場派對</p>
+    </div>
+  </section>
+
+  <section class="px-6 md:px-14 py-20 text-center bg-[#111] border-y-4 border-[#f2ff3d]">
+    <p class="display text-xl fill-yellow mb-6 tracking-widest">早鳥票倒數</p>
+    <div class="countdown flex justify-center gap-8 mb-10">
+      <div><span class="fill-pink">18</span><p class="text-xs text-white/50 mt-1">天</p></div>
+      <div><span>07</span><p class="text-xs text-white/50 mt-1">時</p></div>
+      <div><span class="fill-yellow">42</span><p class="text-xs text-white/50 mt-1">分</p></div>
+    </div>
+    <button class="btn-shock px-10 py-5 rounded-full font-bold display text-2xl wobble">搶早鳥票 NT$1,680</button>
+  </section>
+
+  <div class="marquee-row border-t-4 border-[#f2ff3d] py-3 bg-[#111]">
+    <div class="marquee-track rev display text-xl fill-pink">
+      ★ 售完為止 ★ 售完為止 ★ 售完為止 ★ 售完為止 ★ 售完為止 ★ 售完為止 ★ 售完為止 ★
+    </div>
+  </div>
+
+  <footer class="text-center py-8 text-white/40 text-sm">© 2027 ShockWave Fest 震波音樂節</footer>
+
+  <script>
+    document.querySelectorAll('.marquee-track').forEach(el=>{ el.innerHTML += el.innerHTML; });
+  </script>
+</body>
+</html>
