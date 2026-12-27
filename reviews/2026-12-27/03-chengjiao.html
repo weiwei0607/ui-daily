@@ -1,0 +1,164 @@
+<!-- style #37 Sales Intelligence -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成交雷達 DealRadar · 業務戰情儀表板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'IBM Plex Sans', sans-serif; background: #0f1419; color: #e6edf3; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .card { background: #171d26; border: 1px solid #242c38; }
+  .bar { transition: width 1s ease; }
+  .pulse-dot { animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="flex">
+    <aside class="w-56 border-r border-[#242c38] min-h-screen px-4 py-6 hidden md:block">
+      <div class="flex items-center gap-2 mb-10 px-2">
+        <div class="w-8 h-8 rounded bg-emerald-500/20 flex items-center justify-center text-emerald-400 mono font-bold text-sm">DR</div>
+        <span class="font-semibold">成交雷達</span>
+      </div>
+      <nav class="space-y-1 text-sm text-[#8b96a5]">
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded bg-[#1d2531] text-white">📡 戰情總覽</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-[#1d2531]">🎯 業務管線</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-[#1d2531]">🏆 排行榜</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-[#1d2531]">📈 預測分析</a>
+        <a href="#" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-[#1d2531]">⚙️ 設定</a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 px-5 md:px-8 py-6">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-xl font-semibold">Q4 業務戰情總覽</h1>
+          <p class="text-xs text-[#8b96a5] mono mt-1">最後同步 · 2026-12-27 14:32:08</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+          即時連線中
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="card rounded-xl p-5">
+          <p class="text-xs text-[#8b96a5] mb-2">本季目標達成率</p>
+          <p class="mono text-3xl font-bold text-emerald-400">78.4<span class="text-base">%</span></p>
+          <p class="text-xs text-emerald-400 mt-1 mono">▲ +6.2% 較上週</p>
+        </div>
+        <div class="card rounded-xl p-5">
+          <p class="text-xs text-[#8b96a5] mb-2">管線總金額</p>
+          <p class="mono text-3xl font-bold">NT$ 48.6<span class="text-base">M</span></p>
+          <p class="text-xs text-[#8b96a5] mt-1 mono">共 214 筆商機</p>
+        </div>
+        <div class="card rounded-xl p-5">
+          <p class="text-xs text-[#8b96a5] mb-2">平均成交週期</p>
+          <p class="mono text-3xl font-bold">23<span class="text-base">天</span></p>
+          <p class="text-xs text-rose-400 mt-1 mono">▼ -4 天</p>
+        </div>
+        <div class="card rounded-xl p-5">
+          <p class="text-xs text-[#8b96a5] mb-2">本週新增商機</p>
+          <p class="mono text-3xl font-bold">37</p>
+          <p class="text-xs text-emerald-400 mt-1 mono">▲ +12 筆</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 mb-6">
+        <div class="card rounded-xl p-5 md:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold">業務管線階段分布</h3>
+            <span class="text-xs text-[#8b96a5] mono">214 筆</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>初步接觸</span><span class="mono text-[#8b96a5]">68 筆 · NT$ 9.2M</span></div>
+              <div class="h-2 bg-[#242c38] rounded-full overflow-hidden"><div class="bar h-full bg-sky-500 rounded-full" style="width:85%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>需求確認</span><span class="mono text-[#8b96a5]">52 筆 · NT$ 11.4M</span></div>
+              <div class="h-2 bg-[#242c38] rounded-full overflow-hidden"><div class="bar h-full bg-indigo-500 rounded-full" style="width:65%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>提案報價</span><span class="mono text-[#8b96a5]">41 筆 · NT$ 14.8M</span></div>
+              <div class="h-2 bg-[#242c38] rounded-full overflow-hidden"><div class="bar h-full bg-amber-500 rounded-full" style="width:48%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>合約審閱</span><span class="mono text-[#8b96a5]">33 筆 · NT$ 8.1M</span></div>
+              <div class="h-2 bg-[#242c38] rounded-full overflow-hidden"><div class="bar h-full bg-purple-500 rounded-full" style="width:35%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>即將成交</span><span class="mono text-[#8b96a5]">20 筆 · NT$ 5.1M</span></div>
+              <div class="h-2 bg-[#242c38] rounded-full overflow-hidden"><div class="bar h-full bg-emerald-500 rounded-full" style="width:22%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-xl p-5">
+          <h3 class="text-sm font-semibold mb-4">業務排行榜 · 本月</h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2"><span class="mono text-amber-400">🥇</span><span>林宥辰</span></div>
+              <span class="mono text-emerald-400">NT$ 5.2M</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2"><span class="mono text-slate-300">🥈</span><span>黃思涵</span></div>
+              <span class="mono text-[#8b96a5]">NT$ 4.1M</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2"><span class="mono text-amber-700">🥉</span><span>陳柏凱</span></div>
+              <span class="mono text-[#8b96a5]">NT$ 3.6M</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2"><span class="mono text-[#8b96a5]">4</span><span>吳佳穎</span></div>
+              <span class="mono text-[#8b96a5]">NT$ 2.9M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card rounded-xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-semibold">高優先商機提醒</h3>
+          <span class="text-xs text-rose-400 mono">3 筆需跟進</span>
+        </div>
+        <table class="w-full text-sm">
+          <thead class="text-xs text-[#8b96a5] border-b border-[#242c38]">
+            <tr>
+              <th class="text-left pb-2 font-normal">客戶</th>
+              <th class="text-left pb-2 font-normal">階段</th>
+              <th class="text-right pb-2 font-normal">金額</th>
+              <th class="text-right pb-2 font-normal">預計成交</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#242c38]">
+            <tr>
+              <td class="py-3">長榮物流股份有限公司</td>
+              <td class="py-3"><span class="text-xs bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded">提案報價</span></td>
+              <td class="py-3 text-right mono">NT$ 2.4M</td>
+              <td class="py-3 text-right mono text-rose-400">3 天內</td>
+            </tr>
+            <tr>
+              <td class="py-3">星耀生技集團</td>
+              <td class="py-3"><span class="text-xs bg-purple-500/15 text-purple-400 px-2 py-0.5 rounded">合約審閱</span></td>
+              <td class="py-3 text-right mono">NT$ 1.8M</td>
+              <td class="py-3 text-right mono text-rose-400">5 天內</td>
+            </tr>
+            <tr>
+              <td class="py-3">北方智能製造</td>
+              <td class="py-3"><span class="text-xs bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded">即將成交</span></td>
+              <td class="py-3 text-right mono">NT$ 3.1M</td>
+              <td class="py-3 text-right mono">7 天內</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

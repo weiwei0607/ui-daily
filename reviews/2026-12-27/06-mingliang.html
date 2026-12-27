@@ -1,0 +1,123 @@
+<!-- style #08 Accessible / Ethical -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>明亮 MingLiang · 無障礙學習平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #ffffff; color: #111111; }
+  a, button { outline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #0066cc;
+    outline-offset: 3px;
+  }
+  .hit-area { min-height: 48px; }
+</style>
+</head>
+<body class="antialiased">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-[#0066cc] focus:text-white focus:px-4 focus:py-2 focus:rounded">跳到主要內容</a>
+
+  <header class="border-b-2 border-[#111111]">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-[#0066cc] rounded-lg flex items-center justify-center text-white font-bold">明</div>
+        <span class="text-xl font-bold">明亮 MingLiang</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-7 text-base font-bold">
+        <a href="#" class="hit-area flex items-center hover:text-[#0066cc] hover:underline">課程</a>
+        <a href="#" class="hit-area flex items-center hover:text-[#0066cc] hover:underline">無障礙功能</a>
+        <a href="#" class="hit-area flex items-center hover:text-[#0066cc] hover:underline">支援中心</a>
+      </nav>
+      <button class="hit-area bg-[#0066cc] text-white px-6 py-2.5 rounded-lg font-bold text-base hover:bg-[#004c99]">免費註冊</button>
+    </div>
+  </header>
+
+  <main id="main" class="max-w-5xl mx-auto px-6">
+    <section class="py-16 text-center">
+      <div class="inline-flex items-center gap-2 border-2 border-[#0066cc] text-[#0066cc] px-4 py-2 rounded-full font-bold text-sm mb-6">
+        ✓ 通過 WCAG 2.1 AAA 無障礙認證
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+        每個人，<br>都能用自己的方式學習
+      </h1>
+      <p class="text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+        明亮提供字幕、螢幕報讀器相容介面、高對比模式與可調整字級，讓視障、聽障與閱讀障礙的學習者都能順暢使用。
+      </p>
+      <div class="flex items-center justify-center gap-4 flex-wrap">
+        <button class="hit-area bg-[#0066cc] text-white px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-[#004c99]">開始免費試用</button>
+        <button class="hit-area border-2 border-[#111111] px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-[#111111] hover:text-white">觀看介紹影片（含字幕）</button>
+      </div>
+    </section>
+
+    <section class="py-14 border-t-2 border-[#111111]/10">
+      <h2 class="text-3xl font-bold text-center mb-10">內建無障礙功能</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="border-2 border-[#111111] rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl" aria-hidden="true">🔊</span>
+            <h3 class="text-xl font-bold">即時語音報讀</h3>
+          </div>
+          <p class="leading-relaxed">所有課程內容均支援螢幕報讀器，操作邏輯清楚、鍵盤可完整導覽。</p>
+        </div>
+        <div class="border-2 border-[#111111] rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl" aria-hidden="true">🔠</span>
+            <h3 class="text-xl font-bold">自由調整字級與字距</h3>
+          </div>
+          <p class="leading-relaxed">提供 4 段字級與字距調整，並支援高對比與色盲友善配色模式。</p>
+        </div>
+        <div class="border-2 border-[#111111] rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl" aria-hidden="true">💬</span>
+            <h3 class="text-xl font-bold">逐字稿與中文字幕</h3>
+          </div>
+          <p class="leading-relaxed">每支教學影片皆附上繁體中文字幕與可搜尋逐字稿，方便回顧重點。</p>
+        </div>
+        <div class="border-2 border-[#111111] rounded-xl p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-2xl" aria-hidden="true">⌨️</span>
+            <h3 class="text-xl font-bold">完整鍵盤操作</h3>
+          </div>
+          <p class="leading-relaxed">不需滑鼠即可完成註冊、選課到測驗的所有流程，操作順序清楚一致。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 border-t-2 border-[#111111]/10">
+      <h2 class="text-3xl font-bold text-center mb-10">三步驟開始學習</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-14 h-14 bg-[#0066cc] text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">1</div>
+          <h3 class="font-bold text-lg mb-2">建立帳號</h3>
+          <p class="text-sm leading-relaxed">只需 Email，表單每一步都有清楚的文字說明與錯誤提示。</p>
+        </div>
+        <div class="text-center">
+          <div class="w-14 h-14 bg-[#0066cc] text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">2</div>
+          <h3 class="font-bold text-lg mb-2">選擇適合的模式</h3>
+          <p class="text-sm leading-relaxed">依需求開啟語音報讀、字幕或高對比，隨時可在設定中調整。</p>
+        </div>
+        <div class="text-center">
+          <div class="w-14 h-14 bg-[#0066cc] text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">3</div>
+          <h3 class="font-bold text-lg mb-2">開始上課</h3>
+          <p class="text-sm leading-relaxed">進度自動儲存，隨時暫停、隨時從上次位置繼續。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#f5f8ff] border-2 border-[#0066cc] rounded-2xl p-10 my-14 text-center">
+      <h2 class="text-2xl font-bold mb-4">需要協助嗎？</h2>
+      <p class="mb-6 leading-relaxed">我們的支援團隊提供文字客服、視訊手語客服與電話服務，平均 5 分鐘內回覆。</p>
+      <button class="hit-area bg-[#0066cc] text-white px-8 py-3 rounded-lg font-bold text-base hover:bg-[#004c99]">聯絡支援中心</button>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-[#111111] py-8 text-center text-sm">
+    © 2026 明亮 MingLiang · 讓學習沒有障礙
+  </footer>
+</body>
+</html>

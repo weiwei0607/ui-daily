@@ -22,6 +22,11 @@
 
 ## 紀錄（每輪追加，最新在上）
 
+### 2026-12-27（6 個，#01–06）
+- 本輪開工前用 `curl -s -m 10` 測試三個 host：Firebase（`uigallery.json`）與 Telegram（根網域）皆回 HTTP code `000`（agent-proxy 回報 `connect_rejected` HTTP 403，此 session 網路設定不允許該兩個 host）；GitHub（`api.github.com/repos/weiwei0607/ui-daily`）回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致；本輪為排程自動觸發、無人在場核准，不再嘗試改網路設定。仍無法讀取上一批（12-26）按讚結果，沿用「已確認偏好」規則生成；Telegram 改走系統 PushNotification 管道補發通知。畫廊頁內的 ❤️ fetch/GET 還原邏輯完整保留，僅本容器對外連線被擋。
+- `publish.py` 這輪再度被 agent-proxy 擋下：POST `git/blobs` 回 403，訊息明確要求「改用 git commit + git push」。另外發現本 session 開工時處於 detached HEAD、且本地 `master` 落後 origin 一個 commit（上一輪 12-26 是靠 Data API 直接寫入 GitHub，本地從未 fetch 同步），已 `git fetch` + `git reset --hard origin/master` 校正，確認新產出的 6 個風格檔案（untracked）未受影響後，再重新套用 `reviews/index.html` 與 `taste-log.md` 的編輯，改走 `git add` + `git commit` + `git push` 發布。
+- 挑選原則：掃過近 3 天（12-24~12-26）已用風格編號 `#03,05,09,11,15,18,22,23,27,29,34,36,39,45,48,50,54,57`，本輪刻意避開，跨 A/B/C/D 四組挑出明顯不同方向：**Liquid Glass #14**（A 組柔和玻璃，依規則用圓體 Baloo 2 + Quicksand，做成團隊協作 SaaS「流雲 LiuYun」）、**Trust & Authority #26**（B 組權威敘事，用襯線報紙體 Playfair Display + Noto Serif TC，做成企業法律事務所「博約法律事務所」）、**Sales Intelligence #37**（C 組業務儀表板，沿用 11-29 驗證過的 IBM Plex Sans + JetBrains Mono 等寬數字組合，做成業務戰情儀表板「成交雷達 DealRadar」，避免再用 Inter）、**Memphis Revival #44**（D 組孟菲斯潮流，粗展示字 Archivo Black + Poppins，做成貼紙交換社群 App「跳色 TiaoSe」）、**Organic Biophilic #42**（D 組自然有機，襯線 Cormorant Garamond + 圓潤 Nunito，做成植物選物電商「林語 LinYu」）、**Accessible / Ethical #08**（A 組無障礙設計，特地換掉配方表預設 Inter、改用專為可讀性設計的 Atkinson Hyperlegible，呼應她嫌通用字體「太有 AI 風」的回饋，做成無障礙學習平台「明亮 MingLiang」）。六個皆未使用 Inter/Helvetica 當主美術字體，全數繁體中文文案，逐檔以簡體字特徵字元掃描確認零命中。
+
 ### 2026-12-26（6 個，#01–06）
 - 本輪開工前確認 `git branch --show-current` 為 `master`、與 `origin/master` 同步，working tree clean，無 detached HEAD 問題，直接開工。
 - 本輪開工前用 `curl -s -m 8` 測試三個 host：Firebase（`uigallery.json`）與 Telegram（`getMe`）皆仍回 HTTP code `000`（agent-proxy 回報 `connect_rejected` HTTP 403，此 session 網路設定不允許該兩個 host）；GitHub（`api.github.com/repos/weiwei0607/ui-daily`）回 200 正常。與自 2026-09-01 起持續至今的同一組環境網路限制一致，非暫時性問題；本輪為排程自動觸發、無人在場核准，不再嘗試 `update_environment`。仍無法讀取上一批（12-25）按讚結果，沿用「已確認偏好」規則生成；Telegram 改走系統 PushNotification 管道補發通知。畫廊頁內的 ❤️ fetch/GET 還原邏輯完整保留，僅本容器對外連線被擋。
