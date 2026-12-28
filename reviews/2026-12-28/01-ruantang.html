@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- style #09 Claymorphism -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>軟糖 RuanTang · 習慣養成</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#fdbcb4; --blue:#add8e6; --green:#b9f3c9; --yellow:#ffe8a3; --cream:#fff6ef;
+  }
+  body{ font-family:'Quicksand',sans-serif; background:var(--cream); color:#5a4a42; }
+  h1,h2,h3,.heading{ font-family:'Baloo 2',cursive; }
+  .clay{
+    border-radius:32px;
+    background:var(--cream);
+    box-shadow:
+      10px 10px 24px rgba(180,150,130,0.25),
+      -10px -10px 24px rgba(255,255,255,0.9),
+      inset 0 0 0 2px rgba(255,255,255,0.6);
+  }
+  .clay-pressed{
+    box-shadow:
+      inset 6px 6px 14px rgba(180,150,130,0.25),
+      inset -6px -6px 14px rgba(255,255,255,0.8);
+  }
+  .clay-btn{
+    border-radius:999px;
+    box-shadow: 8px 8px 18px rgba(180,150,130,0.3), -8px -8px 18px rgba(255,255,255,0.9);
+    transition: all .15s ease;
+  }
+  .clay-btn:active{
+    box-shadow: inset 4px 4px 10px rgba(180,150,130,0.3), inset -4px -4px 10px rgba(255,255,255,0.8);
+    transform: translateY(2px);
+  }
+  .blob{
+    border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%;
+  }
+</style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <header class="max-w-md mx-auto px-6 pt-10 pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 clay flex items-center justify-center text-2xl" style="background:var(--pink)">🍬</div>
+      <div>
+        <p class="heading text-xl font-700" style="color:#c9736a">軟糖</p>
+        <p class="text-xs opacity-60 -mt-1">RuanTang · 每天一顆好習慣</p>
+      </div>
+    </div>
+    <div class="w-10 h-10 clay-pressed rounded-full flex items-center justify-center text-sm">🔔</div>
+  </header>
+
+  <main class="max-w-md mx-auto px-6 space-y-6">
+
+    <section class="clay p-6" style="background:var(--yellow)">
+      <p class="text-sm opacity-70">嗨，韡寧 👋</p>
+      <h1 class="heading text-2xl mt-1" style="color:#8a6a2a">今天已經完成 <span class="text-3xl">3</span> 顆軟糖！</h1>
+      <div class="mt-4 h-4 rounded-full bg-white/60 overflow-hidden clay-pressed">
+        <div class="h-full rounded-full" style="width:62%; background:linear-gradient(90deg,#ffb199,#fdbcb4);"></div>
+      </div>
+      <p class="text-xs mt-2 opacity-60">再完成 2 顆，今天就全糖達成 🎉</p>
+    </section>
+
+    <section class="grid grid-cols-3 gap-4">
+      <div class="clay p-4 text-center" style="background:var(--blue)">
+        <p class="text-2xl">💧</p>
+        <p class="heading text-lg mt-1">喝水</p>
+        <p class="text-xs opacity-60">6/8 杯</p>
+      </div>
+      <div class="clay p-4 text-center" style="background:var(--green)">
+        <p class="text-2xl">🧘</p>
+        <p class="heading text-lg mt-1">冥想</p>
+        <p class="text-xs opacity-60">已完成</p>
+      </div>
+      <div class="clay p-4 text-center" style="background:var(--pink)">
+        <p class="text-2xl">📖</p>
+        <p class="heading text-lg mt-1">閱讀</p>
+        <p class="text-xs opacity-60">未開始</p>
+      </div>
+    </section>
+
+    <section class="clay p-6">
+      <h2 class="heading text-lg mb-4" style="color:#c9736a">今日任務</h2>
+      <div class="space-y-3">
+        <label class="flex items-center gap-3 clay-pressed rounded-2xl p-3 cursor-pointer">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs" style="background:#8fd19e">✓</span>
+          <span class="flex-1 line-through opacity-50">早上喝一杯溫水</span>
+        </label>
+        <label class="flex items-center gap-3 clay-pressed rounded-2xl p-3 cursor-pointer">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs" style="background:#8fd19e">✓</span>
+          <span class="flex-1 line-through opacity-50">十分鐘伸展</span>
+        </label>
+        <label class="flex items-center gap-3 rounded-2xl p-3 cursor-pointer" style="background:var(--cream)">
+          <span class="w-7 h-7 rounded-full border-2" style="border-color:#e0c9bd"></span>
+          <span class="flex-1">睡前 20 分鐘不滑手機</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="clay p-6 text-center" style="background:var(--green)">
+      <div class="w-20 h-20 blob mx-auto flex items-center justify-center text-4xl" style="background:#ffffffaa">🐣</div>
+      <h3 class="heading text-lg mt-3" style="color:#4a7a5a">連續第 12 天打卡</h3>
+      <p class="text-sm opacity-70 mt-1">你的軟糖小雞快要孵化了</p>
+      <button class="clay-btn mt-4 px-6 py-3 heading" style="background:#ffffff;color:#4a7a5a">去看看牠 🥚</button>
+    </section>
+
+    <button class="clay-btn w-full py-4 heading text-lg" style="background:var(--pink); color:#8a3a30">
+      + 新增今日習慣
+    </button>
+
+  </main>
+
+</body>
+</html>

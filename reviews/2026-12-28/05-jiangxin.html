@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- style #13 Skeuomorphism -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>匠心 JiangXin · 手工皮革會所</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{ font-family: Georgia, 'Noto Serif TC', serif; background:#3b2a20; color:#f2e6d8; }
+  .leather{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05), transparent 60%),
+      linear-gradient(135deg,#6b4a35,#4a3324);
+    border-radius:18px;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.15), inset 0 -6px 14px rgba(0,0,0,0.5), 0 10px 24px rgba(0,0,0,0.4);
+    border:1px solid #2e2016;
+  }
+  .stitch{
+    border: 2px dashed rgba(242,230,216,0.35);
+    border-radius:12px;
+  }
+  .brass{
+    background: linear-gradient(135deg,#e6c570,#a8762e,#e6c570);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.6), 0 2px 4px rgba(0,0,0,0.5);
+    color:#3b2a20;
+  }
+  .wood{
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 7px),
+      linear-gradient(180deg,#5c4530,#3f2f20);
+  }
+  .inset-panel{
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.6);
+    background:#2e2016;
+    border-radius:14px;
+  }
+</style>
+</head>
+<body class="min-h-screen wood">
+
+  <div class="max-w-5xl mx-auto px-6 py-10">
+
+    <header class="flex items-center justify-between mb-10">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 brass rounded-full flex items-center justify-center font-bold text-lg">匠</div>
+        <div>
+          <h1 class="text-2xl" style="font-variant:small-caps">匠心會所</h1>
+          <p class="text-xs opacity-60 tracking-widest">JIANGXIN LEATHER GUILD · EST. 2019</p>
+        </div>
+      </div>
+      <button class="brass px-5 py-2.5 rounded-full font-semibold text-sm">會員登入</button>
+    </header>
+
+    <section class="leather p-10 mb-10">
+      <p class="text-sm tracking-widest opacity-70 mb-3">本季工藝特輯</p>
+      <h2 class="text-4xl leading-snug" style="font-style:italic">一只好皮件，<br>該是手感與時間共同完成的作品</h2>
+      <p class="mt-5 max-w-lg leading-relaxed opacity-85">
+        我們邀請三位職人，以植鞣革與手縫蠟線，重新詮釋日常的皮夾、筆記本套與鑰匙包。
+        每件皮革都帶著原礦的紋理，會隨著你的使用，慢慢養出屬於自己的色澤。
+      </p>
+      <button class="brass px-6 py-3 rounded-lg font-semibold mt-6">預約工作坊導覽</button>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-6 mb-10">
+
+      <article class="leather stitch p-6 m-1">
+        <div class="inset-panel h-36 mb-4 flex items-center justify-center text-5xl">👛</div>
+        <h3 class="text-xl">經典三折長夾</h3>
+        <p class="text-sm opacity-70 mt-1">義大利植鞣革 · 手工縫線</p>
+        <p class="mt-3 text-lg brass inline-block px-3 py-1 rounded">NT$ 4,280</p>
+      </article>
+
+      <article class="leather stitch p-6 m-1">
+        <div class="inset-panel h-36 mb-4 flex items-center justify-center text-5xl">📓</div>
+        <h3 class="text-xl">A5 筆記本套</h3>
+        <p class="text-sm opacity-70 mt-1">可替換內頁 · 黃銅扣環</p>
+        <p class="mt-3 text-lg brass inline-block px-3 py-1 rounded">NT$ 3,180</p>
+      </article>
+
+      <article class="leather stitch p-6 m-1">
+        <div class="inset-panel h-36 mb-4 flex items-center justify-center text-5xl">🔑</div>
+        <h3 class="text-xl">掛環鑰匙包</h3>
+        <p class="text-sm opacity-70 mt-1">附刻字服務 · 現貨供應</p>
+        <p class="mt-3 text-lg brass inline-block px-3 py-1 rounded">NT$ 1,580</p>
+      </article>
+
+    </section>
+
+    <footer class="leather p-6 text-center">
+      <p class="opacity-80" style="font-style:italic">「好東西值得等待，也值得被好好對待。」</p>
+      <p class="text-xs opacity-50 mt-2 tracking-widest">台北市大稻埕工作室 · 需預約參觀</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

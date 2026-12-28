@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- style #49 Parallax Storytelling -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>焙語 BeiYu · 手沖咖啡烘焙所</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Noto Serif TC', serif; background:#f3ede4; color:#2b241d; }
+  .disp{ font-family:'Playfair Display','Noto Serif TC', serif; }
+  .chapter{
+    min-height: 92vh; display:flex; flex-direction:column; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .layer-bg{ position:absolute; inset:0; z-index:0; transition: transform .1s linear; }
+  .content{ position:relative; z-index:1; }
+  .divider{ width:60px; height:2px; background:#8a6a3e; }
+</style>
+</head>
+<body>
+
+  <nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 bg-[#f3ede4]/90 backdrop-blur border-b border-[#2b241d]/10">
+    <span class="disp text-lg italic">焙語 BeiYu</span>
+    <div class="hidden sm:flex gap-6 text-sm tracking-wide">
+      <a href="#story">故事</a><a href="#process">烘焙</a><a href="#shop">選購</a>
+    </div>
+  </nav>
+
+  <section class="chapter px-8">
+    <div class="layer-bg" data-depth="0.15" style="background: radial-gradient(circle at 70% 30%, rgba(138,106,62,0.18), transparent 60%);"></div>
+    <div class="content max-w-2xl mx-auto text-center">
+      <p class="tracking-[0.3em] text-xs uppercase opacity-60 mb-5">A Coffee Roastery in Taipei</p>
+      <h1 class="disp text-5xl sm:text-6xl italic leading-tight">在一把生豆<br>變成一杯咖啡以前</h1>
+      <div class="divider mx-auto my-7"></div>
+      <p class="text-base opacity-80 leading-relaxed">焙語，是我們想說給每一位客人聽的、關於豆子如何遠渡重洋、<br class="hidden sm:block">又如何在烘豆機裡被溫柔對待的故事。</p>
+    </div>
+  </section>
+
+  <section id="story" class="chapter px-8 bg-[#ece2d2]">
+    <div class="layer-bg" data-depth="0.08" style="background: linear-gradient(180deg, transparent, rgba(43,36,29,0.04));"></div>
+    <div class="content max-w-xl mx-auto">
+      <p class="tracking-[0.3em] text-xs uppercase opacity-60 mb-4">Chapter 01 · 起點</p>
+      <h2 class="disp text-3xl sm:text-4xl italic mb-6">2016 年，一台二手烘豆機</h2>
+      <p class="leading-loose opacity-85">
+        創辦人陳以安原本是建築師，因為一趟衣索比亞的旅行迷上了咖啡產地的氣味。
+        回台後，他用存款買下一台二手烘豆機，在公寓頂樓試烘了超過三百批豆子，
+        才找到後來被稱為「焙語一號配方」的風味——果酸明亮，尾韻帶著蜂蜜般的甘甜。
+      </p>
+    </div>
+  </section>
+
+  <section id="process" class="chapter px-8">
+    <div class="layer-bg" data-depth="0.12" style="background: radial-gradient(circle at 20% 70%, rgba(138,106,62,0.15), transparent 55%);"></div>
+    <div class="content max-w-xl mx-auto ml-auto text-right">
+      <p class="tracking-[0.3em] text-xs uppercase opacity-60 mb-4">Chapter 02 · 工序</p>
+      <h2 class="disp text-3xl sm:text-4xl italic mb-6">每一批豆子，<br>都有自己的烘焙曲線</h2>
+      <p class="leading-loose opacity-85">
+        我們不追求統一的「招牌烘焙度」，而是為每一支單品豆單獨測試曲線，
+        記錄下降溫點、一爆時間與脫水階段的秒數，確保它呈現出產地最真實的樣子。
+      </p>
+    </div>
+  </section>
+
+  <section id="shop" class="chapter px-8 bg-[#2b241d] text-[#f3ede4]">
+    <div class="content max-w-xl mx-auto text-center">
+      <p class="tracking-[0.3em] text-xs uppercase opacity-60 mb-4">Chapter 03 · 邀請</p>
+      <h2 class="disp text-4xl italic mb-6">想親自嚐嚐看嗎？</h2>
+      <p class="opacity-80 mb-8 leading-relaxed">本季嚴選四支單品豆，附上每批的烘焙紀錄卡，<br class="hidden sm:block">讓你知道手中這杯咖啡走過的路。</p>
+      <button class="border border-[#f3ede4] px-8 py-3 disp italic hover:bg-[#f3ede4] hover:text-[#2b241d] transition">選購本季豆單</button>
+    </div>
+  </section>
+
+  <footer class="py-8 text-center text-xs opacity-50">焙語 BeiYu Coffee Roastery · 台北市大安區</footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.layer-bg').forEach(el => {
+        const depth = parseFloat(el.dataset.depth || 0.1);
+        el.style.transform = `translateY(${window.scrollY * depth}px)`;
+      });
+    });
+  </script>
+
+</body>
+</html>
