@@ -1,0 +1,127 @@
+<!-- style #04 Brutalism -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>噪音市集 NoiseBazaar · 地下黑膠快閃拍賣</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#ff0000; --blue:#0000ff; --yellow:#ffff00; --black:#000000; --white:#ffffff;
+  }
+  body{ background:var(--white); color:var(--black); font-family:"Noto Sans TC","Space Mono",monospace; }
+  .display{ font-family:"Archivo Black","Noto Sans TC",sans-serif; letter-spacing:-0.01em; }
+  .mono{ font-family:"Space Mono",monospace; }
+  .hard-shadow{ box-shadow: 8px 8px 0 var(--black); }
+  .hard-shadow-sm{ box-shadow: 5px 5px 0 var(--black); }
+  .tilt-l{ transform: rotate(-2deg); }
+  .tilt-r{ transform: rotate(1.5deg); }
+  .brutal-border{ border: 4px solid var(--black); }
+  marquee-track{ display:block; overflow:hidden; white-space:nowrap; }
+  .marquee-inner{ display:inline-block; animation: scroll 14s linear infinite; }
+  @keyframes scroll{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+  .btn-brutal{ transition: transform .1s ease, box-shadow .1s ease; }
+  .btn-brutal:active{ transform: translate(4px,4px); box-shadow: 2px 2px 0 var(--black); }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- 跑馬燈 -->
+  <div class="bg-black text-white py-2 brutal-border border-x-0">
+    <marquee-track>
+      <div class="marquee-inner mono font-bold text-sm tracking-widest">
+        ★ 本週六晚間八點開拍 ★ 現場競標 ★ 不接受線上刷卡 ★ 只收現金與以物易物 ★ 本週六晚間八點開拍 ★ 現場競標 ★ 不接受線上刷卡 ★ 只收現金與以物易物 ★
+      </div>
+    </marquee-track>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto px-5 py-8 flex items-center justify-between">
+    <h1 class="display text-3xl md:text-4xl">噪音市集</h1>
+    <nav class="hidden md:flex gap-4 mono text-sm font-bold">
+      <a href="#" class="px-3 py-1 brutal-border bg-yellow-300">本週拍品</a>
+      <a href="#" class="px-3 py-1 brutal-border bg-white">規則</a>
+      <a href="#" class="px-3 py-1 brutal-border bg-white">攤位申請</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-5 pb-16">
+    <div class="brutal-border bg-yellow-300 p-6 md:p-12 hard-shadow tilt-l">
+      <p class="mono font-bold text-sm mb-4 inline-block bg-black text-yellow-300 px-3 py-1">NOISEBAZAAR.LIVE</p>
+      <h2 class="display text-5xl md:text-8xl leading-[0.95] mb-6">
+        別滑手機了<br>去現場<span class="bg-red-600 text-white px-2">搶</span>黑膠
+      </h2>
+      <p class="mono text-base md:text-lg font-bold max-w-xl mb-8">
+        地下樂迷自辦二手黑膠快閃拍賣，沒有線上結帳，沒有演算法推薦，只有一盞燈、一支麥克風跟一堆你搶不到的絕版片。
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button class="btn-brutal display text-lg bg-blue-700 text-white px-8 py-4 brutal-border hard-shadow-sm">
+          我要報名競標
+        </button>
+        <button class="btn-brutal display text-lg bg-white px-8 py-4 brutal-border hard-shadow-sm">
+          看本週拍品清單
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 拍品錯位排版 -->
+  <section class="max-w-6xl mx-auto px-5 pb-16">
+    <h3 class="display text-3xl md:text-5xl mb-10 tilt-r inline-block bg-black text-white px-4 py-2">本週精選拍品</h3>
+    <div class="grid md:grid-cols-3 gap-10 md:gap-6">
+      <div class="brutal-border bg-white p-5 hard-shadow tilt-r">
+        <div class="w-full aspect-square bg-red-600 brutal-border mb-4 flex items-center justify-center">
+          <span class="display text-white text-xl">LOT 01</span>
+        </div>
+        <p class="display text-xl mb-1">濁水溪公社《肛門樂慾期作品集》</p>
+        <p class="mono text-sm font-bold">起標價 NT$1,800 ｜ 首版黑膠</p>
+      </div>
+      <div class="brutal-border bg-white p-5 hard-shadow tilt-l mt-0 md:mt-10">
+        <div class="w-full aspect-square bg-blue-700 brutal-border mb-4 flex items-center justify-center">
+          <span class="display text-white text-xl">LOT 02</span>
+        </div>
+        <p class="display text-xl mb-1">夾子電動大樂隊《轉吧！七彩霓虹燈》</p>
+        <p class="mono text-sm font-bold">起標價 NT$1,200 ｜ 簽名版</p>
+      </div>
+      <div class="brutal-border bg-white p-5 hard-shadow tilt-r">
+        <div class="w-full aspect-square bg-yellow-300 brutal-border mb-4 flex items-center justify-center">
+          <span class="display text-black text-xl">LOT 03</span>
+        </div>
+        <p class="display text-xl mb-1">1976《慢慢等》初回限定盤</p>
+        <p class="mono text-sm font-bold">起標價 NT$2,500 ｜ 附海報</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 規則區塊，硬邊三色塊 -->
+  <section class="max-w-6xl mx-auto px-5 pb-16">
+    <div class="grid md:grid-cols-3 gap-0 brutal-border hard-shadow">
+      <div class="p-8 bg-red-600 text-white border-b-4 md:border-b-0 md:border-r-4 border-black">
+        <p class="display text-2xl mb-3">01 現場登記</p>
+        <p class="mono text-sm font-bold">活動開始前一小時到場領競標號碼牌，額滿為止，不開放預先線上登記。</p>
+      </div>
+      <div class="p-8 bg-blue-700 text-white border-b-4 md:border-b-0 md:border-r-4 border-black">
+        <p class="display text-2xl mb-3">02 舉牌競標</p>
+        <p class="mono text-sm font-bold">每口加價最低 NT$100，主持人喊價三次無人加碼即成交，過程全程直播錄影。</p>
+      </div>
+      <div class="p-8 bg-yellow-300">
+        <p class="display text-2xl mb-3">03 現場結帳</p>
+        <p class="mono text-sm font-bold">只收現金或以物易物，得標後十五分鐘內結清，逾時視同放棄由下一標遞補。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-10 mt-4">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row justify-between items-center gap-4 mono text-sm font-bold">
+      <p>© NOISEBAZAAR ｜ 地點：每週不同，加入通訊名單才看得到</p>
+      <p class="bg-yellow-300 text-black px-3 py-1 tilt-l inline-block">拒絕演算法 · 拒絕線上結帳</p>
+    </div>
+  </footer>
+
+</body>
+</html>

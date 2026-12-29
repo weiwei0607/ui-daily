@@ -1,0 +1,168 @@
+<!-- style #01 Minimalism / Swiss -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>識見研究院 · 2027 總體經濟展望</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f1e8;
+    --ink:#111111;
+    --gray:#6b6b63;
+    --rule:#111111;
+  }
+  html,body{background:var(--paper); color:var(--ink);}
+  .serif-tc{font-family:"Noto Serif TC","Newsreader",serif;}
+  .serif-en{font-family:"Newsreader",serif;}
+  .mono{font-family:"JetBrains Mono",monospace;}
+  .hair{border-color:var(--ink);}
+  .headline{
+    font-family:"Newsreader","Noto Serif TC",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .kicker{
+    font-family:"JetBrains Mono",monospace;
+    letter-spacing:0.18em;
+  }
+  .drop::first-letter{
+    font-family:"Newsreader",serif;
+    font-size:3.6rem;
+    font-weight:600;
+    float:left;
+    line-height:0.8;
+    padding-right:0.12em;
+    padding-top:0.08em;
+  }
+  .grid-rule > div:not(:last-child){
+    border-right:1px solid var(--ink);
+  }
+  @media (max-width:768px){
+    .grid-rule > div:not(:last-child){border-right:none; border-bottom:1px solid var(--ink);}
+  }
+</style>
+</head>
+<body class="serif-tc">
+
+  <!-- 頂部報頭 -->
+  <header class="max-w-6xl mx-auto px-6 pt-10">
+    <div class="flex items-end justify-between border-b-4 hair pb-4">
+      <div>
+        <p class="kicker text-[11px] text-neutral-600 mb-2">ISSUE NO. 14 · 創刊於 2019</p>
+        <h1 class="headline text-5xl md:text-7xl">識見研究院</h1>
+      </div>
+      <div class="hidden md:block text-right kicker text-[11px] text-neutral-600 leading-relaxed">
+        <p>TAIPEI EDITION</p>
+        <p id="today-date">2027 年度展望特刊</p>
+      </div>
+    </div>
+    <nav class="flex gap-8 py-3 text-sm kicker text-neutral-700 border-b hair">
+      <a href="#" class="text-black">總體經濟</a>
+      <a href="#" class="hover:text-black">產業觀察</a>
+      <a href="#" class="hover:text-black">資本市場</a>
+      <a href="#" class="hover:text-black">政策解讀</a>
+      <a href="#" class="hover:text-black">訂閱特刊</a>
+    </nav>
+  </header>
+
+  <!-- 頭版主文 -->
+  <main class="max-w-6xl mx-auto px-6 py-12">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-8 border-b hair pb-10">
+        <p class="kicker text-xs text-neutral-500 mb-3">頭版 · 年度展望</p>
+        <h2 class="headline text-4xl md:text-6xl leading-[1.08] mb-6">
+          成長放緩不等於衰退，<br>2027 的關鍵在「結構重整」
+        </h2>
+        <p class="serif-en italic text-neutral-600 text-lg mb-8">
+          Growth is slowing, not collapsing — the real story of 2027 is structural realignment.
+        </p>
+        <p class="drop text-xl leading-relaxed text-neutral-800 max-w-2xl">
+          我們認為，明年最值得留意的不是單一數字的漲跌，而是資本、人力與供應鏈重新尋找落腳點的過程。過去十年由單一引擎帶動的成長模式，正在被更分散、也更難預測的多引擎結構取代。對決策者而言，這意味著情境規劃必須取代單點預測。
+        </p>
+        <div class="flex gap-6 mt-8 text-sm kicker text-neutral-500">
+          <span>識見研究院總體經濟組</span>
+          <span>｜</span>
+          <span>2026 年 12 月 29 日</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-4 pl-0 md:pl-10 md:border-l hair border-b hair pb-10 md:border-b-0">
+        <p class="kicker text-xs text-neutral-500 mb-3">本期要點</p>
+        <ul class="space-y-5">
+          <li class="border-b hair pb-4">
+            <p class="headline text-xl mb-1">通膨降溫，但不均</p>
+            <p class="text-sm text-neutral-600 leading-relaxed">服務業價格仍具黏性，商品端率先回落。</p>
+          </li>
+          <li class="border-b hair pb-4">
+            <p class="headline text-xl mb-1">資本支出轉向在地化</p>
+            <p class="text-sm text-neutral-600 leading-relaxed">供應鏈韌性優先於純粹成本考量。</p>
+          </li>
+          <li>
+            <p class="headline text-xl mb-1">利率路徑分歧擴大</p>
+            <p class="text-sm text-neutral-600 leading-relaxed">各國央行節奏不再同步，匯率波動加劇。</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 數據摘要列：三欄，分隔線 -->
+    <section class="mt-12 border-t-2 hair pt-8">
+      <p class="kicker text-xs text-neutral-500 mb-6">關鍵數字 · 2027 基準情境預測</p>
+      <div class="grid md:grid-cols-3 grid-rule hair">
+        <div class="pr-8 pb-8 md:pb-0">
+          <p class="mono text-5xl">2.4%</p>
+          <p class="text-sm text-neutral-600 mt-2">全球實質 GDP 成長率預估，較今年下修 0.3 個百分點。</p>
+        </div>
+        <div class="px-0 md:px-8 pb-8 md:pb-0 pt-8 md:pt-0">
+          <p class="mono text-5xl">3.1%</p>
+          <p class="text-sm text-neutral-600 mt-2">核心通膨年增率，服務業成本為主要黏性來源。</p>
+        </div>
+        <div class="pl-0 md:pl-8 pt-8 md:pt-0">
+          <p class="mono text-5xl">+18%</p>
+          <p class="text-sm text-neutral-600 mt-2">在地化資本支出年增幅度，製造業與能源為主力。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三欄文章列 -->
+    <section class="mt-14 grid md:grid-cols-3 gap-10 border-t hair pt-10">
+      <article>
+        <p class="kicker text-xs text-neutral-500 mb-2">產業觀察</p>
+        <h3 class="headline text-2xl mb-3 leading-snug">半導體資本支出週期，為何這次不一樣</h3>
+        <p class="text-sm text-neutral-700 leading-relaxed">先進製程與成熟製程的投資節奏首度脫鉤，地緣政治成為新的定價變數。</p>
+      </article>
+      <article>
+        <p class="kicker text-xs text-neutral-500 mb-2">資本市場</p>
+        <h3 class="headline text-2xl mb-3 leading-snug">長天期公債殖利率，正在重新定義「無風險」</h3>
+        <p class="text-sm text-neutral-700 leading-relaxed">財政赤字擴大下，傳統的無風險資產假設面臨修正壓力。</p>
+      </article>
+      <article>
+        <p class="kicker text-xs text-neutral-500 mb-2">政策解讀</p>
+        <h3 class="headline text-2xl mb-3 leading-snug">產業政策重返舞台中央，補貼競賽誰能笑到最後</h3>
+        <p class="text-sm text-neutral-700 leading-relaxed">各國競相以補貼吸引關鍵產能進駐，長期財政可持續性仍是未解問題。</p>
+      </article>
+    </section>
+
+    <!-- 訂閱 CTA -->
+    <section class="mt-16 border-y-2 hair py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h3 class="headline text-3xl mb-2">訂閱《識見》年度展望特刊全文</h3>
+        <p class="text-neutral-600 max-w-xl">完整報告包含 42 頁產業情境分析、各國利率路徑比較表，以及研究員問答紀要。</p>
+      </div>
+      <button class="shrink-0 px-8 py-4 bg-black text-[var(--paper)] kicker text-sm tracking-widest hover:bg-neutral-800 transition-colors">
+        訂閱全文 →
+      </button>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-6 py-10 kicker text-xs text-neutral-500 flex justify-between border-t hair mt-4">
+    <span>© 2026 識見研究院 · 版權所有</span>
+    <span>本刊内容僅供參考，不構成投資建議</span>
+  </footer>
+
+</body>
+</html>

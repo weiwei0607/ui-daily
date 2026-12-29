@@ -1,0 +1,144 @@
+<!-- style #40 Y2K Revival -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千禧波 MilleniumWave · 復古數位隨身聽預購</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:"Noto Sans TC","Orbitron",sans-serif;
+    background: radial-gradient(circle at 30% 10%, #2a0a4a 0%, #150030 45%, #050012 100%);
+    color:#fff;
+    overflow-x:hidden;
+  }
+  .disp{ font-family:"Orbitron",sans-serif; letter-spacing:0.02em; }
+  .chrome-text{
+    background: linear-gradient(180deg, #ffffff 0%, #c9c9ff 25%, #8888ff 50%, #ffffff 75%, #b0b0ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 2px 20px rgba(140,100,255,0.5);
+  }
+  .neon-magenta{ color:#ff2ee6; text-shadow: 0 0 8px #ff2ee6, 0 0 24px #ff2ee6aa; }
+  .neon-cyan{ color:#2ef7ff; text-shadow: 0 0 8px #2ef7ff, 0 0 24px #2ef7ffaa; }
+  .starburst{
+    display:inline-block;
+    background: conic-gradient(from 0deg, #ff2ee6, #2ef7ff, #ffe94e, #ff2ee6);
+    -webkit-mask: radial-gradient(circle, transparent 35%, black 36%);
+    mask: radial-gradient(circle, transparent 35%, black 36%);
+    animation: spin 8s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .y2k-card{
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(6px);
+  }
+  .shine-border{
+    border: 2px solid transparent;
+    background: linear-gradient(#1a0530,#1a0530) padding-box, linear-gradient(120deg,#ff2ee6,#2ef7ff,#ffe94e) border-box;
+  }
+  .sparkle{ animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+</style>
+</head>
+<body>
+
+  <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <h1 class="disp font-black text-xl chrome-text">M·WAVE</h1>
+    <nav class="hidden md:flex gap-6 text-sm font-bold">
+      <a href="#" class="neon-cyan">產品</a>
+      <a href="#" class="text-white/70 hover:text-white">色系選擇</a>
+      <a href="#" class="text-white/70 hover:text-white">預購須知</a>
+    </nav>
+    <button class="disp text-xs font-bold px-4 py-2 rounded-full shine-border">登入會員</button>
+  </header>
+
+  <section class="max-w-5xl mx-auto px-6 pt-10 pb-20 text-center relative">
+    <div class="absolute top-0 right-10 w-20 h-20 starburst opacity-60 hidden md:block"></div>
+    <div class="absolute bottom-10 left-6 w-14 h-14 starburst opacity-40 hidden md:block"></div>
+
+    <p class="disp text-xs font-bold neon-cyan mb-5 tracking-[0.3em]">LIMITED PRE-ORDER · 2027 SPRING</p>
+    <h2 class="disp text-5xl md:text-7xl font-black chrome-text leading-[1.05] mb-6">
+      千禧波<br>隨身聽回來了
+    </h2>
+    <p class="text-white/70 max-w-xl mx-auto mb-10 text-base md:text-lg">
+      金屬鉻合金機身、液晶顯示幕復刻質感，內建藍牙卻保留你熟悉的轉盤操作。千禧世代的聲音記憶，重新上市。
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <button class="disp font-bold text-sm px-8 py-4 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-black">
+        搶先預購 · 享 8 折
+      </button>
+      <button class="disp font-bold text-sm px-8 py-4 rounded-full shine-border">
+        觀看開箱影片
+      </button>
+    </div>
+  </section>
+
+  <!-- 色系展示 -->
+  <section class="max-w-6xl mx-auto px-6 pb-20">
+    <h3 class="disp text-2xl font-bold text-center mb-10 neon-magenta">四種千禧配色，任你選</h3>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="y2k-card rounded-2xl p-5 text-center">
+        <div class="w-full aspect-square rounded-xl mb-4" style="background:linear-gradient(145deg,#e0e0e0,#9090a0,#ffffff);"></div>
+        <p class="disp font-bold text-sm chrome-text">銀河鉻銀</p>
+      </div>
+      <div class="y2k-card rounded-2xl p-5 text-center">
+        <div class="w-full aspect-square rounded-xl mb-4" style="background:linear-gradient(145deg,#ff2ee6,#ff9ef0,#ffffff);"></div>
+        <p class="disp font-bold text-sm neon-magenta">電光洋紅</p>
+      </div>
+      <div class="y2k-card rounded-2xl p-5 text-center">
+        <div class="w-full aspect-square rounded-xl mb-4" style="background:linear-gradient(145deg,#2ef7ff,#9efcff,#ffffff);"></div>
+        <p class="disp font-bold text-sm neon-cyan">冰河青</p>
+      </div>
+      <div class="y2k-card rounded-2xl p-5 text-center">
+        <div class="w-full aspect-square rounded-xl mb-4" style="background:linear-gradient(145deg,#ffe94e,#fff3a0,#ffffff);"></div>
+        <p class="disp font-bold text-sm" style="color:#ffe94e; text-shadow:0 0 8px #ffe94e;">千禧金</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 規格 + 倒數 -->
+  <section class="max-w-5xl mx-auto px-6 pb-20">
+    <div class="y2k-card rounded-3xl p-8 md:p-12 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="disp text-xs font-bold neon-cyan mb-3 tracking-widest">SPEC SHEET</p>
+        <ul class="space-y-3 text-sm text-white/80">
+          <li>⚡ 藍牙 5.3 + 傳統 3.5mm 耳機孔雙支援</li>
+          <li>⚡ 復刻液晶跑馬燈顯示歌名</li>
+          <li>⚡ 鉻合金機身，實重僅 142 克</li>
+          <li>⚡ 連續播放 38 小時，USB-C 快充</li>
+        </ul>
+      </div>
+      <div class="text-center">
+        <p class="disp text-xs font-bold neon-magenta mb-3 tracking-widest">預購倒數</p>
+        <p class="disp text-5xl font-black chrome-text" id="countdown">06 : 12 : 44</p>
+        <p class="text-xs text-white/50 mt-3">折扣結束後恢復原價 NT$3,980</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/50">
+      <p>© 2026 MILLENIUMWAVE ｜ 復古未來實驗室出品</p>
+      <p class="sparkle neon-cyan">✦ 限量 3000 台，售完為止 ✦</p>
+    </div>
+  </footer>
+
+  <script>
+    let seconds = 6*3600 + 12*60 + 44;
+    const el = document.getElementById('countdown');
+    setInterval(() => {
+      if (seconds <= 0) return;
+      seconds--;
+      const h = String(Math.floor(seconds/3600)).padStart(2,'0');
+      const m = String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+      const s = String(seconds%60).padStart(2,'0');
+      el.textContent = `${h} : ${m} : ${s}`;
+    }, 1000);
+  </script>
+
+</body>
+</html>

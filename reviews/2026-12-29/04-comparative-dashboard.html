@@ -1,0 +1,168 @@
+<!-- style #33 Comparative -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>渠道比一比 ChannelCompare · 行銷通路成效比較</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:"IBM Plex Sans TC",sans-serif; background:#f8fafc; color:#0f172a; }
+  .mono{ font-family:"JetBrains Mono",monospace; }
+  .diff-up{ color:#059669; }
+  .diff-down{ color:#dc2626; }
+  .bar-track{ background:#e2e8f0; border-radius:6px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:6px; }
+</style>
+</head>
+<body>
+
+  <div class="max-w-7xl mx-auto px-6 py-8">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl font-bold">渠道比一比 ChannelCompare</h1>
+        <p class="text-sm text-slate-500 mt-1">行銷通路成效並排比較 · 資料截至 2026-12-28</p>
+      </div>
+      <div class="flex gap-2">
+        <select class="mono text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+          <option>比較期間：近 30 天</option>
+          <option>比較期間：近 90 天</option>
+        </select>
+        <button class="mono text-sm bg-slate-900 text-white rounded-lg px-4 py-2">匯出報表</button>
+      </div>
+    </div>
+
+    <!-- 摘要卡 -->
+    <div class="grid md:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white rounded-xl p-5 border border-slate-100">
+        <p class="text-xs text-slate-500 mb-2">總廣告支出</p>
+        <p class="mono text-2xl font-semibold">NT$ 4,820,000</p>
+        <p class="text-xs diff-up mono mt-1">▲ 6.2% 較上期</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-slate-100">
+        <p class="text-xs text-slate-500 mb-2">總轉換數</p>
+        <p class="mono text-2xl font-semibold">18,940</p>
+        <p class="text-xs diff-up mono mt-1">▲ 11.4% 較上期</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-slate-100">
+        <p class="text-xs text-slate-500 mb-2">平均 CPA</p>
+        <p class="mono text-2xl font-semibold">NT$ 254</p>
+        <p class="text-xs diff-down mono mt-1">▼ 4.8% 較上期（更好）</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 border border-slate-100">
+        <p class="text-xs text-slate-500 mb-2">整體 ROAS</p>
+        <p class="mono text-2xl font-semibold">3.8x</p>
+        <p class="text-xs diff-up mono mt-1">▲ 0.4x 較上期</p>
+      </div>
+    </div>
+
+    <!-- 主比較表：並排三渠道 -->
+    <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden mb-8">
+      <div class="px-6 py-4 border-b border-slate-100">
+        <h2 class="font-semibold">三大渠道並排比較</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 text-slate-500 text-xs">
+            <tr>
+              <th class="text-left px-6 py-3 font-medium">指標</th>
+              <th class="text-left px-6 py-3 font-medium">
+                <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Google Ads</span>
+              </th>
+              <th class="text-left px-6 py-3 font-medium">
+                <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-pink-500"></span>Meta 廣告</span>
+              </th>
+              <th class="text-left px-6 py-3 font-medium">
+                <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span>LINE 官方帳號</span>
+              </th>
+              <th class="text-left px-6 py-3 font-medium">最大差異</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="px-6 py-4 text-slate-500">廣告支出</td>
+              <td class="px-6 py-4 mono">NT$ 2,100,000</td>
+              <td class="px-6 py-4 mono">NT$ 1,820,000</td>
+              <td class="px-6 py-4 mono">NT$ 900,000</td>
+              <td class="px-6 py-4"><span class="bg-indigo-50 text-indigo-600 text-xs mono px-2 py-1 rounded">Google +15%</span></td>
+            </tr>
+            <tr class="bg-slate-50/50">
+              <td class="px-6 py-4 text-slate-500">轉換數</td>
+              <td class="px-6 py-4 mono">7,420</td>
+              <td class="px-6 py-4 mono">8,910</td>
+              <td class="px-6 py-4 mono">2,610</td>
+              <td class="px-6 py-4"><span class="bg-pink-50 text-pink-600 text-xs mono px-2 py-1 rounded">Meta +20%</span></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 text-slate-500">單次轉換成本</td>
+              <td class="px-6 py-4 mono">NT$ 283</td>
+              <td class="px-6 py-4 mono font-semibold diff-up">NT$ 204</td>
+              <td class="px-6 py-4 mono">NT$ 345</td>
+              <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-600 text-xs mono px-2 py-1 rounded">Meta 最低</span></td>
+            </tr>
+            <tr class="bg-slate-50/50">
+              <td class="px-6 py-4 text-slate-500">ROAS</td>
+              <td class="px-6 py-4 mono">3.6x</td>
+              <td class="px-6 py-4 mono font-semibold diff-up">4.9x</td>
+              <td class="px-6 py-4 mono">2.1x</td>
+              <td class="px-6 py-4"><span class="bg-emerald-50 text-emerald-600 text-xs mono px-2 py-1 rounded">Meta 領先 1.3x</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 視覺化長條比較 -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-100 p-6">
+        <h3 class="font-semibold mb-5">各渠道 ROAS 比較</h3>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span>Google Ads</span><span class="mono">3.6x</span>
+            </div>
+            <div class="bar-track h-3"><div class="bar-fill bg-indigo-500" style="width:73%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span>Meta 廣告</span><span class="mono font-semibold diff-up">4.9x</span>
+            </div>
+            <div class="bar-track h-3"><div class="bar-fill bg-pink-500" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span>LINE 官方帳號</span><span class="mono">2.1x</span>
+            </div>
+            <div class="bar-track h-3"><div class="bar-fill bg-amber-500" style="width:43%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-100 p-6">
+        <h3 class="font-semibold mb-5">本期 vs 上期 CPA 差異</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm">Google Ads</span>
+            <span class="mono text-sm diff-down">NT$ 283 → NT$ 268 <span class="text-xs">(-5.3%)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm">Meta 廣告</span>
+            <span class="mono text-sm diff-down">NT$ 228 → NT$ 204 <span class="text-xs">(-10.5%)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm">LINE 官方帳號</span>
+            <span class="mono text-sm diff-up">NT$ 312 → NT$ 345 <span class="text-xs">(+10.6%)</span></span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-slate-100 text-xs text-slate-500 leading-relaxed">
+          結論：Meta 廣告在轉換成本與 ROAS 上同時領先，建議下期加碼預算；LINE 官方帳號成本上升，需檢視素材疲乏情形。
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!-- style #22 Feature-Rich Showcase -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智匯 KnowHive · 團隊知識庫與協作平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:"Noto Sans TC","Plus Jakarta Sans",sans-serif; }
+  .disp{ font-family:"Plus Jakarta Sans","Noto Sans TC",sans-serif; letter-spacing:-0.01em; }
+  .grad-bg{ background: radial-gradient(1200px 500px at 50% -10%, #eef2ff 0%, #ffffff 60%); }
+  .feature-card{ transition: transform .2s ease, box-shadow .2s ease; }
+  .feature-card:hover{ transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(79,70,229,0.18); }
+</style>
+</head>
+<body class="bg-white text-slate-800">
+
+  <!-- Nav -->
+  <header class="border-b border-slate-100 sticky top-0 bg-white/90 backdrop-blur z-10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600"></div>
+        <span class="disp font-bold text-lg">智匯 KnowHive</span>
+      </div>
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+        <a href="#" class="hover:text-indigo-600">功能總覽</a>
+        <a href="#" class="hover:text-indigo-600">方案價格</a>
+        <a href="#" class="hover:text-indigo-600">客戶案例</a>
+        <a href="#" class="hover:text-indigo-600">技術文件</a>
+      </nav>
+      <button class="disp font-semibold text-sm bg-indigo-600 text-white px-5 py-2.5 rounded-lg hover:bg-indigo-700 transition-colors">
+        免費試用 14 天
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="grad-bg">
+    <div class="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center">
+      <span class="inline-block text-xs font-bold tracking-wide text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full mb-5">
+        新功能上線：AI 自動摘要會議紀錄
+      </span>
+      <h1 class="disp text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+        把團隊散落的知識，<br class="hidden md:block">收進同一個蜂巢
+      </h1>
+      <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-10">
+        文件、對話紀錄、會議重點、流程 SOP——智匯把所有團隊知識整理成一個可搜尋、可追蹤版本、能被 AI 隨時調用的中樞。
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <button class="disp font-semibold bg-indigo-600 text-white px-7 py-3.5 rounded-lg hover:bg-indigo-700 transition-colors">
+          立即建立團隊空間
+        </button>
+        <button class="disp font-semibold border border-slate-200 px-7 py-3.5 rounded-lg hover:border-slate-300 transition-colors">
+          觀看 3 分鐘產品介紹
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Showcase: 圖文交錯 -->
+  <section class="max-w-6xl mx-auto px-6 py-10">
+    <div class="grid md:grid-cols-2 gap-14 items-center mb-24">
+      <div>
+        <p class="disp text-indigo-600 font-bold text-sm mb-3">全文檢索</p>
+        <h2 class="disp text-3xl font-bold mb-4">三秒內找到任何一份文件，不管它藏在哪個資料夾</h2>
+        <p class="text-slate-500 leading-relaxed">
+          智匯會為每份文件、每則對話建立語意索引，搜尋時不只比對關鍵字，還理解上下文意圖，連「那份上季行銷檢討的簡報」這種模糊描述都找得到。
+        </p>
+      </div>
+      <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+        <div class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3 mb-3">
+          <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          <span class="text-sm text-slate-400">搜尋「上季行銷檢討」</span>
+        </div>
+        <div class="space-y-2">
+          <div class="bg-white rounded-lg p-3 border border-slate-100 text-sm">📄 Q3 行銷成效檢討簡報 · 更新於 3 天前</div>
+          <div class="bg-white rounded-lg p-3 border border-slate-100 text-sm">💬 行銷頻道「Q3 檢討會議紀錄」· 12 則訊息</div>
+          <div class="bg-white rounded-lg p-3 border border-slate-100 text-sm">📊 Q3 成效儀表板（已釘選）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-14 items-center mb-24">
+      <div class="order-2 md:order-1 bg-indigo-600 rounded-2xl p-6 text-white">
+        <p class="text-xs font-bold opacity-70 mb-3">AI 自動摘要</p>
+        <div class="bg-white/10 rounded-xl p-4 text-sm leading-relaxed">
+          本次會議共識：下季行銷預算提升 15%，優先投入短影音；需在 11/15 前完成媒體採購名單。
+          <span class="block mt-2 text-xs opacity-70">— 由 AI 根據 47 分鐘語音紀錄自動產出</span>
+        </div>
+      </div>
+      <div class="order-1 md:order-2">
+        <p class="disp text-indigo-600 font-bold text-sm mb-3">會議智能</p>
+        <h2 class="disp text-3xl font-bold mb-4">會開完，重點自動留下來，不用再手動打逐字稿</h2>
+        <p class="text-slate-500 leading-relaxed">
+          連接你常用的會議工具，智匯會自動辨識語音、抓出決議事項與待辦，並標註負責人，會議結束五分鐘內就能收到摘要通知。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能分區網格 -->
+  <section class="max-w-7xl mx-auto px-6 py-16 bg-slate-50 rounded-3xl">
+    <h2 class="disp text-3xl font-bold text-center mb-2">一個平台，取代五種零散工具</h2>
+    <p class="text-slate-500 text-center mb-12">從文件協作到知識問答，所有團隊記憶都在同一個地方</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="feature-card bg-white rounded-2xl p-7 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 flex items-center justify-center mb-4 text-xl">📁</div>
+        <h3 class="disp font-bold text-lg mb-2">版本控制文件庫</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">每次編輯自動存檔，可隨時回溯比對差異，不怕被覆蓋。</p>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-7 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 flex items-center justify-center mb-4 text-xl">🤖</div>
+        <h3 class="disp font-bold text-lg mb-2">AI 知識問答</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">直接用口語問問題，AI 會引用團隊內部文件作答並附來源連結。</p>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-7 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 flex items-center justify-center mb-4 text-xl">💬</div>
+        <h3 class="disp font-bold text-lg mb-2">段落級評論</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">在任何一句話旁留言討論，不用再截圖傳到聊天室裡。</p>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-7 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 flex items-center justify-center mb-4 text-xl">🔗</div>
+        <h3 class="disp font-bold text-lg mb-2">跨工具整合</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">串接雲端硬碟、通訊軟體與行事曆，資料自動同步不漏接。</p>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-7 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 flex items-center justify-center mb-4 text-xl">🔒</div>
+        <h3 class="disp font-bold text-lg mb-2">細緻權限控管</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">依部門、專案或個人設定存取範圍，敏感資料只給該看的人看。</p>
+      </div>
+      <div class="feature-card bg-white rounded-2xl p-7 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 flex items-center justify-center mb-4 text-xl">📊</div>
+        <h3 class="disp font-bold text-lg mb-2">知識使用報表</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">看出哪些文件最常被查閱、哪些早已過時該汰換更新。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 定價三層 -->
+  <section class="max-w-6xl mx-auto px-6 py-20">
+    <h2 class="disp text-3xl font-bold text-center mb-12">選擇適合團隊規模的方案</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl p-8 border border-slate-200">
+        <p class="disp font-bold text-lg mb-1">新創團隊</p>
+        <p class="disp text-3xl font-extrabold mb-4">NT$990<span class="text-base font-medium text-slate-400">／月</span></p>
+        <p class="text-sm text-slate-500 mb-6">適合 10 人以下，開始累積團隊知識</p>
+        <button class="w-full disp font-semibold border border-slate-200 py-3 rounded-lg hover:border-slate-300">選擇方案</button>
+      </div>
+      <div class="rounded-2xl p-8 bg-indigo-600 text-white relative">
+        <span class="absolute -top-3 right-6 bg-amber-400 text-indigo-900 text-xs font-bold px-3 py-1 rounded-full">最多人選擇</span>
+        <p class="disp font-bold text-lg mb-1">成長團隊</p>
+        <p class="disp text-3xl font-extrabold mb-4">NT$2,490<span class="text-base font-medium opacity-70">／月</span></p>
+        <p class="text-sm opacity-80 mb-6">適合 50 人以下，含 AI 問答與會議摘要</p>
+        <button class="w-full disp font-semibold bg-white text-indigo-700 py-3 rounded-lg hover:bg-slate-100">選擇方案</button>
+      </div>
+      <div class="rounded-2xl p-8 border border-slate-200">
+        <p class="disp font-bold text-lg mb-1">企業方案</p>
+        <p class="disp text-3xl font-extrabold mb-4">客製報價</p>
+        <p class="text-sm text-slate-500 mb-6">專屬部署、單一登入與合規稽核支援</p>
+        <button class="w-full disp font-semibold border border-slate-200 py-3 rounded-lg hover:border-slate-300">聯絡業務</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-100 py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
+      <p>© 2026 智匯 KnowHive 版權所有</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-slate-600">隱私權政策</a>
+        <a href="#" class="hover:text-slate-600">服務條款</a>
+        <a href="#" class="hover:text-slate-600">聯絡我們</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

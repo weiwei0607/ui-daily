@@ -1,0 +1,122 @@
+<!-- style #52 Pixel Art / Retro Gaming -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素勇者 PixelQuest · 獨立像素遊戲眾籌預購</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gb-light:#9bbc0f; --gb-mid:#8bac0f; --gb-dark:#306230; --gb-darkest:#0f380f;
+  }
+  body{
+    font-family:"Noto Sans TC",sans-serif;
+    background:var(--gb-light);
+    color:var(--gb-darkest);
+    image-rendering: pixelated;
+  }
+  .px{ font-family:"Press Start 2P",monospace; line-height:1.6; }
+  .pixel-border{
+    border:4px solid var(--gb-darkest);
+    box-shadow: 0 0 0 4px var(--gb-light), 0 0 0 8px var(--gb-darkest);
+    image-rendering: pixelated;
+  }
+  .scanlines{
+    background-image: repeating-linear-gradient(0deg, rgba(15,56,15,0.08) 0px, rgba(15,56,15,0.08) 1px, transparent 1px, transparent 3px);
+  }
+  .pixel-btn{
+    font-family:"Press Start 2P",monospace;
+    background:var(--gb-mid);
+    border:4px solid var(--gb-darkest);
+    box-shadow: 4px 4px 0 var(--gb-darkest);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .pixel-btn:active{ transform: translate(4px,4px); box-shadow: 0 0 0 var(--gb-darkest); }
+  @keyframes blink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+  .blink{ animation: blink 1s step-start infinite; }
+  .sprite{
+    width:64px; height:64px;
+    background: var(--gb-darkest);
+    clip-path: polygon(20% 0%,80% 0%,80% 20%,100% 20%,100% 80%,80% 80%,80% 100%,20% 100%,20% 80%,0% 80%,0% 20%,20% 20%);
+  }
+</style>
+</head>
+<body class="scanlines">
+
+  <header class="max-w-5xl mx-auto px-5 py-6 flex items-center justify-between">
+    <h1 class="px text-xs md:text-sm">★ PIXELQUEST</h1>
+    <nav class="hidden md:flex gap-5 px text-[10px]">
+      <a href="#">關於</a>
+      <a href="#">回饋方案</a>
+      <a href="#">開發日誌</a>
+    </nav>
+  </header>
+
+  <!-- Hero：遊戲開場畫面感 -->
+  <section class="max-w-4xl mx-auto px-5 pb-12">
+    <div class="pixel-border bg-[var(--gb-mid)] p-6 md:p-10 text-center">
+      <p class="px text-[10px] mb-5 blink">▼ 按任意鍵開始 ▼</p>
+      <h2 class="px text-lg md:text-2xl leading-loose mb-6">
+        像素勇者<br>PIXEL QUEST
+      </h2>
+      <div class="flex justify-center gap-4 mb-6">
+        <div class="sprite"></div>
+      </div>
+      <p class="text-sm md:text-base leading-relaxed mb-8 max-w-xl mx-auto">
+        一款向八位元時代致敬的地下城探索遊戲，由台灣獨立開發小隊耗時三年打造。現正於募資平台集資，集滿目標即可量產實體卡匣。
+      </p>
+      <button class="pixel-btn px text-[11px] px-6 py-4">
+        前往贊助頁 →
+      </button>
+    </div>
+  </section>
+
+  <!-- 進度條 -->
+  <section class="max-w-4xl mx-auto px-5 pb-12">
+    <div class="pixel-border bg-white p-6">
+      <p class="px text-[10px] mb-3">募資進度</p>
+      <div class="w-full h-6 pixel-border !shadow-none !border-2 bg-[var(--gb-light)] mb-3">
+        <div class="h-full bg-[var(--gb-darkest)]" style="width:78%"></div>
+      </div>
+      <div class="flex justify-between px text-[10px]">
+        <span>NT$ 780,000</span>
+        <span>目標 NT$ 1,000,000</span>
+      </div>
+      <p class="text-sm mt-4">已有 <span class="font-bold">1,342</span> 位勇者贊助，剩餘 <span class="font-bold">9</span> 天截止</p>
+    </div>
+  </section>
+
+  <!-- 回饋方案卡片 -->
+  <section class="max-w-5xl mx-auto px-5 pb-16">
+    <h3 class="px text-sm text-center mb-8">選擇你的回饋方案</h3>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="pixel-border bg-white p-6 text-center">
+        <p class="px text-[11px] mb-4">見習法師</p>
+        <p class="px text-lg mb-4">NT$ 490</p>
+        <p class="text-sm mb-5">數位版遊戲本體 + 專屬像素頭像框</p>
+        <button class="pixel-btn px text-[9px] px-4 py-3 w-full">選擇</button>
+      </div>
+      <div class="pixel-border bg-[var(--gb-darkest)] text-[var(--gb-light)] p-6 text-center">
+        <p class="px text-[11px] mb-4">傳說勇者</p>
+        <p class="px text-lg mb-4">NT$ 1,290</p>
+        <p class="text-sm mb-5">實體卡匣 + 數位版 + 原聲帶 + 角色設定集</p>
+        <button class="pixel-btn px text-[9px] px-4 py-3 w-full">選擇</button>
+      </div>
+      <div class="pixel-border bg-white p-6 text-center">
+        <p class="px text-[11px] mb-4">城鎮領主</p>
+        <p class="px text-lg mb-4">NT$ 3,490</p>
+        <p class="text-sm mb-5">以上全部 + 角色姓名將出現在遊戲 NPC 中</p>
+        <button class="pixel-btn px text-[9px] px-4 py-3 w-full">選擇</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="px text-[9px] text-center py-8 border-t-4 border-[var(--gb-darkest)]">
+    © 2026 PIXELQUEST STUDIO · MADE IN TAIWAN
+  </footer>
+
+</body>
+</html>
