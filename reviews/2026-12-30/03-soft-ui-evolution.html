@@ -1,0 +1,113 @@
+<!-- style #19 Soft UI Evolution -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好眠日記 SoftNight · 睡眠與放鬆紀錄</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; font-family:'Zen Maru Gothic','Quicksand',sans-serif;
+    background: linear-gradient(180deg,#eaf4fb 0%,#fdeef0 55%,#eefaf0 100%);
+    color:#3c4858;
+  }
+  .font-round{ font-family:'Quicksand','Zen Maru Gothic',sans-serif; }
+  .soft{
+    background:#f1f6fa;
+    border-radius: 28px;
+    box-shadow: 10px 10px 22px rgba(163,186,206,.45), -10px -10px 22px rgba(255,255,255,.9);
+  }
+  .soft-pressed{
+    background:#f1f6fa; border-radius:20px;
+    box-shadow: inset 6px 6px 14px rgba(163,186,206,.4), inset -6px -6px 14px rgba(255,255,255,.85);
+  }
+  .pill{
+    border-radius:999px;
+    background:#f1f6fa;
+    box-shadow: 6px 6px 14px rgba(163,186,206,.4), -6px -6px 14px rgba(255,255,255,.9);
+  }
+  .btn-main{
+    background: linear-gradient(135deg,#aee3f5,#cdd9f7);
+    box-shadow: 8px 8px 18px rgba(163,186,206,.5), -8px -8px 18px rgba(255,255,255,.9);
+  }
+  .btn-main:active{ box-shadow: inset 4px 4px 10px rgba(163,186,206,.5), inset -4px -4px 10px rgba(255,255,255,.8); }
+  .moon{ background: radial-gradient(circle at 35% 30%, #fff8e6, #ffe9a8 60%, #ffd77a); }
+</style>
+</head>
+<body>
+  <div class="max-w-5xl mx-auto px-6 py-8">
+    <nav class="flex items-center justify-between mb-10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full moon"></div>
+        <span class="font-round font-bold text-lg">好眠日記 SoftNight</span>
+      </div>
+      <div class="pill px-5 py-2 text-sm font-round font-medium text-[#5a6a84]">晚安，韡韡 🌙</div>
+    </nav>
+
+    <div class="grid md:grid-cols-5 gap-6">
+      <div class="soft p-7 md:col-span-3">
+        <p class="font-round text-sm text-[#7b8aa3] mb-1">昨夜睡眠品質</p>
+        <h1 class="font-round text-4xl font-black mb-4">睡得很安穩 <span class="text-2xl">☁️</span></h1>
+        <div class="flex items-end gap-8 mb-6">
+          <div>
+            <p class="text-5xl font-round font-bold text-[#7bb8d9]">7<span class="text-2xl">時 42 分</span></p>
+            <p class="text-xs text-[#7b8aa3] mt-1">總睡眠時長</p>
+          </div>
+          <div>
+            <p class="text-5xl font-round font-bold text-[#e7a6c0]">92<span class="text-2xl">分</span></p>
+            <p class="text-xs text-[#7b8aa3] mt-1">睡眠分數</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="soft-pressed p-4 text-center">
+            <p class="text-xs text-[#7b8aa3] mb-1">深眠</p>
+            <p class="font-round font-bold text-lg text-[#6fa8c9]">2 時 10 分</p>
+          </div>
+          <div class="soft-pressed p-4 text-center">
+            <p class="text-xs text-[#7b8aa3] mb-1">淺眠</p>
+            <p class="font-round font-bold text-lg text-[#b79be0]">4 時 05 分</p>
+          </div>
+          <div class="soft-pressed p-4 text-center">
+            <p class="text-xs text-[#7b8aa3] mb-1">清醒次數</p>
+            <p class="font-round font-bold text-lg text-[#e7a6c0]">1 次</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="soft p-7 md:col-span-2 flex flex-col justify-between">
+        <div>
+          <p class="font-round font-bold mb-3">今晚助眠建議</p>
+          <ul class="space-y-3 text-sm text-[#5a6a84]">
+            <li class="flex items-center gap-2">🫖 睡前一小時避免咖啡因</li>
+            <li class="flex items-center gap-2">🎧 播放 10 分鐘海浪白噪音</li>
+            <li class="flex items-center gap-2">📵 手機於 23:00 自動進入勿擾</li>
+          </ul>
+        </div>
+        <button class="btn-main font-round font-bold text-[#3c4858] rounded-2xl py-3.5 mt-6">開始今晚的放鬆引導</button>
+      </div>
+    </div>
+
+    <div class="soft p-7 mt-6">
+      <p class="font-round font-bold mb-5">近七天睡眠分數</p>
+      <div class="flex items-end justify-between gap-3 h-28">
+        <div class="flex-1 soft-pressed rounded-xl" style="height:55%"></div>
+        <div class="flex-1 soft-pressed rounded-xl" style="height:70%"></div>
+        <div class="flex-1 soft-pressed rounded-xl" style="height:62%"></div>
+        <div class="flex-1 soft-pressed rounded-xl" style="height:80%"></div>
+        <div class="flex-1 soft-pressed rounded-xl" style="height:68%"></div>
+        <div class="flex-1 soft-pressed rounded-xl" style="height:75%"></div>
+        <div class="flex-1 rounded-xl btn-main" style="height:92%"></div>
+      </div>
+      <div class="flex justify-between text-xs text-[#7b8aa3] mt-3 font-round">
+        <span>週三</span><span>週四</span><span>週五</span><span>週六</span><span>週日</span><span>週一</span><span>今天</span>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-[#9aa7bc] mt-10 font-round">好眠日記 SoftNight · 陪你把每一晚睡得更柔軟</p>
+  </div>
+</body>
+</html>

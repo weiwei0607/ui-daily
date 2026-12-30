@@ -1,0 +1,100 @@
+<!-- style #10 Aurora UI -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靈感潮 Driftly · 創作者協作空間</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:'Noto Sans TC','Sora',sans-serif; background:#070617; color:#f2f0ff; overflow-x:hidden; }
+  .font-display{ font-family:'Sora','Noto Sans TC',sans-serif; }
+  .aurora-bg{
+    position:fixed; inset:-20%; z-index:0; filter: blur(60px); opacity:.85;
+    background:
+      radial-gradient(40% 35% at 20% 25%, #0080ff 0%, transparent 70%),
+      radial-gradient(45% 40% at 80% 20%, #8b00ff 0%, transparent 70%),
+      radial-gradient(40% 35% at 70% 75%, #ff1493 0%, transparent 70%),
+      radial-gradient(45% 40% at 15% 80%, #00ffff 0%, transparent 70%);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{ transform: translate(0,0) scale(1); }
+    50%{ transform: translate(3%,-2%) scale(1.08); }
+    100%{ transform: translate(-3%,2%) scale(1); }
+  }
+  .glass{
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.14);
+  }
+  .glow-ring{ box-shadow: 0 0 40px rgba(139,0,255,.25), 0 0 80px rgba(0,128,255,.15); }
+  .grad-text{
+    background: linear-gradient(90deg,#8ad8ff,#c79bff,#ff9ad1);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .btn-cta{ background: linear-gradient(90deg,#0080ff,#8b00ff); }
+  .btn-cta:hover{ filter: brightness(1.15); }
+  .avatar{ border:2px solid rgba(255,255,255,.5); }
+</style>
+</head>
+<body class="relative">
+  <div class="aurora-bg"></div>
+
+  <nav class="relative z-10 max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <span class="font-display font-bold text-xl tracking-tight">靈感潮 <span class="grad-text">Driftly</span></span>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/75">
+      <a href="#" class="hover:text-white">特色</a>
+      <a href="#" class="hover:text-white">範例作品</a>
+      <a href="#" class="hover:text-white">定價</a>
+    </div>
+    <button class="glass rounded-full px-5 py-2 text-sm font-medium">登入</button>
+  </nav>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-6 pt-10 pb-24 text-center">
+    <div class="glass glow-ring inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-white/80 mb-7">
+      ✨ 新功能：即時共筆靈感板已上線
+    </div>
+    <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+      讓靈感<br class="md:hidden"/><span class="grad-text">在同一片光裡</span><br/>流動、碰撞、成形
+    </h1>
+    <p class="text-white/70 max-w-xl mx-auto mb-10">靈感潮是為創作團隊打造的協作空間——把散落的靈感、草稿與參考圖，收進一個會「流動」的畫布，讓每個人的想法都看得見彼此。</p>
+    <div class="flex items-center justify-center gap-4 mb-16">
+      <button class="btn-cta text-white font-display font-semibold px-7 py-3.5 rounded-full transition">免費開始創作</button>
+      <button class="glass font-medium px-7 py-3.5 rounded-full">看示範影片</button>
+    </div>
+
+    <div class="glass glow-ring rounded-3xl p-3 md:p-4">
+      <div class="grid md:grid-cols-3 gap-3 text-left">
+        <div class="glass rounded-2xl p-5">
+          <p class="font-display font-semibold mb-1.5">流動畫布</p>
+          <p class="text-sm text-white/65">所有靈感卡片會依關聯自動排列、緩緩漂移，像潮汐一樣聚合成主題。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="font-display font-semibold mb-1.5">即時共筆</p>
+          <p class="text-sm text-white/65">團隊成員的游標會留下一道柔光軌跡，看得見彼此正在想什麼。</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="font-display font-semibold mb-1.5">靈感回溯</p>
+          <p class="text-sm text-white/65">任何版本都能一鍵回放，重新看見那個最初的直覺。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center gap-3 mt-14">
+      <div class="flex -space-x-3">
+        <div class="avatar w-9 h-9 rounded-full bg-gradient-to-br from-sky-300 to-purple-400"></div>
+        <div class="avatar w-9 h-9 rounded-full bg-gradient-to-br from-pink-300 to-indigo-400"></div>
+        <div class="avatar w-9 h-9 rounded-full bg-gradient-to-br from-cyan-300 to-fuchsia-400"></div>
+      </div>
+      <p class="text-sm text-white/60">超過 <span class="text-white font-semibold">6,200</span> 位創作者正在潮裡工作</p>
+    </div>
+  </main>
+
+  <footer class="relative z-10 text-center text-xs text-white/40 pb-10">© 2026 Driftly 靈感潮工作室</footer>
+</body>
+</html>

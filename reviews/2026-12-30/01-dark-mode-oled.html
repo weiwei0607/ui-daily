@@ -1,0 +1,139 @@
+<!-- style #07 Dark Mode (OLED) -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夜巡 NightWatch · 伺服器維運監控</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121212; --bg2:#0a0a0a; --line:#232323;
+    --glow:#39ff14; --glow-dim:#1f8d0c;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:#e8e8e8;
+    font-family:'Noto Sans TC','Chakra Petch',sans-serif;
+  }
+  .font-display{ font-family:'Chakra Petch','Noto Sans TC',sans-serif; }
+  .font-mono{ font-family:'JetBrains Mono',monospace; }
+  .glow-text{ color:var(--glow); text-shadow: 0 0 6px rgba(57,255,20,.65), 0 0 18px rgba(57,255,20,.25); }
+  .glow-border{ border-color: rgba(57,255,20,.35); box-shadow: 0 0 0 1px rgba(57,255,20,.06) inset; }
+  .panel{ background: linear-gradient(180deg,#151515,#0f0f0f); border:1px solid var(--line); border-radius:14px; }
+  .pulse-dot{ width:8px;height:8px;border-radius:999px; background:var(--glow); box-shadow:0 0 8px rgba(57,255,20,.8); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.4; transform:scale(.8);} }
+  .scan::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 3px);
+  }
+  .bar{ background:#1a1a1a; border-radius:999px; overflow:hidden; height:6px; }
+  .bar > span{ display:block; height:100%; background:linear-gradient(90deg,var(--glow-dim),var(--glow)); box-shadow:0 0 8px rgba(57,255,20,.6); }
+  .nav-link{ color:#8a8a8a; }
+  .nav-link:hover{ color:var(--glow); }
+  .btn-primary{ background:var(--glow); color:#0a0a0a; box-shadow:0 0 22px rgba(57,255,20,.35); }
+  .btn-primary:hover{ box-shadow:0 0 30px rgba(57,255,20,.55); }
+  .log-line{ border-bottom:1px solid #1c1c1c; }
+  ::selection{ background: rgba(57,255,20,.3); }
+</style>
+</head>
+<body class="relative">
+  <div class="scan absolute inset-0 opacity-60"></div>
+
+  <nav class="relative z-10 border-b border-[#1e1e1e] bg-[#0a0a0a]/80 backdrop-blur sticky top-0">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="pulse-dot"></span>
+        <span class="font-display font-bold tracking-wide text-lg">夜巡 <span class="glow-text">NightWatch</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-7 text-sm font-display">
+        <a href="#" class="nav-link">總覽</a>
+        <a href="#" class="nav-link">告警</a>
+        <a href="#" class="nav-link">節點</a>
+        <a href="#" class="nav-link">日誌</a>
+      </div>
+      <button class="btn-primary font-display font-semibold text-sm px-4 py-2 rounded-md">立即接手</button>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-6 py-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="font-mono text-xs text-[#6b6b6b] mb-2">SYSTEM STATUS · 凌晨 03:14 · 全節點回報中</p>
+        <h1 class="font-display text-3xl md:text-4xl font-bold">今晚，<span class="glow-text">沒有人需要醒著盯盤。</span></h1>
+        <p class="text-[#9a9a9a] mt-2 max-w-xl">夜巡在黑屏裡只留一盞燈——任何異常指標亮起，才會打擾你。其餘時間，螢幕安靜，電池也安靜。</p>
+      </div>
+      <div class="font-mono text-xs text-[#6b6b6b] panel glow-border px-4 py-3 rounded-lg">
+        <p>UPTIME <span class="glow-text">99.982%</span></p>
+        <p class="mt-1">LAST INCIDENT <span class="text-[#e8e8e8]">14 天前</span></p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mb-6">
+      <div class="panel p-5 relative overflow-hidden">
+        <p class="font-mono text-xs text-[#6b6b6b] mb-3">CPU 平均負載</p>
+        <p class="font-display text-4xl font-bold glow-text">38<span class="text-lg">%</span></p>
+        <div class="bar mt-4"><span style="width:38%"></span></div>
+      </div>
+      <div class="panel p-5 relative overflow-hidden">
+        <p class="font-mono text-xs text-[#6b6b6b] mb-3">活躍連線數</p>
+        <p class="font-display text-4xl font-bold glow-text">12<span class="font-mono text-lg">,480</span></p>
+        <div class="bar mt-4"><span style="width:64%"></span></div>
+      </div>
+      <div class="panel p-5 relative overflow-hidden">
+        <p class="font-mono text-xs text-[#6b6b6b] mb-3">錯誤率（近 5 分鐘）</p>
+        <p class="font-display text-4xl font-bold glow-text">0.03<span class="text-lg">%</span></p>
+        <div class="bar mt-4"><span style="width:6%"></span></div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-5">
+      <div class="panel p-5 md:col-span-3">
+        <div class="flex items-center justify-between mb-4">
+          <p class="font-display font-semibold">節點健康度</p>
+          <span class="font-mono text-xs glow-text">24 / 24 ONLINE</span>
+        </div>
+        <div class="space-y-3 font-mono text-sm">
+          <div class="flex items-center justify-between log-line pb-3">
+            <span class="text-[#c9c9c9]">ap-taipei-01</span>
+            <span class="glow-text">● 正常</span>
+          </div>
+          <div class="flex items-center justify-between log-line pb-3">
+            <span class="text-[#c9c9c9]">ap-tokyo-02</span>
+            <span class="glow-text">● 正常</span>
+          </div>
+          <div class="flex items-center justify-between log-line pb-3">
+            <span class="text-[#c9c9c9]">ap-singapore-01</span>
+            <span class="text-amber-400">● 延遲偏高</span>
+          </div>
+          <div class="flex items-center justify-between pb-1">
+            <span class="text-[#c9c9c9]">eu-frankfurt-03</span>
+            <span class="glow-text">● 正常</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel p-5 md:col-span-2">
+        <p class="font-display font-semibold mb-4">即時日誌</p>
+        <div class="font-mono text-xs space-y-2.5 text-[#8f8f8f]">
+          <p><span class="glow-text">03:14:02</span> 快取命中率回升至 96%</p>
+          <p><span class="glow-text">03:11:47</span> 自動擴容：新增 2 個運算節點</p>
+          <p><span class="text-amber-400">03:08:19</span> 新加坡節點延遲 212ms，已通知值班</p>
+          <p><span class="glow-text">03:02:55</span> 憑證自動更新完成</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 mb-4">
+      <p class="font-display text-xl font-semibold mb-3">把警覺留給<span class="glow-text">真正重要</span>的那一次告警。</p>
+      <button class="btn-primary font-display font-semibold px-6 py-3 rounded-md">開始 14 天試用</button>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-[#1e1e1e] py-6 text-center font-mono text-xs text-[#5a5a5a]">
+    © 2026 夜巡 NightWatch · 為深夜值班工程師而生
+  </footer>
+</body>
+</html>
