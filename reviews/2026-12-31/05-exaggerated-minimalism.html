@@ -1,0 +1,90 @@
+<!-- style #47 Exaggerated Minimalism -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留白 LiuBai · 只留下重要的事</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC','Space Grotesk',sans-serif; background:#ffffff; color:#0a0a0a; }
+  .font-head{ font-family:'Space Grotesk','Noto Sans TC',sans-serif; }
+  .giant{ font-size: clamp(3.2rem, 11vw, 9rem); line-height: 0.95; letter-spacing: -0.03em; }
+  .hr-thin{ border-top:1.5px solid #0a0a0a; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <header class="max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between font-head text-sm">
+    <span class="font-bold">留白</span>
+    <span>LiuBai / 01</span>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-10">
+    <p class="font-head text-sm tracking-[0.3em] mb-6">一款待辦清單，只做一件事</p>
+    <h1 class="giant font-head font-bold">
+      少做<br>一點。
+    </h1>
+  </section>
+
+  <div class="hr-thin max-w-6xl mx-auto"></div>
+
+  <section class="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-10 items-end">
+    <p class="text-xl md:text-2xl leading-relaxed">
+      每天只能新增 <span class="font-head font-bold">三件</span> 待辦事項。
+      做完，才能新增下一件。留白不是功能少，是刻意留下的空間。
+    </p>
+    <div class="flex justify-start md:justify-end">
+      <button class="font-head font-bold text-lg bg-black text-white px-10 py-5 hover:bg-[#1a1a1a]">開始使用 →</button>
+    </div>
+  </section>
+
+  <div class="hr-thin max-w-6xl mx-auto"></div>
+
+  <section class="max-w-6xl mx-auto px-6 py-14">
+    <h2 class="giant font-head font-bold" style="font-size:clamp(2.4rem,7vw,5.5rem);">
+      今天的<br>三件事。
+    </h2>
+    <div class="mt-10 space-y-0">
+      <div class="hr-thin flex items-center justify-between py-6">
+        <span class="text-2xl font-head">寄出提案給客戶</span>
+        <span class="font-head text-sm">01</span>
+      </div>
+      <div class="hr-thin flex items-center justify-between py-6">
+        <span class="text-2xl font-head line-through opacity-40">回覆三封信</span>
+        <span class="font-head text-sm">02</span>
+      </div>
+      <div class="hr-thin flex items-center justify-between py-6">
+        <span class="text-2xl font-head text-gray-300">— 明天的事，明天再說</span>
+        <span class="font-head text-sm text-gray-300">03</span>
+      </div>
+      <div class="hr-thin"></div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-8">
+    <div>
+      <p class="giant font-head font-bold" style="font-size:clamp(2rem,5vw,3.5rem);">3</p>
+      <p class="font-head text-sm mt-2">每日上限事項</p>
+    </div>
+    <div>
+      <p class="giant font-head font-bold" style="font-size:clamp(2rem,5vw,3.5rem);">0</p>
+      <p class="font-head text-sm mt-2">通知與提醒</p>
+    </div>
+    <div>
+      <p class="giant font-head font-bold" style="font-size:clamp(2rem,5vw,3.5rem);">1</p>
+      <p class="font-head text-sm mt-2">螢幕，沒有第二個</p>
+    </div>
+  </section>
+
+  <footer class="hr-thin">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between font-head text-sm">
+      <span>留白 LiuBai</span>
+      <span>做得少，才做得到。</span>
+    </div>
+  </footer>
+
+</body>
+</html>

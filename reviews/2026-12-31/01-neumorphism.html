@@ -1,0 +1,135 @@
+<!-- style #02 Neumorphism -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靜域 JingYu · 專注計時</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#e8e8ec; --text:#4a4a52; --accent:#6c7ae0; }
+  body{ background:var(--bg); font-family:'Zen Maru Gothic','Baloo 2',sans-serif; color:var(--text); }
+  .font-display{ font-family:'Baloo 2','Zen Maru Gothic',sans-serif; }
+  .neu-out{ background:var(--bg); border-radius:28px; box-shadow: 9px 9px 18px #c6c6cc, -9px -9px 18px #ffffff; }
+  .neu-out-sm{ background:var(--bg); border-radius:18px; box-shadow: 6px 6px 12px #c6c6cc, -6px -6px 12px #ffffff; }
+  .neu-in{ background:var(--bg); border-radius:22px; box-shadow: inset 6px 6px 12px #c6c6cc, inset -6px -6px 12px #ffffff; }
+  .neu-btn{ transition: box-shadow .15s ease, transform .15s ease; }
+  .neu-btn:active{ box-shadow: inset 5px 5px 10px #c6c6cc, inset -5px -5px 10px #ffffff; transform: scale(0.98); }
+  .ring-wrap{ filter: drop-shadow(4px 4px 8px #c6c6cc) drop-shadow(-4px -4px 8px #ffffff); }
+  .dot{ width:10px; height:10px; border-radius:9999px; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <header class="max-w-5xl mx-auto px-6 pt-10 pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="neu-out-sm w-11 h-11 flex items-center justify-center">
+        <span class="font-display text-xl">靜</span>
+      </div>
+      <span class="font-display text-lg tracking-wide">靜域 <span class="text-sm font-normal opacity-60">JingYu</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-2 text-sm font-display">
+      <div class="neu-in px-4 py-2">今日</div>
+      <div class="px-4 py-2 opacity-60">紀錄</div>
+      <div class="px-4 py-2 opacity-60">設定</div>
+    </nav>
+    <div class="neu-out-sm w-11 h-11 flex items-center justify-center text-sm font-display">雅</div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 pb-16 grid md:grid-cols-5 gap-6">
+
+    <!-- Timer card -->
+    <section class="md:col-span-3 neu-out p-8 md:p-10 flex flex-col items-center">
+      <p class="font-display text-sm tracking-[0.3em] opacity-50 mb-6">第 3 輪 · 深度專注</p>
+
+      <div class="relative w-64 h-64 md:w-72 md:h-72 ring-wrap">
+        <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
+          <circle cx="100" cy="100" r="86" stroke="#d7d7dd" stroke-width="14" fill="none"/>
+          <circle cx="100" cy="100" r="86" stroke="#6c7ae0" stroke-width="14" fill="none"
+                  stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="152"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span class="font-display text-5xl tracking-wide">18:42</span>
+          <span class="text-xs mt-2 opacity-50 font-display">剩餘時間</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5 mt-10">
+        <button class="neu-out-sm neu-btn w-14 h-14 flex items-center justify-center text-lg">⏮</button>
+        <button class="neu-out neu-btn w-20 h-20 flex items-center justify-center text-2xl text-[var(--accent)]">⏸</button>
+        <button class="neu-out-sm neu-btn w-14 h-14 flex items-center justify-center text-lg">⏭</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 w-full mt-10">
+        <div class="neu-in px-4 py-3 text-center">
+          <p class="font-display text-xl">25<span class="text-xs opacity-50">分</span></p>
+          <p class="text-[11px] opacity-50 mt-1">專注時段</p>
+        </div>
+        <div class="neu-in px-4 py-3 text-center">
+          <p class="font-display text-xl">5<span class="text-xs opacity-50">分</span></p>
+          <p class="text-[11px] opacity-50 mt-1">短休</p>
+        </div>
+        <div class="neu-in px-4 py-3 text-center">
+          <p class="font-display text-xl">4<span class="text-xs opacity-50">輪</span></p>
+          <p class="text-[11px] opacity-50 mt-1">今日目標</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side panel -->
+    <aside class="md:col-span-2 flex flex-col gap-6">
+
+      <div class="neu-out p-6">
+        <p class="font-display text-sm opacity-60 mb-4">本週專注量</p>
+        <div class="flex items-end gap-2 h-24">
+          <div class="neu-in w-full" style="height:40%"></div>
+          <div class="neu-in w-full" style="height:65%"></div>
+          <div class="neu-in w-full" style="height:30%"></div>
+          <div class="neu-in w-full" style="height:80%"></div>
+          <div class="neu-in w-full" style="height:55%"></div>
+          <div class="neu-out-sm w-full" style="height:92%; box-shadow:4px 4px 8px #c6c6cc,-4px -4px 8px #ffffff, inset 0 0 0 2px #6c7ae055;"></div>
+          <div class="neu-in w-full" style="height:20%"></div>
+        </div>
+        <div class="flex justify-between mt-3 text-[11px] opacity-50 font-display">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="text-[var(--accent)]">六</span><span>日</span>
+        </div>
+      </div>
+
+      <div class="neu-out p-6">
+        <p class="font-display text-sm opacity-60 mb-4">待辦專注清單</p>
+        <ul class="space-y-3 text-sm">
+          <li class="neu-in flex items-center justify-between px-4 py-3">
+            <span>整理季度簡報</span>
+            <span class="dot bg-[var(--accent)]"></span>
+          </li>
+          <li class="flex items-center justify-between px-4 py-3 opacity-60">
+            <span class="line-through">回覆客戶信件</span>
+            <span class="dot" style="background:#9c9ca2"></span>
+          </li>
+          <li class="flex items-center justify-between px-4 py-3 opacity-60">
+            <span>閱讀設計規範文件</span>
+            <span class="dot" style="background:#9c9ca2"></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="neu-out p-6 flex items-center gap-4">
+        <div class="neu-in w-12 h-12 flex items-center justify-center text-xl shrink-0">🎧</div>
+        <div class="flex-1">
+          <p class="text-sm font-display">白噪音 · 雨聲森林</p>
+          <p class="text-[11px] opacity-50">背景音播放中</p>
+        </div>
+        <div class="neu-out-sm w-9 h-9 flex items-center justify-center text-sm">▮▮</div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-6 pb-10 text-center text-xs opacity-40 font-display">
+    靜域 JingYu · 讓每一次專注，都有柔軟的落點
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!-- style #53 Bento Grids -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>錢景 QianJing · 個人財務總覽</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC','Figtree',sans-serif; background:#f3f1ec; color:#20201c; }
+  .font-head{ font-family:'Figtree','Noto Sans TC',sans-serif; }
+  .bento{ background:#fff; border-radius:24px; border:1px solid #e7e4db; }
+  .accent{ background:#1f3a2e; color:#f3f1ec; }
+  .mint{ background:#d9ece2; }
+  .sand{ background:#f1e6d2; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <header class="max-w-6xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl accent flex items-center justify-center font-head font-bold text-sm">錢</div>
+      <span class="font-head font-bold text-lg">錢景 <span class="text-sm font-normal text-gray-500">QianJing</span></span>
+    </div>
+    <div class="flex items-center gap-3 font-head text-sm text-gray-500">
+      <span>12 月總覽</span>
+      <div class="w-9 h-9 rounded-full bg-gray-200"></div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pb-14">
+    <div class="grid grid-cols-6 gap-5 auto-rows-[110px]">
+
+      <!-- Net worth big -->
+      <div class="bento accent col-span-6 md:col-span-3 row-span-2 p-7 flex flex-col justify-between">
+        <div>
+          <p class="font-head text-sm opacity-70">總資產淨值</p>
+          <p class="font-head font-extrabold text-4xl md:text-5xl mt-3">NT$ 1,284,320</p>
+        </div>
+        <div class="flex items-center gap-2 font-head text-sm">
+          <span class="bg-white/15 px-3 py-1 rounded-full">▲ 本月 +4.6%</span>
+          <span class="opacity-60">較上月成長</span>
+        </div>
+      </div>
+
+      <!-- Spending ring -->
+      <div class="bento mint col-span-6 md:col-span-2 row-span-2 p-6 flex flex-col items-center justify-center">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 -rotate-90">
+          <circle cx="60" cy="60" r="50" stroke="#bcd8c9" stroke-width="12" fill="none"/>
+          <circle cx="60" cy="60" r="50" stroke="#1f3a2e" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="98"/>
+        </svg>
+        <p class="font-head font-bold text-xl mt-3">68%</p>
+        <p class="font-head text-xs text-gray-600">本月預算已使用</p>
+      </div>
+
+      <!-- Savings goal -->
+      <div class="bento col-span-6 md:col-span-1 row-span-2 p-5 flex flex-col justify-between">
+        <p class="font-head text-xs text-gray-500">日本旅遊基金</p>
+        <div>
+          <p class="font-head font-bold text-2xl">76%</p>
+          <div class="h-2 rounded-full bg-gray-100 mt-2">
+            <div class="h-2 rounded-full accent" style="width:76%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transactions list -->
+      <div class="bento col-span-6 md:col-span-3 row-span-2 p-6">
+        <p class="font-head font-semibold mb-3">近期交易</p>
+        <div class="space-y-2.5 text-sm">
+          <div class="flex justify-between items-center">
+            <span class="flex items-center gap-2"><span class="w-7 h-7 rounded-full sand flex items-center justify-center text-xs">🍱</span>午餐 · 定食屋</span>
+            <span class="font-head">- NT$ 180</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="flex items-center gap-2"><span class="w-7 h-7 rounded-full mint flex items-center justify-center text-xs">💼</span>薪資入帳</span>
+            <span class="font-head text-[#1f3a2e] font-semibold">+ NT$ 58,000</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="flex items-center gap-2"><span class="w-7 h-7 rounded-full sand flex items-center justify-center text-xs">🚇</span>捷運儲值</span>
+            <span class="font-head">- NT$ 1,000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category breakdown -->
+      <div class="bento sand col-span-6 md:col-span-2 row-span-2 p-6">
+        <p class="font-head font-semibold mb-4">分類佔比</p>
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 text-xs font-head">
+            <span class="w-16">餐飲</span>
+            <div class="flex-1 h-2.5 bg-white/60 rounded-full"><div class="h-2.5 rounded-full accent" style="width:40%"></div></div>
+            <span>40%</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-head">
+            <span class="w-16">交通</span>
+            <div class="flex-1 h-2.5 bg-white/60 rounded-full"><div class="h-2.5 rounded-full accent" style="width:18%"></div></div>
+            <span>18%</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-head">
+            <span class="w-16">居家</span>
+            <div class="flex-1 h-2.5 bg-white/60 rounded-full"><div class="h-2.5 rounded-full accent" style="width:27%"></div></div>
+            <span>27%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick add -->
+      <div class="bento col-span-6 md:col-span-1 row-span-2 p-5 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-gray-50">
+        <span class="text-3xl">＋</span>
+        <p class="font-head text-xs text-gray-500">快速記一筆</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-6 pb-10 text-center font-head text-xs text-gray-400">
+    錢景 QianJing · 把財務攤開來看，心裡就不慌
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!-- style #17 Inclusive Design -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暖心 NuanXin · 社福資源一站通</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Atkinson Hyperlegible','Noto Sans TC',sans-serif; background:#fdfaf3; color:#1a1a1a; }
+  .focus-ring:focus-visible{ outline:4px solid #ff8a00; outline-offset:3px; border-radius:6px; }
+  a, button{ -webkit-tap-highlight-color: transparent; }
+  .skip-link{ position:absolute; left:-999px; top:0; background:#003366; color:#fff; padding:12px 20px; z-index:50; }
+  .skip-link:focus{ left:12px; top:12px; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <a href="#main" class="skip-link font-bold focus-ring">跳至主要內容</a>
+
+  <header class="bg-[#003366] text-white">
+    <div class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between text-sm border-b border-white/20">
+      <p>政府認證社福媒合平台</p>
+      <div class="flex items-center gap-4">
+        <button class="focus-ring underline decoration-2 underline-offset-4">文字放大 A+</button>
+        <button class="focus-ring underline decoration-2 underline-offset-4">高對比模式</button>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-[#ff8a00] flex items-center justify-center text-2xl font-black text-[#003366]">暖</div>
+        <span class="text-2xl font-bold">暖心 NuanXin</span>
+      </div>
+      <nav class="hidden md:flex gap-8 text-lg font-bold">
+        <a href="#" class="focus-ring underline decoration-4 decoration-[#ff8a00] underline-offset-8">找資源</a>
+        <a href="#" class="focus-ring hover:underline">申請補助</a>
+        <a href="#" class="focus-ring hover:underline">聯絡我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="max-w-5xl mx-auto px-6 py-10">
+
+    <section class="bg-white border-4 border-[#003366] rounded-2xl p-8 md:p-10">
+      <h1 class="text-3xl md:text-4xl font-bold leading-snug mb-4">找到適合您的社福資源，<br class="hidden md:block">三步驟，不用懂術語。</h1>
+      <p class="text-lg mb-6 max-w-2xl">我們用清楚的大字與簡單的問答，陪您找到長照、育兒、身心障礙、急難救助等資源。全程可用螢幕報讀軟體操作。</p>
+      <div class="flex flex-wrap gap-4">
+        <button class="focus-ring bg-[#d32f2f] text-white text-lg font-bold px-8 py-4 rounded-xl hover:bg-[#b71c1c]">立即開始評估</button>
+        <button class="focus-ring bg-white text-[#003366] text-lg font-bold px-8 py-4 rounded-xl border-4 border-[#003366] hover:bg-[#eef3f8]">打電話給真人客服</button>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl font-bold mb-5">依身份找資源</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <button class="focus-ring text-left bg-white border-4 border-[#0066cc] rounded-2xl p-6 hover:bg-[#eef6ff]">
+          <span class="text-4xl block mb-3" aria-hidden="true">👵</span>
+          <span class="text-xl font-bold block mb-1">長者與家屬</span>
+          <span class="text-base">長照 2.0、居家服務、送餐</span>
+        </button>
+        <button class="focus-ring text-left bg-white border-4 border-[#0066cc] rounded-2xl p-6 hover:bg-[#eef6ff]">
+          <span class="text-4xl block mb-3" aria-hidden="true">♿</span>
+          <span class="text-xl font-bold block mb-1">身心障礙朋友</span>
+          <span class="text-base">輔具補助、無障礙交通</span>
+        </button>
+        <button class="focus-ring text-left bg-white border-4 border-[#0066cc] rounded-2xl p-6 hover:bg-[#eef6ff]">
+          <span class="text-4xl block mb-3" aria-hidden="true">👶</span>
+          <span class="text-xl font-bold block mb-1">育兒家庭</span>
+          <span class="text-base">托育補助、親子館資訊</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="mt-10 bg-[#eef3f8] border-4 border-[#003366] rounded-2xl p-8">
+      <h2 class="text-2xl font-bold mb-5">目前申請進度</h2>
+      <ul class="space-y-4">
+        <li class="flex items-center gap-4 bg-white rounded-xl p-4 border-2 border-[#1b5e20]">
+          <span class="w-10 h-10 rounded-full bg-[#1b5e20] text-white flex items-center justify-center text-xl font-bold shrink-0" aria-hidden="true">✓</span>
+          <div>
+            <p class="text-lg font-bold">居家照顧服務申請</p>
+            <p class="text-base">狀態：審核通過，社工將於三日內聯繫您</p>
+          </div>
+        </li>
+        <li class="flex items-center gap-4 bg-white rounded-xl p-4 border-2 border-[#d32f2f]">
+          <span class="w-10 h-10 rounded-full bg-[#d32f2f] text-white flex items-center justify-center text-xl font-bold shrink-0" aria-hidden="true">!</span>
+          <div>
+            <p class="text-lg font-bold">輔具購置補助</p>
+            <p class="text-base">狀態：需要補件，請上傳診斷證明書</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#003366] text-white mt-12">
+    <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between gap-4 text-base">
+      <p>24 小時社福諮詢專線：1957（免付費）</p>
+      <p>本站符合 WCAG 2.1 AA 無障礙規範</p>
+    </div>
+  </footer>
+
+</body>
+</html>

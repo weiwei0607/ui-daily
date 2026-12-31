@@ -1,0 +1,129 @@
+<!-- style #35 User Behavior -->
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>路徑眼 PathLens · 使用者行為分析</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Noto Sans TC','Manrope',sans-serif; background:#f6f7fb; color:#1c1f2a; }
+  .font-head{ font-family:'Manrope','Noto Sans TC',sans-serif; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .card{ background:#fff; border:1px solid #e7e9f2; border-radius:14px; }
+  .up{ color:#10b981; } .down{ color:#ef4444; }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <div class="flex">
+    <aside class="w-56 shrink-0 hidden lg:flex flex-col border-r border-[#e7e9f2] min-h-screen bg-white px-5 py-6">
+      <div class="flex items-center gap-2 mb-8">
+        <div class="w-8 h-8 rounded-lg bg-[#1c1f2a] text-white flex items-center justify-center font-head font-bold text-sm">路</div>
+        <span class="font-head font-bold">路徑眼</span>
+      </div>
+      <nav class="flex flex-col gap-1 text-sm font-head text-gray-500">
+        <span class="px-3 py-2 rounded-lg bg-[#eef0fb] text-[#4338ca] font-semibold">行為總覽</span>
+        <span class="px-3 py-2 rounded-lg hover:bg-gray-50">轉換漏斗</span>
+        <span class="px-3 py-2 rounded-lg hover:bg-gray-50">路徑分析</span>
+        <span class="px-3 py-2 rounded-lg hover:bg-gray-50">留存曲線</span>
+        <span class="px-3 py-2 rounded-lg hover:bg-gray-50">分眾比較</span>
+      </nav>
+      <div class="mt-auto text-xs text-gray-400 mono">v2.4.1 · 追蹤中</div>
+    </aside>
+
+    <main class="flex-1 px-6 lg:px-10 py-8 max-w-6xl">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="font-head font-bold text-2xl">行為總覽</h1>
+          <p class="text-sm text-gray-500 mt-1">追蹤站台「記帳喵」近 30 天的使用者旅程</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="mono text-xs bg-white border border-[#e7e9f2] px-3 py-2 rounded-lg">近 30 天</span>
+          <span class="mono text-xs bg-[#1c1f2a] text-white px-3 py-2 rounded-lg">匯出報告</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-4 mb-8">
+        <div class="card p-5">
+          <p class="text-xs text-gray-500 font-head">活躍使用者</p>
+          <p class="font-head font-bold text-2xl mt-2 mono">48,210</p>
+          <p class="text-xs up mt-1 mono">▲ 12.4%</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-gray-500 font-head">首次完成記帳率</p>
+          <p class="font-head font-bold text-2xl mt-2 mono">63.8%</p>
+          <p class="text-xs up mt-1 mono">▲ 3.1%</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-gray-500 font-head">次日留存</p>
+          <p class="font-head font-bold text-2xl mt-2 mono">41.2%</p>
+          <p class="text-xs down mt-1 mono">▼ 1.6%</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs text-gray-500 font-head">平均停留時間</p>
+          <p class="font-head font-bold text-2xl mt-2 mono">6分42秒</p>
+          <p class="text-xs up mt-1 mono">▲ 0.8%</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+
+        <!-- Funnel -->
+        <div class="card p-6 md:col-span-2">
+          <p class="font-head font-semibold mb-5">新手引導轉換漏斗</p>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-head mb-1"><span>開啟 App</span><span class="mono">100% · 48,210</span></div>
+              <div class="h-7 rounded-md bg-[#4338ca]" style="width:100%"></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-head mb-1"><span>完成註冊</span><span class="mono">78% · 37,604</span></div>
+              <div class="h-7 rounded-md bg-[#4f46e5]" style="width:78%"></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-head mb-1"><span>連結銀行帳戶</span><span class="mono">52% · 25,069</span></div>
+              <div class="h-7 rounded-md bg-[#6366f1]" style="width:52%"></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-head mb-1 text-red-500"><span>建立第一筆記帳 ⚠ 流失最大</span><span class="mono">24% · 11,570</span></div>
+              <div class="h-7 rounded-md bg-[#a5b4fc]" style="width:24%"></div>
+            </div>
+          </div>
+          <p class="text-xs text-gray-500 mt-4">在「連結銀行帳戶」到「建立第一筆記帳」之間流失 28 個百分點，建議於此步驟加入快速範例帳目。</p>
+        </div>
+
+        <!-- Retention curve -->
+        <div class="card p-6">
+          <p class="font-head font-semibold mb-4">7 日留存曲線</p>
+          <svg viewBox="0 0 220 110" class="w-full h-28">
+            <polyline points="0,20 30,45 60,60 90,68 120,74 150,78 180,81 210,83" fill="none" stroke="#4338ca" stroke-width="3"/>
+            <polyline points="0,20 30,55 60,75 90,86 120,93 150,97 180,99 210,100" fill="none" stroke="#c7cbf0" stroke-width="3" stroke-dasharray="4 4"/>
+          </svg>
+          <div class="flex justify-between text-[10px] text-gray-400 mono mt-1">
+            <span>D0</span><span>D1</span><span>D2</span><span>D3</span><span>D4</span><span>D5</span><span>D6</span><span>D7</span>
+          </div>
+          <div class="flex items-center gap-4 mt-4 text-xs font-head">
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-[#4338ca] inline-block"></span>有加入提醒</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-[#c7cbf0] inline-block"></span>未加入提醒</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6 mt-5">
+        <p class="font-head font-semibold mb-4">熱門使用者路徑 Top 5</p>
+        <div class="grid md:grid-cols-5 gap-3 text-xs text-center font-head">
+          <div class="flex items-center gap-1 flex-wrap justify-center">首頁<span>→</span>記帳<span>→</span>統計</div>
+          <div class="flex items-center gap-1 flex-wrap justify-center">首頁<span>→</span>記帳<span>→</span>離開</div>
+          <div class="flex items-center gap-1 flex-wrap justify-center">通知<span>→</span>記帳<span>→</span>首頁</div>
+          <div class="flex items-center gap-1 flex-wrap justify-center">首頁<span>→</span>統計<span>→</span>匯出</div>
+          <div class="flex items-center gap-1 flex-wrap justify-center">首頁<span>→</span>設定<span>→</span>離開</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
