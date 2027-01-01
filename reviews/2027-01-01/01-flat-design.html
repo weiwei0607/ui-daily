@@ -1,0 +1,152 @@
+<!-- style #12 Flat Design 2.0 -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色票 ColorTag — 團隊配色管理工具</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#3498db; --red:#e74c3c; --green:#27ae60; --orange:#f39c12; --ink:#2c3e50;
+  }
+  body{font-family:'Plus Jakarta Sans','Noto Sans TC',sans-serif;}
+  .font-display{font-family:'Plus Jakarta Sans','Noto Sans TC',sans-serif;}
+  .flat-shadow{box-shadow:0 4px 0 rgba(0,0,0,0.08);}
+  .flat-card{transition:transform .15s ease, box-shadow .15s ease;}
+  .flat-card:hover{transform:translateY(-4px);}
+  .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:999px;font-weight:600;font-size:.8rem;}
+</style>
+</head>
+<body class="bg-[#fafbfc] text-[#2c3e50]">
+
+<nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-6">
+  <div class="flex items-center gap-2 font-display font-extrabold text-xl">
+    <span class="w-8 h-8 rounded-lg bg-[#3498db] inline-flex items-center justify-center text-white">🎨</span>
+    色票 <span class="text-[#3498db]">ColorTag</span>
+  </div>
+  <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-[#2c3e50]/70">
+    <a href="#features" class="hover:text-[#3498db] transition">功能</a>
+    <a href="#workflow" class="hover:text-[#3498db] transition">流程</a>
+    <a href="#pricing" class="hover:text-[#3498db] transition">方案</a>
+  </div>
+  <button class="bg-[#2c3e50] text-white px-5 py-2.5 rounded-xl font-bold text-sm flat-shadow hover:translate-y-[-2px] transition">免費開始</button>
+</nav>
+
+<header class="max-w-6xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-2 gap-12 items-center">
+  <div>
+    <span class="chip bg-[#3498db]/10 text-[#3498db]">設計團隊必備工具</span>
+    <h1 class="font-display font-extrabold text-5xl md:text-6xl leading-tight mt-5">
+      讓整個團隊<br>用<span class="text-[#e74c3c]">同一套</span>色彩說話
+    </h1>
+    <p class="mt-6 text-lg text-[#2c3e50]/70 leading-relaxed">
+      色票 ColorTag 幫你的品牌色、UI 色票與設計系統集中管理，一鍵同步到 Figma、程式碼與簡報，不再有「到底是哪個藍色」的爭論。
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <button class="bg-[#3498db] text-white px-7 py-3.5 rounded-xl font-bold flat-shadow hover:translate-y-[-2px] transition">建立我的色票庫</button>
+      <button class="bg-white border-2 border-[#2c3e50]/10 px-7 py-3.5 rounded-xl font-bold hover:border-[#2c3e50]/30 transition">看範例色票 →</button>
+    </div>
+    <div class="mt-10 flex items-center gap-6 text-sm text-[#2c3e50]/60 font-medium">
+      <span>✓ 免信用卡</span><span>✓ 支援 Figma 外掛</span><span>✓ 5 分鐘上手</span>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="absolute -top-6 -left-6 w-24 h-24 rounded-full bg-[#f39c12]/20"></div>
+    <div class="absolute -bottom-8 -right-4 w-32 h-32 rounded-3xl bg-[#27ae60]/15 rotate-6"></div>
+    <div class="relative bg-white rounded-3xl p-6 flat-shadow border border-black/5">
+      <p class="font-display font-bold mb-4">品牌主色票 · 夏季系列</p>
+      <div class="grid grid-cols-4 gap-3">
+        <div class="h-20 rounded-xl bg-[#3498db] flat-card cursor-pointer flex items-end p-2"><span class="text-white text-xs font-mono">#3498DB</span></div>
+        <div class="h-20 rounded-xl bg-[#e74c3c] flat-card cursor-pointer flex items-end p-2"><span class="text-white text-xs font-mono">#E74C3C</span></div>
+        <div class="h-20 rounded-xl bg-[#27ae60] flat-card cursor-pointer flex items-end p-2"><span class="text-white text-xs font-mono">#27AE60</span></div>
+        <div class="h-20 rounded-xl bg-[#f39c12] flat-card cursor-pointer flex items-end p-2"><span class="text-white text-xs font-mono">#F39C12</span></div>
+      </div>
+      <div class="mt-5 flex items-center justify-between text-sm">
+        <span class="text-[#2c3e50]/60">12 人正在使用這份色票</span>
+        <span class="chip bg-[#27ae60]/10 text-[#27ae60]">已同步 Figma</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features" class="bg-white py-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="font-display font-extrabold text-4xl text-center">三個功能，解決設計系統最煩的事</h2>
+    <div class="mt-14 grid md:grid-cols-3 gap-8">
+      <div class="flat-card bg-[#fafbfc] rounded-2xl p-8 border border-black/5">
+        <div class="w-14 h-14 rounded-2xl bg-[#3498db] flex items-center justify-center text-2xl mb-5">🧩</div>
+        <h3 class="font-display font-bold text-xl mb-2">一鍵匯出到任何平台</h3>
+        <p class="text-[#2c3e50]/70 leading-relaxed">支援 CSS 變數、Tailwind config、Figma Variables、Swift/Android 格式，設計改色全團隊同步更新。</p>
+      </div>
+      <div class="flat-card bg-[#fafbfc] rounded-2xl p-8 border border-black/5">
+        <div class="w-14 h-14 rounded-2xl bg-[#e74c3c] flex items-center justify-center text-2xl mb-5">♿️</div>
+        <h3 class="font-display font-bold text-xl mb-2">自動對比度檢查</h3>
+        <p class="text-[#2c3e50]/70 leading-relaxed">新增色票時即時檢查 WCAG 對比，低於 AA 標準會直接標紅提醒，避免上線後才被抓包。</p>
+      </div>
+      <div class="flat-card bg-[#fafbfc] rounded-2xl p-8 border border-black/5">
+        <div class="w-14 h-14 rounded-2xl bg-[#27ae60] flex items-center justify-center text-2xl mb-5">📝</div>
+        <h3 class="font-display font-bold text-xl mb-2">版本紀錄與註解</h3>
+        <p class="text-[#2c3e50]/70 leading-relaxed">每次改動都留存歷史版本，可留言討論「這個橘色是不是太亮」，設計決策有脈絡可查。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow" class="py-20 max-w-6xl mx-auto px-6">
+  <h2 class="font-display font-extrabold text-4xl text-center mb-14">三步驟，建立你的色彩系統</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-full bg-[#f39c12] text-white font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-5">1</div>
+      <h3 class="font-display font-bold text-lg mb-2">匯入現有色票</h3>
+      <p class="text-[#2c3e50]/70">貼上 Hex 碼或直接從 Figma 匯入，系統自動整理分類。</p>
+    </div>
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-full bg-[#3498db] text-white font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-5">2</div>
+      <h3 class="font-display font-bold text-lg mb-2">邀請團隊協作</h3>
+      <p class="text-[#2c3e50]/70">設計師、工程師、PM 都能加入同一個工作區即時檢視。</p>
+    </div>
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-full bg-[#27ae60] text-white font-display font-extrabold text-2xl flex items-center justify-center mx-auto mb-5">3</div>
+      <h3 class="font-display font-bold text-lg mb-2">發布到正式環境</h3>
+      <p class="text-[#2c3e50]/70">一鍵產生程式碼片段，貼進專案即完成色彩更新。</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="bg-[#2c3e50] py-20">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <h2 class="font-display font-extrabold text-4xl text-white">免費開始，團隊成長再升級</h2>
+    <p class="mt-4 text-white/70 text-lg">個人與小團隊永久免費，進階協作功能每人每月 NT$150 起。</p>
+    <div class="mt-10 grid md:grid-cols-2 gap-6 text-left">
+      <div class="bg-white rounded-2xl p-8">
+        <h3 class="font-display font-bold text-xl mb-1">個人版</h3>
+        <p class="text-3xl font-display font-extrabold mb-4">NT$0<span class="text-base font-medium text-[#2c3e50]/50">/月</span></p>
+        <ul class="space-y-2 text-[#2c3e50]/70 text-sm">
+          <li>✓ 最多 3 組色票庫</li>
+          <li>✓ Figma 外掛同步</li>
+          <li>✓ 對比度檢查</li>
+        </ul>
+      </div>
+      <div class="bg-[#3498db] rounded-2xl p-8 text-white">
+        <h3 class="font-display font-bold text-xl mb-1">團隊版</h3>
+        <p class="text-3xl font-display font-extrabold mb-4">NT$150<span class="text-base font-medium text-white/70">/人/月</span></p>
+        <ul class="space-y-2 text-white/90 text-sm">
+          <li>✓ 無限色票庫</li>
+          <li>✓ 版本紀錄與留言</li>
+          <li>✓ 多平台匯出</li>
+        </ul>
+      </div>
+    </div>
+    <button class="mt-10 bg-[#f39c12] text-white px-10 py-4 rounded-xl font-display font-bold text-lg flat-shadow hover:translate-y-[-2px] transition">立即免費建立色票庫</button>
+  </div>
+</section>
+
+<footer class="py-10 text-center text-[#2c3e50]/50 text-sm">
+  © 2027 色票 ColorTag · 讓設計系統不再各說各話
+</footer>
+
+</body>
+</html>

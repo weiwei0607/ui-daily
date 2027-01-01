@@ -1,0 +1,153 @@
+<!-- style #36 Financial Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>帳目鷹眼 LedgerHawk — 中小企業財務後台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Manrope','Noto Sans TC',sans-serif; background:#0b0f14; color:#e2e8f0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .card{background:#11161d; border:1px solid rgba(255,255,255,.06);}
+  .up{color:#10b981;} .down{color:#f43f5e;}
+  .bar{transition:height .6s ease;}
+  table tr:hover{background:rgba(255,255,255,.03);}
+  ::-webkit-scrollbar{height:6px;width:6px;} ::-webkit-scrollbar-thumb{background:#334155;border-radius:3px;}
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex">
+  <aside class="w-60 min-h-screen border-r border-white/5 p-6 hidden md:block">
+    <div class="font-extrabold text-lg flex items-center gap-2 mb-10">
+      <span class="text-xl">🦅</span> 帳目鷹眼
+    </div>
+    <nav class="space-y-1 text-sm">
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 text-white font-semibold" href="#">📊 總覽</a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:bg-white/5 hover:text-white transition" href="#">💸 支出分析</a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:bg-white/5 hover:text-white transition" href="#">📈 現金流</a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:bg-white/5 hover:text-white transition" href="#">🧾 發票管理</a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:bg-white/5 hover:text-white transition" href="#">⚙️ 設定</a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-6 md:p-10 max-w-6xl">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-2xl font-extrabold">財務總覽</h1>
+        <p class="text-white/40 text-sm mt-1">2027年1月1日 · 即時更新</p>
+      </div>
+      <button class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-4 py-2 rounded-lg text-sm font-semibold">匯出月報表</button>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-4 mb-8">
+      <div class="card rounded-xl p-5">
+        <p class="text-white/40 text-xs font-semibold">本月營收</p>
+        <p class="mono text-2xl font-bold mt-2">NT$ 1,842,300</p>
+        <p class="up text-sm mt-1 font-semibold">▲ 12.4% 較上月</p>
+      </div>
+      <div class="card rounded-xl p-5">
+        <p class="text-white/40 text-xs font-semibold">本月支出</p>
+        <p class="mono text-2xl font-bold mt-2">NT$ 986,150</p>
+        <p class="down text-sm mt-1 font-semibold">▼ 3.1% 較上月</p>
+      </div>
+      <div class="card rounded-xl p-5">
+        <p class="text-white/40 text-xs font-semibold">淨現金流</p>
+        <p class="mono text-2xl font-bold mt-2 up">NT$ 856,150</p>
+        <p class="up text-sm mt-1 font-semibold">▲ 28.7% 較上月</p>
+      </div>
+      <div class="card rounded-xl p-5">
+        <p class="text-white/40 text-xs font-semibold">未收帳款</p>
+        <p class="mono text-2xl font-bold mt-2 down">NT$ 214,800</p>
+        <p class="text-white/40 text-sm mt-1 font-semibold">7 張逾期發票</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card rounded-xl p-6 md:col-span-2">
+        <div class="flex items-center justify-between mb-6">
+          <p class="font-bold">近 6 個月現金流</p>
+          <span class="text-xs text-white/40 mono">單位：千元</span>
+        </div>
+        <div class="flex items-end gap-4 h-48" id="chart">
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="bar w-full rounded-t-md bg-emerald-500/70" style="height:45%"></div>
+            <span class="text-xs text-white/40 mono">8月</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="bar w-full rounded-t-md bg-emerald-500/70" style="height:55%"></div>
+            <span class="text-xs text-white/40 mono">9月</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="bar w-full rounded-t-md bg-rose-500/70" style="height:30%"></div>
+            <span class="text-xs text-white/40 mono">10月</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="bar w-full rounded-t-md bg-emerald-500/70" style="height:62%"></div>
+            <span class="text-xs text-white/40 mono">11月</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="bar w-full rounded-t-md bg-emerald-500/70" style="height:70%"></div>
+            <span class="text-xs text-white/40 mono">12月</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-2">
+            <div class="bar w-full rounded-t-md bg-emerald-400" style="height:0%" id="janBar"></div>
+            <span class="text-xs text-white/40 mono">1月</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card rounded-xl p-6">
+        <p class="font-bold mb-5">支出分類佔比</p>
+        <div class="space-y-3 text-sm">
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-white/60">人事薪資</span><span class="mono">48%</span></div>
+            <div class="h-2 rounded-full bg-white/5"><div class="h-2 rounded-full bg-sky-400" style="width:48%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-white/60">雲端與軟體</span><span class="mono">22%</span></div>
+            <div class="h-2 rounded-full bg-white/5"><div class="h-2 rounded-full bg-violet-400" style="width:22%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-white/60">行銷推廣</span><span class="mono">17%</span></div>
+            <div class="h-2 rounded-full bg-white/5"><div class="h-2 rounded-full bg-amber-400" style="width:17%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-white/60">辦公營運</span><span class="mono">13%</span></div>
+            <div class="h-2 rounded-full bg-white/5"><div class="h-2 rounded-full bg-rose-400" style="width:13%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rounded-xl p-6 mt-6 overflow-x-auto">
+      <p class="font-bold mb-4">最近交易紀錄</p>
+      <table class="w-full text-sm">
+        <thead class="text-white/40 text-xs uppercase">
+          <tr class="text-left">
+            <th class="py-2 font-semibold">日期</th>
+            <th class="py-2 font-semibold">項目</th>
+            <th class="py-2 font-semibold">類別</th>
+            <th class="py-2 font-semibold text-right">金額</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5">
+          <tr><td class="py-3 mono text-white/60">01/01</td><td class="py-3">雲端平台年繳續約 — 捷運科技</td><td class="py-3 text-white/50">雲端與軟體</td><td class="py-3 text-right mono down">-NT$ 86,400</td></tr>
+          <tr><td class="py-3 mono text-white/60">12/31</td><td class="py-3">客戶尾款入帳 — 晴川顧問</td><td class="py-3 text-white/50">營收</td><td class="py-3 text-right mono up">+NT$ 320,000</td></tr>
+          <tr><td class="py-3 mono text-white/60">12/30</td><td class="py-3">員工 12 月薪資發放</td><td class="py-3 text-white/50">人事薪資</td><td class="py-3 text-right mono down">-NT$ 472,000</td></tr>
+          <tr><td class="py-3 mono text-white/60">12/28</td><td class="py-3">社群廣告投放 — 12月檔期</td><td class="py-3 text-white/50">行銷推廣</td><td class="py-3 text-right mono down">-NT$ 54,200</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+setTimeout(()=>{ document.getElementById('janBar').style.height = '58%'; }, 300);
+</script>
+
+</body>
+</html>

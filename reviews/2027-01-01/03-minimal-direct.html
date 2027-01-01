@@ -1,0 +1,82 @@
+<!-- style #23 Minimal & Direct -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一頁 YiYe — 每天只記三件事</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Work Sans','Noto Sans TC',sans-serif; background:#f7f5f0;}
+  .font-display{font-family:'Work Sans','Noto Sans TC',sans-serif;}
+  .noise{
+    position:fixed; inset:0; pointer-events:none; opacity:.05; z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .check-box{transition:all .2s ease;}
+  .check-box.done{background:#1a1a1a; border-color:#1a1a1a;}
+  .check-box.done svg{display:block;}
+</style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-6 py-16 text-[#1a1a1a] relative">
+<div class="noise"></div>
+
+<main class="relative z-10 w-full max-w-xl">
+  <p class="text-sm font-semibold tracking-[0.3em] uppercase text-[#1a1a1a]/40">一頁 · YiYe</p>
+  <h1 class="font-display font-bold text-5xl md:text-6xl leading-[1.1] mt-6">
+    每天，<br>只需要記三件事。
+  </h1>
+  <p class="mt-6 text-lg text-[#1a1a1a]/60 leading-relaxed max-w-md">
+    待辦清單工具已經太多功能、太多分類、太多通知。一頁刻意只做一件事：每天早上問你「今天最重要的三件事是什麼」，然後閉嘴讓你去做。
+  </p>
+
+  <div class="mt-10 bg-white border border-black/10 rounded-2xl p-6">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[#1a1a1a]/40 mb-4">今天 · 1月1日</p>
+    <div class="space-y-3" id="todoList">
+      <label class="flex items-center gap-4 cursor-pointer group">
+        <span class="check-box w-6 h-6 rounded-md border-2 border-[#1a1a1a]/30 flex items-center justify-center flex-shrink-0">
+          <svg class="hidden w-3.5 h-3.5 text-white" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="text-lg group-[:has(.done)]:line-through group-[:has(.done)]:text-[#1a1a1a]/40">寄出年度提案給客戶</span>
+      </label>
+      <label class="flex items-center gap-4 cursor-pointer group">
+        <span class="check-box w-6 h-6 rounded-md border-2 border-[#1a1a1a]/30 flex items-center justify-center flex-shrink-0">
+          <svg class="hidden w-3.5 h-3.5 text-white" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="text-lg group-[:has(.done)]:line-through group-[:has(.done)]:text-[#1a1a1a]/40">約下週的健康檢查</span>
+      </label>
+      <label class="flex items-center gap-4 cursor-pointer group">
+        <span class="check-box w-6 h-6 rounded-md border-2 border-[#1a1a1a]/30 flex items-center justify-center flex-shrink-0">
+          <svg class="hidden w-3.5 h-3.5 text-white" viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="text-lg group-[:has(.done)]:line-through group-[:has(.done)]:text-[#1a1a1a]/40">讀完那本放了三週的書</span>
+      </label>
+    </div>
+    <p class="mt-5 text-sm text-[#1a1a1a]/40" id="doneCount">0 / 3 完成 · 想不到第四件？很好，就是不該有第四件。</p>
+  </div>
+
+  <div class="mt-10 flex items-center gap-4">
+    <button class="bg-[#1a1a1a] text-white px-7 py-3.5 rounded-full font-semibold hover:bg-[#1a1a1a]/85 transition">免費試用一頁</button>
+    <a href="#" class="text-sm font-semibold underline underline-offset-4 text-[#1a1a1a]/60 hover:text-[#1a1a1a]">為什麼只能三件？ →</a>
+  </div>
+
+  <p class="mt-16 text-xs text-[#1a1a1a]/35">沒有多餘畫面，沒有待辦分類，沒有推播通知轟炸。一頁，就只有這一頁。</p>
+</main>
+
+<script>
+document.querySelectorAll('.check-box').forEach(box=>{
+  box.addEventListener('click', ()=>{
+    box.classList.toggle('done');
+    const svg = box.querySelector('svg');
+    svg.classList.toggle('hidden');
+    const done = document.querySelectorAll('.check-box.done').length;
+    document.getElementById('doneCount').textContent =
+      done + ' / 3 完成' + (done === 3 ? ' · 收工，去過你的一天吧。' : ' · 想不到第四件？很好，就是不該有第四件。');
+  });
+});
+</script>
+
+</body>
+</html>

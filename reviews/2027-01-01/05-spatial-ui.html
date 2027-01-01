@@ -1,0 +1,110 @@
+<!-- style #55 Spatial UI -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浮境 FloatSpace — 空間筆記與白板</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{
+    font-family:'Noto Sans TC','Comfortaa',sans-serif;
+    background:radial-gradient(circle at 20% 20%, #3b2f63 0%, #151025 45%, #0a0815 100%);
+    min-height:100vh; color:#f1eef9; overflow-x:hidden;
+  }
+  .font-display{font-family:'Zen Maru Gothic','Comfortaa',sans-serif;}
+  .scene{ perspective:1400px; }
+  .pane{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:0 25px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.15);
+    transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s ease;
+  }
+  .pane:hover{ box-shadow:0 35px 80px rgba(124,58,237,0.35), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .layer-1{ transform: rotateY(8deg) rotateX(4deg) translateZ(0px); }
+  .layer-2{ transform: rotateY(-6deg) rotateX(2deg) translateZ(40px); }
+  .layer-3{ transform: rotateY(2deg) rotateX(-3deg) translateZ(80px); }
+  .float{ animation:floaty 6s ease-in-out infinite; }
+  .float-delay{ animation-delay:1.5s; }
+  @keyframes floaty{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+  .glow-orb{ filter:blur(70px); }
+</style>
+</head>
+<body>
+
+<div class="fixed top-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-violet-500/30 glow-orb pointer-events-none"></div>
+<div class="fixed bottom-[-10%] right-[-5%] w-[350px] h-[350px] rounded-full bg-fuchsia-400/20 glow-orb pointer-events-none"></div>
+
+<nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-8 relative z-10">
+  <div class="font-display font-bold text-xl flex items-center gap-2">
+    <span class="text-2xl">◈</span> 浮境 <span class="text-violet-300">FloatSpace</span>
+  </div>
+  <button class="pane px-5 py-2.5 rounded-full font-display font-bold text-sm">立即體驗</button>
+</nav>
+
+<header class="max-w-5xl mx-auto px-6 pt-10 pb-28 text-center relative z-10">
+  <h1 class="font-display font-bold text-4xl md:text-6xl leading-tight">
+    把思緒<br>攤開在<span class="text-violet-300">空間</span>裡
+  </h1>
+  <p class="mt-6 text-lg text-white/60 max-w-xl mx-auto leading-relaxed">
+    浮境是為空間運算打造的筆記白板，每張卡片都是一片懸浮的玻璃，靠近時自然聚焦、遠離時輕輕退景，像在整理一間有深度的房間。
+  </p>
+</header>
+
+<section class="scene max-w-5xl mx-auto px-6 pb-32 relative z-10">
+  <div class="relative h-[420px] flex items-center justify-center">
+    <div class="pane layer-1 float absolute w-64 h-44 rounded-3xl p-5 left-[2%] top-[10%]">
+      <p class="font-display font-bold text-sm text-violet-200">專案藍圖</p>
+      <p class="mt-3 text-sm text-white/70 leading-relaxed">2027 第一季品牌重塑時間軸與里程碑</p>
+    </div>
+    <div class="pane layer-3 float float-delay absolute w-72 h-52 rounded-3xl p-6 z-20">
+      <p class="font-display font-bold text-base text-fuchsia-200">靈感牆</p>
+      <p class="mt-3 text-sm text-white/80 leading-relaxed">收集的參考圖片、色彩、字體組合，一眼就能比較。</p>
+      <div class="mt-4 flex gap-2">
+        <span class="w-6 h-6 rounded-lg bg-violet-400"></span>
+        <span class="w-6 h-6 rounded-lg bg-fuchsia-300"></span>
+        <span class="w-6 h-6 rounded-lg bg-indigo-300"></span>
+      </div>
+    </div>
+    <div class="pane layer-2 float absolute w-60 h-40 rounded-3xl p-5 right-[4%] bottom-[6%]">
+      <p class="font-display font-bold text-sm text-indigo-200">會議速記</p>
+      <p class="mt-3 text-sm text-white/70 leading-relaxed">語音轉文字，自動生成待辦卡片</p>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 pb-28 relative z-10">
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="pane rounded-3xl p-7">
+      <div class="w-12 h-12 rounded-2xl bg-violet-400/30 flex items-center justify-center text-2xl mb-4">🪟</div>
+      <h3 class="font-display font-bold text-lg mb-2">真的有「景深」</h3>
+      <p class="text-white/60 text-sm leading-relaxed">卡片依重要程度懸浮在不同層，滑鼠靠近時前景自動放大聚焦。</p>
+    </div>
+    <div class="pane rounded-3xl p-7">
+      <div class="w-12 h-12 rounded-2xl bg-fuchsia-400/30 flex items-center justify-center text-2xl mb-4">✨</div>
+      <h3 class="font-display font-bold text-lg mb-2">手勢直覺操作</h3>
+      <p class="text-white/60 text-sm leading-relaxed">捏合縮放整個空間、輕點展開卡片細節，就像在整理實體桌面。</p>
+    </div>
+    <div class="pane rounded-3xl p-7">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-400/30 flex items-center justify-center text-2xl mb-4">🌐</div>
+      <h3 class="font-display font-bold text-lg mb-2">跨裝置同步空間</h3>
+      <p class="text-white/60 text-sm leading-relaxed">在頭戴裝置整理好的空間佈局，也能在桌機、平板上完整還原。</p>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-3xl mx-auto px-6 pb-28 text-center relative z-10">
+  <div class="pane rounded-3xl p-12">
+    <h2 class="font-display font-bold text-3xl mb-4">讓你的下一個點子，有地方浮起來</h2>
+    <p class="text-white/60 mb-8">免費試用 14 天，不需要頭戴裝置也能體驗空間排列的樂趣。</p>
+    <button class="bg-violet-500 hover:bg-violet-400 transition px-8 py-4 rounded-full font-display font-bold text-lg">開始建立我的第一個空間</button>
+  </div>
+</section>
+
+<footer class="text-center text-white/30 text-sm pb-10 relative z-10">© 2027 浮境 FloatSpace · 在空間裡思考</footer>
+
+</body>
+</html>

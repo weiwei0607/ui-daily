@@ -1,0 +1,101 @@
+<!-- style #42 Organic Biophilic -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>森之形 SenForm — 永續生活選物</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Nunito','Noto Sans TC',sans-serif; background:#f5f1e8; color:#3e4a32;}
+  .serif{font-family:'Cormorant Garamond','Noto Serif TC',serif;}
+  .organic-blob{ border-radius:62% 38% 55% 45% / 48% 52% 48% 52%; }
+  .organic-blob2{ border-radius:42% 58% 39% 61% / 55% 42% 58% 45%; }
+  .leaf-divider{ mask-image:linear-gradient(90deg, transparent, black 15%, black 85%, transparent); }
+  .fade-in{ opacity:0; animation:fadeUp 1s ease forwards; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-8">
+  <div class="serif text-2xl font-semibold italic text-[#3e4a32]">森之形 <span class="not-italic text-base align-middle font-sans font-medium text-[#8fbc8f]">SenForm</span></div>
+  <div class="hidden md:flex gap-8 text-sm font-semibold text-[#3e4a32]/70">
+    <a href="#" class="hover:text-[#3e4a32] transition">選物故事</a>
+    <a href="#" class="hover:text-[#3e4a32] transition">永續承諾</a>
+    <a href="#" class="hover:text-[#3e4a32] transition">合作農場</a>
+  </div>
+  <button class="bg-[#3e4a32] text-[#f5f1e8] px-5 py-2.5 rounded-full text-sm font-semibold">瀏覽選物</button>
+</nav>
+
+<header class="max-w-5xl mx-auto px-6 pt-10 pb-24 text-center relative">
+  <div class="organic-blob absolute -top-10 -left-16 w-56 h-56 bg-[#8fbc8f]/30 -z-10"></div>
+  <div class="organic-blob2 absolute top-20 -right-10 w-40 h-40 bg-[#d9c79e]/40 -z-10"></div>
+  <p class="fade-in text-sm tracking-[0.3em] uppercase text-[#8fbc8f] font-bold">From Soil to Home</p>
+  <h1 class="fade-in serif text-5xl md:text-7xl italic font-medium mt-6 leading-tight" style="animation-delay:.15s">
+    把山林的呼吸<br>帶回你的家
+  </h1>
+  <p class="fade-in mt-6 text-lg text-[#3e4a32]/70 max-w-xl mx-auto leading-relaxed" style="animation-delay:.3s">
+    森之形與台灣 12 個友善農場合作，挑選手工皂、木作器皿與天然染織品，每一件都能找到它來自哪片土地。
+  </p>
+  <div class="fade-in mt-10 flex justify-center gap-4" style="animation-delay:.45s">
+    <button class="bg-[#3e4a32] text-[#f5f1e8] px-8 py-3.5 rounded-full font-semibold">探索本季選物</button>
+    <button class="border-2 border-[#3e4a32]/30 px-8 py-3.5 rounded-full font-semibold hover:border-[#3e4a32] transition">讀我們的理念</button>
+  </div>
+</header>
+
+<section class="max-w-6xl mx-auto px-6 pb-24">
+  <h2 class="serif text-4xl italic text-center mb-14">本季三件慢生活物件</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="group">
+      <div class="organic-blob h-64 bg-gradient-to-br from-[#8fbc8f]/40 to-[#d9c79e]/30 flex items-center justify-center text-6xl">🧺</div>
+      <h3 class="serif text-2xl italic mt-5">苧麻手編提籃</h3>
+      <p class="text-[#3e4a32]/60 mt-2 leading-relaxed">花蓮工藝師以原生苧麻手工編織，一籃需要三天才能完成。</p>
+      <p class="mt-3 font-bold">NT$ 1,680</p>
+    </div>
+    <div class="group">
+      <div class="organic-blob2 h-64 bg-gradient-to-br from-[#d9c79e]/40 to-[#8fbc8f]/30 flex items-center justify-center text-6xl">🫧</div>
+      <h3 class="serif text-2xl italic mt-5">艾草冷製手工皂</h3>
+      <p class="text-[#3e4a32]/60 mt-2 leading-relaxed">使用埔里友善農法艾草與橄欖油冷製熟成六週，不添加化學起泡劑。</p>
+      <p class="mt-3 font-bold">NT$ 320</p>
+    </div>
+    <div class="group">
+      <div class="organic-blob h-64 bg-gradient-to-br from-[#8fbc8f]/40 to-[#d9c79e]/30 flex items-center justify-center text-6xl">🪵</div>
+      <h3 class="serif text-2xl italic mt-5">檜木邊料餐盤</h3>
+      <p class="text-[#3e4a32]/60 mt-2 leading-relaxed">來自家具廠下腳料，每片紋理獨一無二，拒絕浪費珍貴林木。</p>
+      <p class="mt-3 font-bold">NT$ 980</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-[#3e4a32] text-[#f5f1e8] py-24">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <p class="serif text-3xl italic leading-relaxed">
+      「每一件商品背後，都該有一片被好好對待的土地，<br class="hidden md:block">而不只是一張好看的照片。」
+    </p>
+    <p class="mt-6 text-[#f5f1e8]/60 font-semibold tracking-wide">— 森之形 創辦人 林敬安</p>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 py-24">
+  <div class="grid md:grid-cols-2 gap-16 items-center">
+    <div class="organic-blob2 h-80 bg-gradient-to-br from-[#d9c79e]/50 to-[#8fbc8f]/30 flex items-center justify-center text-7xl">🌿</div>
+    <div>
+      <h2 class="serif text-4xl italic mb-6">我們的永續承諾</h2>
+      <ul class="space-y-5 text-[#3e4a32]/75 leading-relaxed">
+        <li class="flex gap-3"><span class="text-[#8fbc8f] text-xl">◦</span>每筆訂單提撥 3% 回饋合作農場友善耕作基金</li>
+        <li class="flex gap-3"><span class="text-[#8fbc8f] text-xl">◦</span>包裝全面使用可回收牛皮紙，不用一次性塑膠膜</li>
+        <li class="flex gap-3"><span class="text-[#8fbc8f] text-xl">◦</span>每件商品頁標示產地與生產者，可追溯來源</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center py-12 text-[#3e4a32]/50 text-sm border-t border-[#3e4a32]/10">
+  © 2027 森之形 SenForm · 把土地的故事，好好帶回家
+</footer>
+
+</body>
+</html>
