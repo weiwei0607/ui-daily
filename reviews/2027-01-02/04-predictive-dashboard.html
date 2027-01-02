@@ -1,0 +1,130 @@
+<!-- style #34 Predictive Dashboard -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>備貨雷達 BeiHuoLeiDa · 需求預測儀表板</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Lexend','Noto Sans TC',sans-serif; background:#0d1117; color:#e6edf3; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .card{ background:#161b22; border:1px solid #21262d; border-radius:16px; }
+  .predicted{ border:1.5px dashed #a855f7; background:repeating-linear-gradient(135deg, rgba(168,85,247,.06) 0 8px, rgba(168,85,247,.02) 8px 16px); }
+  .actual{ border:1.5px solid #3b82f6; background:rgba(59,130,246,.08); }
+  .bar-actual{ background:linear-gradient(180deg,#3b82f6,#2563eb); }
+  .bar-predicted{ background-image: repeating-linear-gradient(135deg, #a855f7 0 6px, #9333ea 6px 12px); opacity:.85; }
+  .legend-dot{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+</style>
+</head>
+<body class="min-h-screen p-5 md:p-8">
+
+<div class="max-w-7xl mx-auto">
+
+  <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-xl md:text-2xl font-bold">備貨雷達</h1>
+      <p class="text-sm text-gray-400 mono">SKU 需求預測 · 更新於 2027-01-02 06:00</p>
+    </div>
+    <div class="flex items-center gap-3 text-xs">
+      <span class="flex items-center gap-1.5"><span class="legend-dot" style="background:#3b82f6"></span>實際銷量</span>
+      <span class="flex items-center gap-1.5"><span class="legend-dot" style="background:repeating-linear-gradient(135deg,#a855f7 0 3px,#9333ea 3px 6px)"></span>預測需求</span>
+      <select class="bg-[#161b22] border border-[#30363d] rounded-lg px-3 py-1.5 text-xs">
+        <option>未來 14 天</option>
+        <option>未來 30 天</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- KPI row: actual (solid) vs predicted (dashed) side by side -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="actual card p-4">
+      <p class="text-xs text-gray-400 mb-1">本週實際出貨</p>
+      <p class="text-2xl font-bold mono">18,420</p>
+      <p class="text-xs text-emerald-400 mono mt-1">↑ 6.2% vs 上週</p>
+    </div>
+    <div class="predicted card p-4">
+      <p class="text-xs text-gray-400 mb-1">下週預測需求</p>
+      <p class="text-2xl font-bold mono text-purple-300">21,900 ± 1,240</p>
+      <p class="text-xs text-purple-300 mono mt-1">信心區間 88%</p>
+    </div>
+    <div class="actual card p-4">
+      <p class="text-xs text-gray-400 mb-1">目前可用庫存</p>
+      <p class="text-2xl font-bold mono">33,150</p>
+      <p class="text-xs text-gray-400 mono mt-1">涵蓋 11.5 天</p>
+    </div>
+    <div class="predicted card p-4">
+      <p class="text-xs text-gray-400 mb-1">預估缺貨日</p>
+      <p class="text-2xl font-bold mono text-amber-300">01-14</p>
+      <p class="text-xs text-amber-300 mono mt-1">需於 01-09 前補貨</p>
+    </div>
+  </section>
+
+  <div class="grid lg:grid-cols-[1fr_320px] gap-6">
+    <!-- main chart: actual vs predicted bars -->
+    <section class="card p-5">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-semibold text-sm">每日銷量：實際 vs 預測</h2>
+        <span class="text-xs text-gray-500 mono">單位：件</span>
+      </div>
+      <div class="flex items-end gap-2 h-56" id="chart"></div>
+      <div class="flex justify-between mt-2 text-[10px] text-gray-500 mono" id="chartLabels"></div>
+    </section>
+
+    <!-- SKU risk list -->
+    <section class="card p-5">
+      <h2 class="font-semibold text-sm mb-4">高風險 SKU</h2>
+      <div class="space-y-3">
+        <div class="predicted rounded-xl p-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-sm font-semibold">保溫瓶・霧灰 500ml</span>
+            <span class="text-xs mono text-purple-300">3 天內缺貨</span>
+          </div>
+          <div class="w-full h-1.5 bg-[#21262d] rounded-full overflow-hidden"><div class="h-full bg-purple-500" style="width:88%"></div></div>
+        </div>
+        <div class="predicted rounded-xl p-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-sm font-semibold">摺疊收納箱・M 號</span>
+            <span class="text-xs mono text-amber-300">6 天內缺貨</span>
+          </div>
+          <div class="w-full h-1.5 bg-[#21262d] rounded-full overflow-hidden"><div class="h-full bg-amber-500" style="width:64%"></div></div>
+        </div>
+        <div class="actual rounded-xl p-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-sm font-semibold">香氛擴香瓶・雪松</span>
+            <span class="text-xs mono text-blue-300">庫存穩定</span>
+          </div>
+          <div class="w-full h-1.5 bg-[#21262d] rounded-full overflow-hidden"><div class="h-full bg-blue-500" style="width:32%"></div></div>
+        </div>
+      </div>
+
+      <h2 class="font-semibold text-sm mt-6 mb-3">模型說明</h2>
+      <p class="text-xs text-gray-400 leading-relaxed">預測採過去 90 天銷售數據＋季節性調整，虛線框代表模型推估值，灰階信心區間隨預測天數拉長而加寬，建議僅作補貨參考，非保證值。</p>
+    </section>
+  </div>
+
+</div>
+
+<script>
+  const days = ['12/27','12/28','12/29','12/30','12/31','01/01','01/02','01/03','01/04','01/05','01/06','01/07','01/08','01/09'];
+  const actualCount = 7;
+  const values = [2100,2350,1980,2600,3100,2800,2950, 3200,3050,3400,3600,3300,3800,4000];
+  const maxV = Math.max(...values);
+  const chart = document.getElementById('chart');
+  const labels = document.getElementById('chartLabels');
+
+  values.forEach((v, i) => {
+    const isPredicted = i >= actualCount;
+    const bar = document.createElement('div');
+    bar.className = 'flex-1 rounded-t-md ' + (isPredicted ? 'bar-predicted' : 'bar-actual');
+    bar.style.height = (v / maxV * 100) + '%';
+    bar.title = days[i] + '：' + v.toLocaleString() + (isPredicted ? '（預測）' : '（實際）');
+    chart.appendChild(bar);
+  });
+
+  labels.innerHTML = days.filter((_, i) => i % 2 === 0).map(d => `<span>${d}</span>`).join('');
+</script>
+</body>
+</html>

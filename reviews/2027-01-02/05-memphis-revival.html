@@ -1,0 +1,108 @@
+<!-- style #44 Memphis Revival -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玩色教室 WanSeJiaoShi · 讓孩子用顏色說故事</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Poppins:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body{ font-family:'Poppins','Noto Sans TC',sans-serif; background:#fef6e4; color:#1a1a1a; overflow-x:hidden; }
+  .display{ font-family:'Unbounded','Noto Sans TC',sans-serif; }
+  .dots{ background-image: radial-gradient(#1a1a1a 2.2px, transparent 2.2px); background-size: 16px 16px; }
+  .zigzag{ background-image: repeating-linear-gradient(45deg, #ff5d5d 0 10px, #ffd23f 10px 20px); }
+  .blob1{ clip-path: polygon(20% 0%, 80% 5%, 100% 40%, 90% 90%, 40% 100%, 0% 70%); }
+  .blob2{ clip-path: polygon(30% 0%, 100% 15%, 85% 100%, 10% 90%, 0% 35%); }
+  .tri{ clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+  .wiggle{ animation: wiggle 3.2s ease-in-out infinite; }
+  @keyframes wiggle{ 0%,100%{ transform:rotate(-4deg);} 50%{ transform:rotate(4deg);} }
+  .bob{ animation: bob 2.6s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+  .spin-slow{ animation: spin 10s linear infinite; }
+  .hard-shadow{ box-shadow: 7px 7px 0 #1a1a1a; border:3px solid #1a1a1a; }
+  .hard-shadow-btn{ box-shadow: 5px 5px 0 #1a1a1a; border:3px solid #1a1a1a; transition: transform .15s, box-shadow .15s; }
+  .hard-shadow-btn:hover{ transform:translate(-2px,-2px); box-shadow: 7px 7px 0 #1a1a1a; }
+  .hard-shadow-btn:active{ transform:translate(3px,3px); box-shadow: 2px 2px 0 #1a1a1a; }
+  .squiggle-underline{ text-decoration: underline wavy #ff5d5d 3px; text-underline-offset:6px; }
+</style>
+</head>
+<body>
+
+<header class="flex items-center justify-between px-6 md:px-10 py-5 relative z-10">
+  <div class="flex items-center gap-2">
+    <div class="w-10 h-10 bg-[#ff5d5d] rounded-full border-3 border-[#1a1a1a] hard-shadow flex items-center justify-center text-lg spin-slow">🎨</div>
+    <span class="display font-bold text-lg">玩色教室</span>
+  </div>
+  <a href="#book" class="hard-shadow-btn bg-[#ffd23f] display text-sm font-bold px-5 py-2.5 rounded-full">立刻報名 ✦</a>
+</header>
+
+<section class="relative px-6 md:px-10 pt-6 pb-20 max-w-6xl mx-auto">
+  <!-- decorative shapes -->
+  <div class="absolute top-10 right-6 md:right-20 w-16 h-16 bg-[#3ec9a7] tri wiggle hidden sm:block"></div>
+  <div class="absolute bottom-10 left-0 w-20 h-20 bg-[#6c5ce7] rounded-full bob hidden sm:block opacity-80"></div>
+  <div class="absolute top-1/3 right-0 w-10 h-10 dots hidden md:block"></div>
+
+  <div class="grid md:grid-cols-2 gap-10 items-center relative">
+    <div>
+      <span class="inline-block bg-[#ff5d5d] text-white display text-xs font-bold px-3 py-1.5 rounded-full border-2 border-[#1a1a1a] mb-5 wiggle">4–9 歲 ｜ 假日創意課</span>
+      <h1 class="display text-4xl md:text-6xl font-black leading-[1.05] mb-5">
+        讓孩子<br>
+        <span class="squiggle-underline">用顏色</span>說故事
+      </h1>
+      <p class="text-base md:text-lg mb-7">不是畫得像不像，而是敢不敢大膽塗。玩色教室用拼貼、壓克力、黏土三種媒材，帶孩子做出「只有他自己做得出來」的作品。</p>
+      <div class="flex flex-wrap gap-4" id="book">
+        <a href="#" class="hard-shadow-btn bg-[#ff5d5d] text-white display font-bold px-7 py-4 rounded-2xl">預約免費體驗課 →</a>
+        <a href="#" class="hard-shadow-btn bg-white display font-bold px-7 py-4 rounded-2xl">看本週作品牆</a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="blob1 bg-[#ffd23f] hard-shadow aspect-square flex items-center justify-center">
+        <div class="blob2 bg-[#3ec9a7] w-2/3 aspect-square flex items-center justify-center text-6xl rotate-6">🖌️</div>
+      </div>
+      <div class="absolute -bottom-4 -left-4 bg-white hard-shadow rounded-2xl px-4 py-3 rotate-[-6deg]">
+        <p class="display text-xs font-bold">本週滿班率</p>
+        <p class="display text-2xl font-black text-[#ff5d5d]">92%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- zigzag divider -->
+<div class="h-5 zigzag border-y-3 border-[#1a1a1a]"></div>
+
+<section class="px-6 md:px-10 py-16 max-w-6xl mx-auto">
+  <h2 class="display text-2xl md:text-3xl font-black text-center mb-10">三種媒材，三種玩法</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="hard-shadow bg-white rounded-3xl p-6 rotate-[-2deg]">
+      <div class="w-14 h-14 bg-[#ff5d5d] rounded-2xl border-3 border-[#1a1a1a] flex items-center justify-center text-2xl mb-4">✂️</div>
+      <h3 class="display font-bold text-lg mb-2">拼貼冒險</h3>
+      <p class="text-sm text-gray-700">用雜誌紙、布料碎片拼出一個故事場景，訓練構圖與色彩搭配直覺。</p>
+    </div>
+    <div class="hard-shadow bg-white rounded-3xl p-6 rotate-[1.5deg]">
+      <div class="w-14 h-14 bg-[#3ec9a7] rounded-2xl border-3 border-[#1a1a1a] flex items-center justify-center text-2xl mb-4">🖍️</div>
+      <h3 class="display font-bold text-lg mb-2">壓克力塗鴉</h3>
+      <p class="text-sm text-gray-700">大畫布、大動作，不怕弄髒，讓孩子練習「下筆不猶豫」的膽量。</p>
+    </div>
+    <div class="hard-shadow bg-white rounded-3xl p-6 rotate-[-1deg]">
+      <div class="w-14 h-14 bg-[#6c5ce7] rounded-2xl border-3 border-[#1a1a1a] flex items-center justify-center text-2xl mb-4">🫴</div>
+      <h3 class="display font-bold text-lg mb-2">黏土捏塑</h3>
+      <p class="text-sm text-gray-700">從平面走進立體，用手感理解空間，捏出自己的小怪獸。</p>
+    </div>
+  </div>
+</section>
+
+<section class="px-6 md:px-10 pb-16 max-w-4xl mx-auto text-center">
+  <div class="hard-shadow bg-[#ffd23f] rounded-3xl p-8 md:p-10">
+    <p class="display text-xl md:text-2xl font-black mb-2">本月新班開放報名</p>
+    <p class="text-sm mb-6">每班僅 8 人，老師能顧到每個孩子的節奏</p>
+    <a href="#" class="hard-shadow-btn bg-[#1a1a1a] text-white display font-bold px-8 py-4 rounded-2xl inline-block">搶 11 個名額 →</a>
+  </div>
+</section>
+
+<footer class="text-center text-xs py-6 opacity-60">© 2027 玩色教室 WanSeJiaoShi</footer>
+
+</body>
+</html>
